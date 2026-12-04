@@ -160,8 +160,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:light-dark(#e8e8ed,#2c2c2e);border-radius:11px;padding:3px}
 .seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;padding:0 8px}
 .seg button[aria-checked=true]{background:var(--thumb);box-shadow:0 1px 3px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);font-weight:600}
-.drop{position:relative;overflow:hidden}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
 .gf .ig{min-height:60px;background:var(--card)}
 .gf .ig input{text-align:left;font-size:26px;font-weight:600;min-height:56px}
 .ob .q2{font-size:clamp(30px,6.5vw,40px)}
@@ -258,26 +256,11 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .pcx{display:flex;align-items:center;gap:4px;font-weight:400;font-size:15px}
 .pcx input{flex:1;width:100%;font-size:15px;min-height:44px;text-align:center;padding:0 6px;border-radius:980px}
 .pcx.on input{border:2px solid var(--ink);font-weight:600}
-.rbf{display:flex;align-items:center;gap:12px}
-.rbf{padding:10px 14px;border-radius:12px;background:var(--soft)}
-.rbf span{flex:1}
 .rbl{list-style:none;margin:0;padding:0}
 .rbl li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
 .rbl li.empty{display:block}
-.rbs{grid-column:1/-1;display:flex;align-items:center;margin:-8px 0 6px}
-.rbs .lk{font-size:14px;min-height:36px;padding:4px;position:relative}
-.rbs input,.sug input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:0}
-.rbim{grid-column:1/-1;border:0;padding:0;margin:0 0 12px;background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;display:block}
-.rbim img{display:block;width:100%;max-height:360px;object-fit:contain}
-.rbim:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
-.rbim.gone{cursor:default;padding:12px;color:var(--mute);font:inherit;font-size:14px;text-align:left}
 .lh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lh .lk{font-size:15px;white-space:nowrap;flex:none;text-decoration:none}
-.nw{white-space:nowrap}
-.sug{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--or) 12%,var(--card));border:1px solid color-mix(in srgb,var(--or) 35%,transparent)}
-.sug p{margin:0;font-size:15px}
-.sug .row{gap:8px}
-.sug label.btn{position:relative}
 .rbl li+li{border-top:1px solid var(--line)}
 .rw{all:unset;box-sizing:border-box;flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;cursor:pointer;border-radius:10px}
 .rw:hover{background:var(--soft)}
@@ -287,9 +270,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .ra{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rbl .x{width:36px;min-height:44px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;flex:none;font-family:inherit}
 .rbl .x:hover{color:light-dark(#d70015,#ff453a)}
-.viewer{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
-.viewer img{width:100%;height:100%;object-fit:contain;min-height:0}
-.viewer .btn{justify-self:center;background:#fff;color:#1d1d1f}
 
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:color-mix(in srgb,var(--page) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -517,9 +497,6 @@ Minggu libur"></textarea>
 
       <section class="card" id="rbform">
         <h2 id="rbh">Tambah reimburse</h2>
-        <label class="btn pri drop wide" id="rbph"><span id="rbphl">Upload / foto struk</span><input type="file" id="rbimg" accept="image/*"></label>
-        <div class="rbf" id="rbfp" hidden><span class="small" id="rbfpt">✓ Foto struk terlampir</span><button class="lk sm" id="rbfx" type="button">Hapus foto</button></div>
-        <p class="mute small" id="rbnote">Foto struk disimpan di akunmu sebagai bukti. Pesanan dan harga diisi sendiri.</p>
         <label class="fl" for="rbt">Pesan apa?<input id="rbt" maxlength="120" autocomplete="off" placeholder="cokim kesukaan si Jomok"></label>
         <div class="two">
           <label class="fl" for="rba">Harga<span class="ig"><small>Rp</small><input id="rba" inputmode="numeric" autocomplete="off" placeholder="50.000"></span></label>
@@ -530,18 +507,13 @@ Minggu libur"></textarea>
         </div>
         <p class="calc" id="rbcalc"></p>
         <div class="row"><button class="btn pri" id="rbadd" type="button">Tambah ke reimburse</button><button class="btn" id="rbx" type="button" hidden>Batal</button></div>
-        <div class="sug" id="rbsug" role="status" hidden>
-          <p><b>Simpan juga foto struknya?</b><br><span id="rbsugt"></span> belum punya foto struk. Simpan fotonya di sini biar tidak hilang.</p>
-          <div class="row"><label class="btn pri">Simpan foto struk<input type="file" accept="image/*" id="rbsugf"></label><button class="lk sm" id="rbsugx" type="button">Nanti saja</button></div>
-        </div>
       </section>
 
       <section class="card">
-        <div class="lh"><h2 id="rblh">Daftar</h2><button class="lk sm" id="rbsh" type="button" aria-pressed="false" hidden>Lihat struk</button></div>
+        <div class="lh"><h2 id="rblh">Daftar</h2></div>
         <ul class="rbl" id="rbl"></ul>
         <div class="tot" id="rbtt"><span>Total</span><span id="rbj"></span><span id="rbk"></span></div>
         <div class="row"><a class="btn pri" id="rbwa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="rbcp" type="button">Salin</button></div>
-        <p class="mute small">Foto struk tidak ikut terkirim lewat WhatsApp; kirim fotonya terpisah bila perlu.</p>
       </section>
     </main>
   </div>
@@ -556,10 +528,9 @@ Minggu libur"></textarea>
   </nav>
 </div>
 
-<div class="viewer" id="rbv" hidden role="dialog" aria-label="Foto struk"><img alt="Foto struk"><button class="btn" id="rbvx" type="button">Tutup</button></div>
+
 
 <div class="toast" id="toast" role="status" hidden><span></span><button class="lk" id="undo" type="button">Batalkan</button></div>
-
 <script src="config.js"></script>
 <script>
 {
@@ -624,7 +595,7 @@ const aErr=e=>AERR[e&&e.code]||'Terjadi kesalahan. Coba lagi.';
 function save(){if(!P)return;P.ts=Date.now();LS.set(pid,P);if(!TOK)return;clearTimeout(tm);tm=setTimeout(flush,400)}
 async function flush(){
   if(!TOK||!P)return;if(busy){again=true;return}busy=true;clearTimeout(retryT);const body=JSON.parse(JSON.stringify(P));
-  try{await API.rpc('jk_set',{p_token:TOK,p_id:'profile',p_data:body});setSt(ACC);phSync()}
+  try{await API.rpc('jk_set',{p_token:TOK,p_id:'profile',p_data:body});setSt(ACC)}
   catch(e){if(e.code==='session')expired();else{setSt(OFF);retryT=setTimeout(flush,15000)}}
   busy=false;if(again){again=false;flush()}
 }
@@ -639,19 +610,7 @@ async function pull(){if(!TOK||!P||busy||tm&&!again&&false)return;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
 window.addEventListener('online',()=>{if(P)flush()});
 
-/* photos: kept on this device, and sent to the account so other devices can open them */
-const b2u=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(b)});
-const phQ=()=>{const a=LS.get('phq:'+pid);return Array.isArray(a)?a:[]};
-const phQset=a=>LS.set('phq:'+pid,[...new Set(a)].slice(-500));
-async function phUp(id){const b=await IDB.get(rbKey(id));if(!b||!TOK)return false;
-  try{await API.rpc('jk_photo_put',{p_token:TOK,p_id:'rb-'+id,p_mime:/^image\/(jpeg|png|webp|gif|heic|heif)$/.test(b.type)?b.type:'image/jpeg',p_b64:await b2u(b)});phQset(phQ().filter(x=>x!==id));return true}
-  catch(e){if(e.code==='session')expired();return false}}
-function phSet(id,b){IDB.put(rbKey(id),b);phQset([...phQ(),id]);phUp(id)}
-function phDel(id){IDB.del(rbKey(id));phQset(phQ().filter(x=>x!==id));if(TOK)API.rpc('jk_photo_del',{p_token:TOK,p_id:'rb-'+id}).catch(()=>{})}
-let phBusy=false;async function phSync(){if(phBusy)return;phBusy=true;try{for(const id of phQ()){if(!P||!P.rb.some(x=>pk(x)===id&&x.f)){phQset(phQ().filter(x=>x!==id));continue}if(!await phUp(id))break}}finally{phBusy=false}}
-async function phBlob(id){const k=rbKey(id);let b=await IDB.get(k);if(b||!TOK)return b||null;
-  try{const r=await API.rpc('jk_photo_get',{p_token:TOK,p_id:'rb-'+id});const d=r&&r.data;if(!d||!d.b64)return null;
-    b=await(await fetch('data:'+d.mime+';base64,'+d.b64)).blob();IDB.put(k,b);return b}catch(e){return null}}
+
 
 /* ---------- gate & tabs ---------- */
 let gMode='in';
@@ -689,9 +648,9 @@ async function enter(){
   const L=LS.get(pid),up=!!(L&&typeof L==='object'&&(!dd||(+L.ts||0)>(+dd.ts||0))),data=up?L:(dd||L);
   P=cP(data,name);P.name=name;
   if(up&&!off)save();else if(dd)LS.set(pid,P);
-  rbm=firstOf(todayK());$('#rbv').hidden=true;rbShow=false;rbSug=null;$('#rbsug').hidden=true;jek=null;$('#jed').hidden=true;
+  rbm=firstOf(todayK());jek=null;$('#jed').hidden=true;
   const t=todayK();mode='week';view=monOf(t);mview=firstOf(t);sw=monOf(t);jw=monOf(t);jmo=firstOf(t);select(t);
-  setSt(off?OFF:ACC);if(off)retryT=setTimeout(flush,15000);else phSync();
+  setSt(off?OFF:ACC);if(off)retryT=setTimeout(flush,15000);
   $('#rate').value=P.rate?nf.format(P.rate):'';$('#rem').value=P.rem;$('#acn').textContent=name;
   undoRb=null;rbReset();
   $('#gate').hidden=true;$('#cfy').disabled=false;$('#cfy').textContent='Iya, lanjut';
@@ -711,7 +670,6 @@ function showTab(n){
   window.scrollTo(0,0);render();
 }
 document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)showTab(+b.dataset.t)});
-let undoDel=null;
 for(const b of document.querySelectorAll('[data-sw]'))b.onclick=()=>logout();
 $('#aout').onclick=()=>logout();
 $('#acpb').onclick=()=>{const o=$('#acp').hidden;$('#acp').hidden=!o;$('#acpb').setAttribute('aria-expanded',String(o));$('#acerr').hidden=true;if(o)$('#opw').focus()};
@@ -930,7 +888,7 @@ $('#jedel').onclick=()=>{const k=jek,d0=gd(k);if(!d0||!d0.pt)return;
 
 /* ---------- actions ---------- */
 function toast(msg,canUndo){const t=$('#toast');t.querySelector('span').textContent=msg;$('#undo').hidden=!canUndo;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{t.hidden=true},6000)}
-function change(fn,msg){undoDel=null;undoRb=null;undo=JSON.stringify(P.days);fn();save();toast(msg,true)}
+function change(fn,msg){undoRb=null;undo=JSON.stringify(P.days);fn();save();toast(msg,true)}
 function answerDay(k){if(tab!==1)showTab(1);select(k);render();window.scrollTo(0,0)}
 function afterAnswer(k){const t=todayK();select(k!==t&&state(t)!=='ok'&&state(t)!=='off'&&!dues().length?t:k);render()}
 $('#yes').onclick=()=>{yesOpen=true;renderAsk()};
@@ -943,7 +901,7 @@ $('#save').onclick=()=>{
   change(()=>{const d={...(gd(k)||{})};delete d.off;d.h=g;d.b=b;P.days[k]=d},`${short(k)}: ${fh(paid(g,b))} tersimpan`);afterAnswer(k);
 };
 $('#del').onclick=()=>{const k=sel;change(()=>{const d={...(gd(k)||{})};delete d.h;delete d.off;if(!d.pt)delete d.b;if(Object.keys(d).length)P.days[k]=d;else delete P.days[k]},`Jawaban ${short(k)} dikosongkan`);select(k);render()};
-$('#undo').onclick=()=>{if(undoRb){const u=undoRb;undoRb=null;P.rb.splice(Math.min(u.i,P.rb.length),0,u.it);if(u.b&&u.del)phSet(pk(u.it),u.b);save();renderRb();$('#toast').hidden=true;return}if(undoDel){const u=undoDel;undoDel=null;if(u.ls)LS.set(u.id,u.ls);if(u.dd&&col)col.doc(u.id).set(u.dd).catch(()=>{});for(const[k,b]of u.bl||[])IDB.put(k,b);remember(u.n);$('#toast').hidden=true;return}if(undo==null)return;P.days=cP({days:JSON.parse(undo),v:4},P.name).days;undo=null;save();select(sel);render();$('#toast').hidden=true};
+$('#undo').onclick=()=>{if(undoRb){const u=undoRb;undoRb=null;P.rb.splice(Math.min(u.i,P.rb.length),0,u.it);save();renderRb();$('#toast').hidden=true;return}if(undo==null)return;P.days=cP({days:JSON.parse(undo),v:4},P.name).days;undo=null;save();select(sel);render();$('#toast').hidden=true};
 $('#bch').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;bSel=+b.dataset.b;renderAsk()});
 const stepH=d=>{const h=numH($('#hrs').value)??0;$('#hrs').value=hf.format(Math.min(24,Math.max(0,Math.round((h+d)*2)/2)));calc()};
 $('#minus').onclick=()=>stepH(-.5);$('#plus').onclick=()=>stepH(.5);
@@ -1055,89 +1013,54 @@ $('#pv').addEventListener('click',e=>{
 $('#parse').onclick=()=>{const t=$('#sch').value.trim();if(!t){toast('Tempel teks jadwal dulu');$('#sch').focus();return}
   showPv(parseText(t,P.name))};
 /* ---------- reimburse ---------- */
-const MEM=new Map();
-const IDB={p:null,open(){if(!this.p)this.p=new Promise(r=>{try{const q=indexedDB.open('jk-struk',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});return this.p},
-  async put(k,v){MEM.set(k,v);const d=await this.open();if(!d)return;try{d.transaction('f','readwrite').objectStore('f').put(v,k)}catch(e){}},
-  async get(k){if(MEM.has(k))return MEM.get(k);const d=await this.open();if(!d)return null;return new Promise(r=>{try{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})},
-  async del(k){MEM.delete(k);const d=await this.open();if(!d)return;try{d.transaction('f','readwrite').objectStore('f').delete(k)}catch(e){}}};
-const URLS=new Map();
-async function phURL(k){if(URLS.has(k))return URLS.get(k);const b=await phBlob(k.slice(k.indexOf('/')+1));if(!b)return null;const u=URL.createObjectURL(b);URLS.set(k,u);return u}
-function phDrop(k){const u=URLS.get(k);if(u)URL.revokeObjectURL(u);URLS.delete(k)}
-async function shrink(f,max=1400,q=.72){try{const u=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
-  const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return b||f}catch(e){return f}}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const rbAmt=x=>Math.round(x.a*x.pc/100);
-let rbm=firstOf(todayK()),rbEdit=null,rbPc=null,rbNew=null,rbOld=false,undoRb=null,rbShow=false,rbSug=null;
-const rbKey=id=>pid+'/'+id;
-const pk=x=>x.fp||x.id;   /* photo id: older entries split from one receipt share its photo */
-const phUsed=k=>P.rb.some(x=>x.f&&pk(x)===k);
-function rbPhotoUI(){const on=!!(rbNew||rbOld);$('#rbfp').hidden=!on;$('#rbfpt').textContent=rbNew?'✓ Foto struk terlampir':'✓ Foto struk tersimpan';$('#rbphl').textContent=on?'Ganti foto struk':'Upload / foto struk'}
-function rbSetPhoto(b){rbNew=b?{b}:null;rbOld=false;rbPhotoUI()}
-function rbSugHide(){rbSug=null;$('#rbsug').hidden=true}
-async function rbAttach(id,f){const it=P.rb.find(x=>x.id===id);if(!it||!f)return;const b=await shrink(f),k=rbKey(id),old=it.f?pk(it):null;
-  phDrop(k);it.f=1;delete it.fp;phSet(id,b);if(old&&old!==id&&!phUsed(old)){phDrop(rbKey(old));phDel(old)}if(rbEdit===id&&!rbNew){rbOld=true;rbPhotoUI()}if(rbSug===id)rbSugHide();undoRb=null;save();renderRb();toast('Foto struk disimpan')}
+let rbm=firstOf(todayK()),rbEdit=null,rbPc=null,undoRb=null;
 function rbDrawPc(){let hit=false;for(const b of document.querySelectorAll('#rbpc [data-pc]')){const on=+b.dataset.pc===rbPc;hit=hit||on;b.setAttribute('aria-checked',String(on))}
   const own=!hit&&rbPc!=null;$('#rbpxw').classList.toggle('on',own);if(own)$('#rbpx').value=rbPc;else if(document.activeElement!==$('#rbpx'))$('#rbpx').value=''}
 function rbCalc(){const a=+$('#rba').value.replace(/\D/g,'')||0;$('#rbcalc').textContent=a&&!rbPc?'Pilih berapa persen yang di-reimburse.':a?(rbPc===100?`Di-reimburse penuh: ${rp(a)}`:`${rbPc}% dari ${rp(a)} = ${rp(Math.round(a*rbPc/100))}`):'Isi harganya untuk melihat jumlah reimburse.'}
-function rbReset(){rbEdit=null;$('#rbt').value='';$('#rba').value='';$('#rbd').value=todayK();rbPc=P?P.rbp:null;rbSetPhoto(null);
+function rbReset(){rbEdit=null;$('#rbt').value='';$('#rba').value='';$('#rbd').value=todayK();rbPc=P?P.rbp:null;
   $('#rbh').textContent='Tambah reimburse';$('#rbadd').textContent='Tambah ke reimburse';$('#rbx').hidden=true;rbDrawPc();rbCalc()}
 function rbMonth(){return P.rb.filter(x=>x.d.slice(0,7)===rbm.slice(0,7)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.id<b.id?1:-1)}
 function rbMsg(list){let s=`Reimburse ${P.name}\n${mLabel(rbm)}\n\n`;
-  for(const x of[...list].reverse()){const d=fromKey(x.d);s+=`${d.getDate()}/${d.getMonth()+1} ${x.t}: ${rp(x.a)}`+(x.pc!==100?` × ${x.pc}% = ${rp(rbAmt(x))}`:'')+(x.f?' (ada struk)':'')+'\n'}
+  for(const x of[...list].reverse()){const d=fromKey(x.d);s+=`${d.getDate()}/${d.getMonth()+1} ${x.t}: ${rp(x.a)}`+(x.pc!==100?` × ${x.pc}% = ${rp(rbAmt(x))}`:'')+'\n'}
   const ta=list.reduce((a,x)=>a+x.a,0),tr=list.reduce((a,x)=>a+rbAmt(x),0);
   return s+`\nTotal struk: ${rp(ta)}\nTotal reimburse: ${rp(tr)}`}
 function renderRb(){
   if(!P)return;const t=todayK(),list=rbMonth(),ta=list.reduce((a,x)=>a+x.a,0),tr=list.reduce((a,x)=>a+rbAmt(x),0);
   $('#rbml').textContent=(rbm===firstOf(t)?'Bulan ini · ':'')+mLabel(rbm);
   $('#rbtot').textContent=rp(tr);$('#rbsub').textContent=list.length?`dari ${rp(ta)} total struk · ${list.length} struk`:'Belum ada reimburse di bulan ini.';
-  const anyF=list.some(x=>x.f);$('#rbsh').hidden=!anyF;$('#rbsh').textContent=rbShow?'Tutup struk':'Lihat struk';$('#rbsh').setAttribute('aria-pressed',String(rbShow));const show=rbShow&&anyF;
   $('#rblh').textContent='Daftar '+mLabel(rbm);$('#rbtt').hidden=!list.length;$('#rbwa').parentElement.hidden=!list.length;
   $('#rbj').textContent=rp(ta);$('#rbk').textContent=rp(tr);
   $('#rbl').innerHTML=list.length?list.map(x=>{const d=fromKey(x.d);
-    return`<li><button type="button" class="rw" data-rb="${esc(x.id)}" aria-label="Ubah ${esc(x.t)}"><span class="rt">${esc(x.t)}<small>${d.getDate()} ${MS[d.getMonth()]} · ${esc(rp(x.a))}${x.pc!==100?' · '+x.pc+'%':''}${x.f?' · <span class="nw">✓ struk tersimpan</span>':''}</small></span><span class="ra">${esc(rp(rbAmt(x)))}</span></button><button type="button" class="x" data-rbx="${esc(x.id)}" aria-label="Hapus ${esc(x.t)}">×</button>${x.f?(show?`<button type="button" class="rbim" data-rbv="${esc(pk(x))}" aria-label="Perbesar struk ${esc(x.t)}"><img alt="Struk ${esc(x.t)}"></button>`:''):`<div class="rbs"><label class="lk sm">+ Simpan foto struk<input type="file" accept="image/*" data-rbf="${esc(x.id)}" aria-label="Simpan foto struk ${esc(x.t)}"></label></div>`}</li>`}).join(''):'<li class="empty">Belum ada. Tambahkan dari struk atau isi manual di atas.</li>';
-  for(const b of document.querySelectorAll('#rbl .rbim'))phURL(rbKey(b.dataset.rbv)).then(u=>{if(u)b.querySelector('img').src=u;else{b.classList.add('gone');b.textContent='Foto struk ini belum bisa dimuat. Cek internet, lalu buka lagi.'}});
-  if(rbSug&&!P.rb.some(x=>x.id===rbSug&&!x.f))rbSugHide();
+    return`<li><button type="button" class="rw" data-rb="${esc(x.id)}" aria-label="Ubah ${esc(x.t)}"><span class="rt">${esc(x.t)}<small>${d.getDate()} ${MS[d.getMonth()]} · ${esc(rp(x.a))}${x.pc!==100?' · '+x.pc+'%':''}</small></span><span class="ra">${esc(rp(rbAmt(x)))}</span></button><button type="button" class="x" data-rbx="${esc(x.id)}" aria-label="Hapus ${esc(x.t)}">×</button></li>`}).join(''):'<li class="empty">Belum ada. Tambahkan di atas.</li>';
   $('#rbwa').href='https://wa.me/?text='+encodeURIComponent(rbMsg(list));
 }
 $('#rbp').onclick=()=>{rbm=addM(rbm,-1);renderRb()};$('#rbn').onclick=()=>{rbm=addM(rbm,1);renderRb()};
 $('#rba').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'').slice(0,10)||0;e.target.value=v?nf.format(v):'';rbCalc()});
 $('#rbpc').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;rbPc=+b.dataset.pc;rbDrawPc();rbCalc()});
 $('#rbpx').addEventListener('input',e=>{const v=Math.min(100,+e.target.value.replace(/\D/g,'')||0);e.target.value=v||'';rbPc=v||null;rbDrawPc();rbCalc()});
-$('#rbfx').onclick=()=>{rbSetPhoto(null)};
 $('#rbx').onclick=()=>{rbReset()};
-$('#rbimg').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;rbSetPhoto(await shrink(f))});
 $('#rbadd').onclick=()=>{
   let t=$('#rbt').value.trim().replace(/\s+/g,' '),a=+$('#rba').value.replace(/\D/g,'')||0;
   if(!a){const m=t.match(/(?:rp\.?\s*)?(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(rb|ribu|k)?\s*$/i);if(m){a=+m[1].replace(/[.,]/g,'')*(m[2]?1000:1);t=t.slice(0,m.index).replace(/[\s:=-]+$/,'').trim()}}
   if(!a){toast('Isi harganya dulu');$('#rba').focus();return}
   if(!rbPc){toast('Pilih berapa persen yang di-reimburse');return}
   const d=/^\d{4}-\d{2}-\d{2}$/.test($('#rbd').value)?$('#rbd').value:todayK(),id=rbEdit||rid();
-  const old=rbEdit?P.rb.find(x=>x.id===rbEdit):null,item={id,d,t:(t||'Reimburse').slice(0,120),a,pc:rbPc,f:(rbNew||rbOld)?1:0};
-  if(rbNew){phDrop(rbKey(id));phSet(id,rbNew.b)}else if(rbOld&&old&&old.fp)item.fp=old.fp;
+  const old=rbEdit?P.rb.find(x=>x.id===rbEdit):null,item={id,d,t:(t||'Reimburse').slice(0,120),a,pc:rbPc,f:old&&old.f?1:0,...(old&&old.f&&old.fp?{fp:old.fp}:{})};   /* f/fp: photo markers from older versions, kept as they were */
   const i=P.rb.findIndex(x=>x.id===id);if(i>=0)P.rb[i]=item;else P.rb.push(item);
-  if(old&&old.f&&(!item.f||pk(old)!==pk(item))&&!phUsed(pk(old))){phDrop(rbKey(pk(old)));phDel(pk(old))}
   P.rbp=rbPc;undoRb=null;save();const was=!!rbEdit;rbm=firstOf(d);rbReset();
-  if(!item.f){rbSug=id;$('#rbsugt').textContent=item.t;$('#rbsug').hidden=false}else if(rbSug===id)rbSugHide();
   renderRb();toast(was?'Perubahan disimpan':`Ditambahkan: ${rp(rbAmt(item))}`);
 };
-$('#rbl').addEventListener('click',async e=>{
-  const v=e.target.closest('[data-rbv]');if(v){const u=await phURL(rbKey(v.dataset.rbv));if(u){$('#rbv img').src=u;$('#rbv').hidden=false;$('#rbvx').focus()}else toast('Foto struk ada di perangkat lain');return}
-  const x=e.target.closest('[data-rbx]');if(x){const i=P.rb.findIndex(r=>r.id===x.dataset.rbx);if(i<0)return;const it=P.rb[i],k=pk(it),b=it.f?await phBlob(k):null;
-    P.rb.splice(i,1);let del=false;if(it.f&&!phUsed(k)){phDrop(rbKey(k));phDel(k);del=true}if(rbEdit===it.id)rbReset();save();renderRb();undo=null;undoDel=null;undoRb={it,i,b,k,del};toast(`${it.t} dihapus`,true);return}
+$('#rbl').addEventListener('click',e=>{
+  const x=e.target.closest('[data-rbx]');if(x){const i=P.rb.findIndex(r=>r.id===x.dataset.rbx);if(i<0)return;const it=P.rb[i];
+    P.rb.splice(i,1);if(rbEdit===it.id)rbReset();save();renderRb();undo=null;undoRb={it,i};toast(`${it.t} dihapus`,true);return}
   const r=e.target.closest('[data-rb]');if(!r)return;const it=P.rb.find(q=>q.id===r.dataset.rb);if(!it)return;
-  rbEdit=it.id;$('#rbt').value=it.t;$('#rba').value=nf.format(it.a);$('#rbd').value=it.d;rbPc=it.pc;rbSetPhoto(null);rbOld=!!it.f;rbPhotoUI();
+  rbEdit=it.id;$('#rbt').value=it.t;$('#rba').value=nf.format(it.a);$('#rbd').value=it.d;rbPc=it.pc;
   $('#rbh').textContent='Ubah reimburse';$('#rbadd').textContent='Simpan perubahan';$('#rbx').hidden=false;rbDrawPc();rbCalc();
   $('#rbform').scrollIntoView({behavior:'smooth',block:'start'});
 });
-$('#rbl').addEventListener('change',e=>{const i=e.target.closest('[data-rbf]');if(!i)return;const f=i.files&&i.files[0];if(f)rbAttach(i.dataset.rbf,f)});
-$('#rbsugf').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f&&rbSug)rbAttach(rbSug,f)});
-$('#rbsugx').onclick=rbSugHide;
-$('#rbsh').onclick=()=>{rbShow=!rbShow;renderRb()};
 $('#rbcp').onclick=async()=>{try{await navigator.clipboard.writeText(rbMsg(rbMonth()));toast('Rincian disalin')}catch(e){toast('Tidak bisa menyalin di sini; pakai tombol WhatsApp')}};
-$('#rbvx').onclick=()=>{$('#rbv').hidden=true};
-$('#rbv').addEventListener('click',e=>{if(e.target===$('#rbv'))$('#rbv').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rbv').hidden)$('#rbv').hidden=true});
 
 /* ---------- boot ---------- */
 $('#cfy').onclick=()=>enter();

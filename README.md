@@ -44,5 +44,6 @@ Lalu beri tahu orangnya password baru itu, dan minta dia menggantinya di bagian 
 
 ## Catatan
 - Project Supabase gratis akan **dijeda kalau tidak dipakai 7 hari**. Kalau aplikasi tidak bisa masuk, buka dashboard Supabase dan tekan **Restore**. Datanya tidak hilang.
-- Foto hanya dipakai untuk **bukti struk** di Reimburse (opsional). Fotonya disimpan di akun, jadi bisa dilihat dari HP dan komputer. Pesanan dan harga diisi sendiri. Jadwal diisi dengan menulis atau menempel teks.
+- Aplikasi tidak memakai foto. Jadwal diisi dengan menulis atau menempel teks, reimburse diisi manual.
+- Foto struk dari versi lama masih tersimpan di Supabase, tapi tidak dipakai lagi. Kalau mau menghapusnya, jalankan di SQL Editor: `delete from jk.photos;`
 - Password disimpan sebagai hash bcrypt. Setelah 8 kali salah password, akun dikunci 10 menit.
