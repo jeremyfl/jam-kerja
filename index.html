@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jam Kerja &amp; Gaji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, quiet and precise: one yes/no question on the first tab
+   IDEA a clean phone app page: big plain question, white tiles on light grey, one blue action, a bottom tab bar
+   PICTURE tab 1 is the question itself, large; tab 2 draws the period as seven slim bars (week) or a calendar (month)
+   COLOUR page #f5f5f7, white tiles, ink #1d1d1f, grey #6e6e73, action blue #0071e3, orange #ff9f0a only for days still to answer; night is black with #1c1c1e tiles
+   TYPE system sans (SF on Apple devices) with Inter fallback, tight tracking on big figures
+   LAYOUT one centred column (max 680px): name screen; tab 1 = greeting + question card; tab 2 = schedule, pay rate, recap, reminder; tab bar fixed at the bottom */
+:root{color-scheme:light dark;--page:light-dark(#f5f5f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--soft:light-dark(#f5f5f7,#2c2c2e);--thumb:light-dark(#ffffff,#636366);--blue:light-dark(#0071e3,#2997ff);--or:#ff9f0a;--ort:light-dark(#b64400,#ff9f0a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,.big,.q,.hv input{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;letter-spacing:-.025em}
+h1{font-size:clamp(32px,6.5vw,44px);line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:24px;line-height:1.17;margin:0;font-weight:600}
+p{margin:0}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left));padding-right:max(16px,4vw,env(safe-area-inset-right))}
+.btn{min-height:44px;padding:0 20px;border-radius:980px;border:0;background:var(--soft);color:var(--ink);font-family:inherit;font-size:17px;font-weight:500;letter-spacing:-.01em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(.97)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.wide{width:100%;min-height:52px}
+.btn:disabled{opacity:.45;cursor:wait}
+.lk{background:none;border:0;color:var(--blue);font-family:inherit;font-size:17px;cursor:pointer;padding:10px 0;min-height:44px;text-decoration:none}
+.lk:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,label.btn:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+input,textarea{font-family:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;width:100%}
+textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute);font-size:15px}
+.small{font-size:14px}
+[hidden]{display:none!important}
+
+.gate{min-height:100svh;display:grid;place-items:center;padding:calc(40px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.gcard{width:min(440px,100%);display:grid;gap:20px;text-align:center}
+.gcard>.mute{font-size:19px;line-height:1.4}
+.mini{display:flex;align-items:flex-end;gap:7px;height:56px;width:200px;margin:0 auto 8px}
+.mini i{flex:1;background:var(--blue);border-radius:4px}
+.mini i.o{background:var(--or)}
+.mini i.p{background:transparent;border:1.5px dashed var(--line)}
+.gf{display:grid;gap:12px;text-align:left;margin-top:8px}
+.gconf,.gform{display:grid;gap:20px}
+.gconf{gap:14px}
+.gconf h1{margin-bottom:10px;overflow-wrap:anywhere}
+.gconf #cfx{background:var(--card)}
+.gform>.mute{font-size:19px;line-height:1.4}
+.gf label{font-size:15px;font-weight:600}
+.gf input{font-size:21px;min-height:56px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:44px;padding:0 18px;border-radius:980px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer}
+.chip:hover{color:var(--blue)}
+#known .chips{margin-top:10px}
+.kn{display:inline-flex;align-items:center;background:var(--card);border-radius:980px}
+.kn .chip{background:transparent;padding-right:6px}
+.kn .x{width:40px;min-height:44px;border:0;background:transparent;color:var(--mute);font-family:inherit;font-size:20px;line-height:1;border-radius:0 980px 980px 0;cursor:pointer;padding:0 12px 0 4px}
+.kn .x:hover{color:light-dark(#d70015,#ff453a)}
+.delc{background:var(--card);border-radius:18px;padding:18px;display:grid;gap:14px;text-align:left;font-size:15px}
+.delc .row{justify-content:flex-end}
+.btn.danger{background:light-dark(#d70015,#ff453a);color:#fff}
+
+#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:calc(28px + env(safe-area-inset-top))}
+.hi{font-size:19px;font-weight:600}
+.sw{font-size:15px}
+.sw::after{content:' ›'}
+.tab main{padding-top:16px;display:grid;gap:16px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4.5vw,32px);display:grid;gap:16px}
+
+/* tab 1 */
+.ask{padding-block:clamp(32px,7vw,56px);gap:20px}
+.sum{gap:2px;padding-block:20px 22px;margin-top:8px}
+.sum .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sum .top .lk{font-size:15px;padding:0;min-height:0}
+.sum .top .lk::after{content:' ›'}
+.sum .amt{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;letter-spacing:-.025em;font-size:clamp(40px,10vw,56px);line-height:1.08;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sum .amt.no{color:var(--mute)}
+.sum p span{white-space:nowrap}
+.date{text-align:center;color:var(--mute);font-size:17px}
+.q{text-align:center;font-weight:700;font-size:clamp(32px,7vw,44px);line-height:1.1}
+.tag{justify-self:center;font-size:14px;font-weight:500;border-radius:980px;padding:4px 14px;background:var(--soft);color:var(--mute);text-align:center}
+.tag.due{background:color-mix(in srgb,var(--or) 16%,transparent);color:var(--ort)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.yn button{min-height:64px;border-radius:18px;border:0;background:var(--soft);color:var(--ink);font-family:inherit;font-size:21px;font-weight:600;cursor:pointer}
+.yn button:hover{filter:brightness(.96)}
+.yn #yes[aria-pressed=true]{background:var(--blue);color:#fff}
+.yn #no[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.more{display:grid;gap:16px;padding-top:8px;border-top:1px solid var(--line)}
+.lbl{font-weight:600;text-align:center;margin-top:10px}
+.lbl span{font-weight:400}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:14px;align-items:center}
+.step button{height:56px;border-radius:50%;border:0;background:var(--soft);color:var(--blue);font-family:inherit;font-size:30px;font-weight:300;cursor:pointer;line-height:1}
+.step button:hover{filter:brightness(.96)}
+.hv{display:flex;align-items:baseline;justify-content:center;gap:8px;height:76px;padding:0 12px;border-radius:18px}
+.hv input{border:0;background:transparent;font-size:60px;font-weight:600;text-align:right;width:2.6em;min-height:0;height:72px;padding:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.hv input:focus-visible{outline:0}
+.hv:focus-within{background:var(--soft)}
+.hv span{font-size:21px;color:var(--mute)}
+.bch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bch button{min-height:44px;padding:0 16px;border-radius:980px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.bch button:hover{border-color:var(--ink)}
+.bch button[aria-checked=true]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
+.calc{text-align:center;color:var(--mute);font-size:15px;min-height:22px}
+.done{text-align:center;font-size:17px}
+.done small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.okic{width:56px;height:56px;justify-self:center;color:var(--blue)}
+.eds{display:flex;justify-content:center;gap:24px;margin-top:-10px}
+.lk.sm{font-size:15px;padding:6px 4px;min-height:44px}
+.miss{text-align:center;display:grid;gap:10px;margin-top:8px}
+.miss .chip{background:var(--card);color:var(--ort)}
+.back{justify-self:center}
+
+/* tab 2 */
+.wkn{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;text-align:center;background:var(--soft);border-radius:14px;padding:4px}
+.nb{min-height:40px;min-width:40px;width:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.nb:hover{color:var(--blue)}
+.days li.now b{color:var(--blue)}
+#jl .plan .n{color:var(--ink)}
+#jl button{grid-template-columns:max-content minmax(0,1fr) auto}
+.days .s small{display:block;font-size:13px;color:var(--ort);line-height:1.3;margin-top:2px}
+#jl li.sel button,.wcol.sel .wtr{box-shadow:inset 0 0 0 2px var(--ink)}
+.jcal .c{position:relative}.jcal .c.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.cdot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--or)}
+.jed{display:grid;gap:14px;padding:18px;border-radius:18px;background:var(--soft)}
+.jed h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.jed input{background:var(--card)}
+.jed input[type=time]{padding:0 8px;min-width:0;font-size:16px}
+.jed .seg{background:light-dark(#e3e3e8,#3a3a3c)}
+.jeb{justify-content:flex-start}
+.jeb button{background:var(--card)}
+.jed .calc{text-align:left}
+.segs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.segs .seg button{font-size:14px;padding:0 4px}
+.tot.jt{grid-template-columns:minmax(0,1fr) auto}
+.wcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wcol{display:grid;grid-template-rows:auto 250px;gap:6px;background:transparent;border:0;padding:0;font-family:inherit;color:var(--ink);cursor:pointer}
+.wh{font-size:12px;color:var(--mute);text-align:center;line-height:1.25;position:relative}
+.wh .cdot{top:1px;right:1px}
+.wh b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.wcol.now .wh b{color:var(--blue)}
+.wtr{position:relative;background:var(--soft);border-radius:10px;display:grid;place-items:center}
+.wcol:hover .wtr{filter:brightness(.97)}
+.wb{position:absolute;left:3px;right:3px;background:var(--blue);color:#fff;border-radius:8px;font-size:11px;font-style:normal;line-height:1.2;padding:4px 1px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;font-variant-numeric:tabular-nums}
+.wb b{font-size:12px}
+.wl{font-size:11px;color:var(--mute);writing-mode:vertical-rl;letter-spacing:.04em}
+.jcal .c{height:62px;justify-content:flex-start;padding-top:6px;gap:0}
+.jcal .c span{font-size:10.5px;line-height:1.25;height:auto;font-variant-numeric:tabular-nums}
+.jcal .c.sc{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.jcal .c.sc span{color:var(--blue);font-weight:600}
+.jcal .c .lb{color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:light-dark(#e8e8ed,#2c2c2e);border-radius:11px;padding:3px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;padding:0 8px}
+.seg button[aria-checked=true]{background:var(--thumb);box-shadow:0 1px 3px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);font-weight:600}
+.drop{position:relative;overflow:hidden}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.gf .ig{min-height:60px;background:var(--card)}
+.gf .ig input{text-align:left;font-size:26px;font-weight:600;min-height:56px}
+.ob .q2{font-size:clamp(30px,6.5vw,40px)}
+.oblbl{font-size:15px;font-weight:600;margin-top:10px}
+.ob .seg button{min-height:44px}
+#obbn{margin-top:-4px}
+.pvl{list-style:none;margin:0;padding:0}
+.fnd{font-size:17px;margin-bottom:8px}
+.pvsum{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.pvsum p{font-size:21px;line-height:1.3}
+.pvsum p span{display:block;font-size:17px;color:var(--mute)}
+.pvsum p span b{color:var(--ink)}
+.oth summary{cursor:pointer;color:var(--blue);font-size:15px;padding:10px 0 4px;min-height:44px;display:flex;align-items:center}
+.oth .chips{margin-top:4px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#e7f8dc,#1f3a2a);color:var(--ink);border-radius:18px 18px 18px 6px;padding:14px 16px;font-size:15px;line-height:1.45;max-height:300px;overflow:auto;margin-top:-6px}
+.tbox{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.tch{justify-content:flex-start}
+.tch .chip{background:var(--soft);min-height:40px;padding:0 14px}
+.how{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;display:grid;gap:8px}
+.how ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.how .mute{display:block;font-size:14px}
+.how hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.warn{display:grid;gap:10px;text-align:left;font-size:15px;background:color-mix(in srgb,var(--or) 10%,var(--card));border:1px solid color-mix(in srgb,var(--or) 35%,transparent)}
+.warn p{margin:0}
+.warn ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.warn .plk{min-height:44px;font-size:14px;color:var(--mute)}
+.lrow input{min-height:44px;font-size:14px;color:var(--mute)}
+.pvl li{display:grid;grid-template-columns:6.2em minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.pvl .pi{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.pvl input{width:4.5em;min-height:44px;text-align:right;padding:0 8px}
+.err{color:light-dark(#d70015,#ff453a)}
+.rate{display:grid;gap:8px;font-size:15px;font-weight:600}
+.ig{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:52px;font-weight:400}
+.ig.need{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 22%,transparent)}
+.ig input{border:0;font-size:22px;font-weight:600;padding:0 8px;min-height:48px}
+.ig input:focus-visible{outline:0}
+.ig:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.ig small{color:var(--mute);font-size:15px;white-space:nowrap;flex:none}
+.rate .seg button{min-height:44px}
+.big{font-size:clamp(44px,11vw,68px);line-height:1.02;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:4px}
+.sub{color:var(--mute);font-size:17px;margin-top:-8px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.d{display:flex;flex-direction:column;align-items:stretch;gap:6px;background:transparent;border:0;border-radius:14px;color:var(--ink);font-family:inherit;cursor:pointer;padding:8px 2px 10px}
+.d:hover{background:var(--soft)}
+.d .v{font-size:13px;font-weight:600;text-align:center;white-space:nowrap;height:18px;color:var(--mute)}
+.d.ok .v{color:var(--ink)}
+.d.due .v{color:var(--ort)}
+.d .t{height:72px;position:relative;margin:0 26%}
+.d .t i{position:absolute;left:0;right:0;bottom:0;border-radius:6px;transition:height .45s cubic-bezier(.25,.1,.25,1)}
+.d .t .h{background:var(--blue)}
+.d .t .p{border:1.5px dashed var(--line)}
+.d.due .t .p{border:0;background:color-mix(in srgb,var(--or) 70%,transparent)}
+.d .t::after{content:'';position:absolute;left:-6px;right:-6px;bottom:-1px;height:1px;background:var(--line)}
+.d .l{font-size:12px;text-align:center;line-height:1.25;white-space:nowrap;color:var(--mute)}
+.d .l b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.d.now .l b{color:var(--blue)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ch{font-size:12px;color:var(--mute);text-align:center;padding-bottom:4px}
+.c{height:52px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+.c:hover{background:var(--soft)}
+.c b{font-size:16px;font-weight:500;line-height:1.2}
+.c span{font-size:11px;line-height:14px;height:14px;color:var(--mute);white-space:nowrap}
+.c.ok{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.c.ok span{color:var(--blue);font-weight:600}
+.c.due span{color:var(--or);font-size:18px;line-height:12px}
+.c.off b{color:var(--mute)}
+.c.now b{color:var(--blue);font-weight:700}
+.days{list-style:none;margin:0;padding:0}
+.days li+li{border-top:1px solid var(--line)}
+.days button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:max-content minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 6px;cursor:pointer;font-size:17px;border-radius:10px}
+.days button:hover{background:var(--soft)}
+.days button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:-3px}
+.days b{white-space:nowrap;font-weight:500}
+.days .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days .rp{min-width:7.5em}
+.days .s{color:var(--mute);font-size:15px}
+.days .due .s{color:var(--ort)}
+.days .plan .n,.days .due .n,.days .off .n,.days .none .n{color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:12px 0}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;font-size:19px;font-weight:600;padding:14px 6px 0;border-top:1px solid var(--ink)}
+.tot span:nth-child(3){min-width:7.5em;text-align:right}
+.st{font-size:13px;color:var(--mute);text-align:center}
+.af{text-align:left}
+.pww{position:relative}
+.pww input{padding-right:110px}
+.pww .lk{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:40px}
+.pw2w{display:grid;gap:8px}
+#gseg{max-width:360px;margin:0 auto;width:100%}
+.acp{display:grid;gap:12px}
+#acct p{margin:0}
+
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fl{display:grid;gap:6px;font-size:15px;font-weight:600}
+.fl input,.fl .ig{font-weight:400}
+.fl .ig{min-height:48px}
+.fl .ig input{font-size:19px;font-weight:600;min-height:44px}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.8fr);gap:8px}
+.pcs button{padding:0 4px}
+.pcx{display:flex;align-items:center;gap:4px;font-weight:400;font-size:15px}
+.pcx input{flex:1;width:100%;font-size:15px;min-height:44px;text-align:center;padding:0 6px;border-radius:980px}
+.pcx.on input{border:2px solid var(--ink);font-weight:600}
+.rbf{display:flex;align-items:center;gap:12px}
+.rbf{padding:10px 14px;border-radius:12px;background:var(--soft)}
+.rbf span{flex:1}
+.rbl{list-style:none;margin:0;padding:0}
+.rbl li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
+.rbl li.empty{display:block}
+.rbs{grid-column:1/-1;display:flex;align-items:center;margin:-8px 0 6px}
+.rbs .lk{font-size:14px;min-height:36px;padding:4px;position:relative}
+.rbs input,.sug input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:0}
+.rbim{grid-column:1/-1;border:0;padding:0;margin:0 0 12px;background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;display:block}
+.rbim img{display:block;width:100%;max-height:360px;object-fit:contain}
+.rbim:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
+.rbim.gone{cursor:default;padding:12px;color:var(--mute);font:inherit;font-size:14px;text-align:left}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lh .lk{font-size:15px;white-space:nowrap;flex:none;text-decoration:none}
+.nw{white-space:nowrap}
+.sug{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--or) 12%,var(--card));border:1px solid color-mix(in srgb,var(--or) 35%,transparent)}
+.sug p{margin:0;font-size:15px}
+.sug .row{gap:8px}
+.sug label.btn{position:relative}
+.rbl li+li{border-top:1px solid var(--line)}
+.rw{all:unset;box-sizing:border-box;flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;cursor:pointer;border-radius:10px}
+.rw:hover{background:var(--soft)}
+.rw:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:-3px}
+.rt{overflow-wrap:anywhere}
+.rt small{display:block;color:var(--mute);font-size:14px}
+.ra{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rbl .x{width:36px;min-height:44px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;flex:none;font-family:inherit}
+.rbl .x:hover{color:light-dark(#d70015,#ff453a)}
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.viewer img{width:100%;height:100%;object-fit:contain;min-height:0}
+.viewer .btn{justify-self:center;background:#fff;color:#1d1d1f}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:color-mix(in srgb,var(--page) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar button{min-height:60px;border:0;background:transparent;color:var(--mute);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-selected=true]{color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:color-mix(in srgb,var(--ink) 90%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--page);border-radius:980px;padding:6px 8px 6px 20px;display:flex;gap:14px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.toast .lk{color:light-dark(#2997ff,#0066cc);font-size:15px;padding:8px 12px}
+@media(max-width:420px){.days button{grid-template-columns:max-content minmax(0,1fr) auto;font-size:16px}.days .rp{display:none}.tot{grid-template-columns:minmax(0,1fr) auto}.tot span:nth-child(2){display:none}.pvl li{grid-template-columns:5.4em minmax(0,1fr) auto}.step{grid-template-columns:52px minmax(0,1fr) 52px;gap:10px}.step button{height:52px}.hv input{font-size:52px}.d .t{margin:0 20%}.c{height:46px}.c b{font-size:15px}}
+@media(max-width:420px){#myj .tot span:nth-child(2){display:block}.wcol{grid-template-rows:auto 220px}.wb{font-size:10px}.wb b{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.d .t i{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="gate" id="gate">
+  <div class="gcard">
+    <div class="mini" aria-hidden="true"><i style="height:70%"></i><i style="height:85%"></i><i style="height:70%"></i><i class="o" style="height:70%"></i><i class="p" style="height:70%"></i><i class="p" style="height:45%"></i><i style="height:4%"></i></div>
+    <div class="gconf" id="gconf" hidden>
+      <p class="mute">Selamat datang kembali</p>
+      <h1>Kamu <span id="cfn"></span>?</h1>
+      <button class="btn pri wide" id="cfy" type="button">Iya, lanjut</button>
+      <button class="btn wide" id="cfx" type="button">Bukan, keluar</button>
+    </div>
+    <div class="gform" id="gform" hidden>
+    <h1>Jam kerja &amp; gaji</h1>
+    <div class="seg" role="radiogroup" aria-label="Masuk atau buat akun" id="gseg"><button type="button" role="radio" data-m="in" aria-checked="true">Masuk</button><button type="button" role="radio" data-m="up" aria-checked="false">Buat akun</button></div>
+    <form class="gf af" id="gf" novalidate>
+      <label for="nm">Nama</label>
+      <input id="nm" autocomplete="username" autocapitalize="words" maxlength="40" placeholder="Dave Predator" required>
+      <label for="pw">Password</label>
+      <div class="pww"><input id="pw" type="password" autocomplete="current-password" maxlength="200" required><button class="lk sm" id="pwt" type="button" aria-pressed="false" aria-label="Lihat password">Lihat</button></div>
+      <div id="pw2w" class="pw2w" hidden><label for="pw2">Ulangi password</label><input id="pw2" type="password" autocomplete="new-password" maxlength="200"></div>
+      <p class="err small" id="gerr" role="alert" hidden></p>
+      <button class="btn pri wide" id="go" type="submit">Masuk</button>
+    </form>
+    <p class="mute" id="gnote" style="font-size:15px"></p>
+    <p class="st">Lupa password? Minta pengelola aplikasi ini untuk meresetnya.</p>
+    </div>
+    <p class="st" id="gst"></p>
+  </div>
+</section>
+
+<section class="gate ob" id="onb" hidden>
+  <div class="gcard">
+    <p class="mute" id="obh">Halo</p>
+    <h1 class="q2">Gajimu sekarang per jam berapa?</h1>
+    <form class="gf" id="obf">
+      <label for="obr">Gaji per jam</label>
+      <span class="ig"><small>Rp</small><input id="obr" inputmode="numeric" autocomplete="off" placeholder="25.000" aria-describedby="obn"><small>/ jam</small></span>
+      <span class="oblbl" id="obql">Jam istirahat dihitung (dibayar)?</span>
+      <div class="seg" role="radiogroup" aria-labelledby="obql" id="obbp"><button type="button" role="radio" data-bp="0" aria-checked="true">Tidak dihitung</button><button type="button" role="radio" data-bp="1" aria-checked="false">Dihitung</button></div>
+      <p class="mute small" id="obbn"></p>
+      <button class="btn pri wide" type="submit">Lanjut</button>
+    </form>
+    <button class="lk" id="obs" type="button">Nanti saja</button>
+    <p class="st" id="obn">Bisa diubah kapan saja di tab Gaji &amp; rekap.</p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <!-- TAB 1: today -->
+  <div class="tab" id="t1">
+    <div class="wrap">
+      <div class="hd"><p class="hi" id="hi">Halo</p><button class="lk sw" type="button" data-sw>Keluar</button></div>
+    </div>
+    <main class="wrap">
+      <section class="card sum" id="sum" aria-live="polite">
+        <div class="top"><span class="mute" id="ml">Gajiku bulan ini</span><button class="lk" type="button" id="mr">Rekap</button></div>
+        <div class="amt" id="ma">Rp 0</div>
+        <p class="mute" id="mh"></p>
+      </section>
+      <section class="card ask" id="ask" aria-live="polite">
+        <p class="date" id="dt">Hari ini</p>
+        <svg class="okic" id="okic" viewBox="0 0 56 56" aria-hidden="true" hidden><circle cx="28" cy="28" r="28" fill="currentColor"/><path d="M17 29l7.5 7.5L39.5 21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="q" id="q">Apakah kamu kerja hari ini?</p>
+        <span class="tag" id="tag" hidden></span>
+        <div class="yn"><button type="button" id="yes" aria-pressed="false">Ya</button><button type="button" id="no" aria-pressed="false">Tidak</button></div>
+        <div class="more" id="more" hidden>
+          <p class="lbl">Berapa jam? <span class="mute">dari datang sampai pulang</span></p>
+          <div class="step">
+            <button type="button" id="minus" aria-label="Kurangi setengah jam">−</button>
+            <label class="hv" for="hrs"><input id="hrs" inputmode="decimal" autocomplete="off" aria-label="Jumlah jam"><span>jam</span></label>
+            <button type="button" id="plus" aria-label="Tambah setengah jam">+</button>
+          </div>
+          <p class="lbl">Istirahat berapa lama?</p>
+          <div class="bch" id="bch" role="radiogroup" aria-label="Lama istirahat">
+            <button type="button" role="radio" data-b="0">Tidak ada</button><button type="button" role="radio" data-b="30">30 menit</button><button type="button" role="radio" data-b="60">1 jam</button><button type="button" role="radio" data-b="90">1,5 jam</button><button type="button" role="radio" data-b="120">2 jam</button>
+          </div>
+          <p class="calc" id="calc"></p>
+          <button class="btn pri wide" id="save" type="button">Simpan</button>
+        </div>
+        <p class="done" id="done" hidden></p>
+        <div class="eds" id="eds" hidden><button class="lk sm" id="edit" type="button">Edit</button></div>
+        <div class="eds" id="edl" hidden><button class="lk sm" id="cancel" type="button">Batal</button><button class="lk sm" id="del" type="button">Kosongkan jawaban</button></div>
+      </section>
+      <div class="miss" id="miss" hidden><p class="mute">Belum dijawab, ketuk untuk mengisi:</p><div class="chips" id="missc"></div></div>
+      <button class="lk back" id="back" type="button" hidden>‹ Kembali ke hari ini</button>
+    </main>
+  </div>
+
+  <!-- TAB 2: pay rate & recap -->
+  <div class="tab" id="t2" hidden>
+    <div class="wrap">
+      <div class="hd"><h1>Gaji &amp; rekap</h1><button class="lk sw" type="button" data-sw>Keluar</button></div>
+    </div>
+    <main class="wrap">
+      <section class="card">
+        <h2>Gaji per jam</h2>
+        <label class="rate" for="rate"><span class="mute" style="font-weight:400">Berapa upahmu per jam?</span>
+          <span class="ig" id="igr"><small>Rp</small><input id="rate" inputmode="numeric" autocomplete="off" placeholder="25.000"><small>/ jam</small></span>
+        </label>
+        <div class="rate"><span>Jam istirahat</span>
+          <div class="seg" role="radiogroup" aria-label="Jam istirahat" id="seg"><button type="button" role="radio" data-bp="0" aria-checked="true">Tidak dihitung</button><button type="button" role="radio" data-bp="1" aria-checked="false">Dihitung (dibayar)</button></div>
+          <p class="mute small" id="bnote" style="font-weight:400"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="seg" role="radiogroup" aria-label="Periode rekap" id="per"><button type="button" role="radio" data-m="week" aria-checked="true">Minggu ini</button><button type="button" role="radio" data-m="month" aria-checked="false">Bulan ini</button></div>
+        <div class="wkn"><button class="nb" id="wp" type="button" aria-label="Sebelumnya">‹</button><span id="wkl">Minggu ini</span><button class="nb" id="wn" type="button" aria-label="Berikutnya">›</button></div>
+        <div class="big" id="pay">Rp 0</div>
+        <p class="sub" id="sub"></p>
+        <p class="mute" id="est" hidden></p>
+        <div class="strip" id="strip" aria-label="Hari dalam minggu"></div>
+        <div class="cal" id="cal" aria-label="Tanggal dalam bulan" hidden></div>
+        <ul class="days" id="days"></ul>
+        <div class="tot"><span>Total</span><span id="tj">0 jam</span><span id="tp">Rp 0</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Kirim rekap</h2>
+        <p class="mute small" id="msgl">Pesan yang akan dikirim:</p>
+        <div class="msg" id="msg" tabindex="0" aria-label="Pratinjau pesan"></div>
+        <div class="row"><a class="btn pri" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="cp" type="button">Salin pesan</button></div>
+        <button class="lk" id="tedit" type="button" aria-expanded="false" style="justify-self:start">Ubah template pesan</button>
+        <div class="tbox" id="tbox" hidden>
+          <label for="tpl" style="font-weight:600">Template pesanmu</label>
+          <textarea id="tpl" maxlength="3000" style="min-height:170px"></textarea>
+          <p class="mute small">Tulis pesanmu sendiri. Ketuk tombol di bawah untuk menyisipkan isian di posisi kursor. <b>Rekap</b> berisi daftar jam per hari dan totalnya.</p>
+          <div class="chips tch" id="tch">
+            <button class="chip" type="button" data-t="{rekap}">+ Rekap</button><button class="chip" type="button" data-t="{nama}">+ Nama</button><button class="chip" type="button" data-t="{periode}">+ Periode</button><button class="chip" type="button" data-t="{total}">+ Total gaji</button><button class="chip" type="button" data-t="{jam}">+ Total jam</button><button class="chip" type="button" data-t="{hari}">+ Hari kerja</button>
+          </div>
+          <p class="err small" id="twarn" hidden>Template belum berisi {rekap}, jadi rekap ditaruh di akhir pesan.</p>
+          <button class="lk" id="treset" type="button" style="justify-self:start;font-size:15px">Kembalikan ke template awal</button>
+        </div>
+      </section>
+      <section class="card" id="acct">
+        <h2>Akun</h2>
+        <p>Masuk sebagai <b id="acn"></b>. Masuk dengan nama dan password yang sama di HP dan komputer lain untuk melihat data yang sama.</p>
+        <div class="row"><button class="btn" id="acpb" type="button" aria-expanded="false" aria-controls="acp">Ganti password</button><button class="btn" id="aout" type="button">Keluar</button></div>
+        <form class="acp" id="acp" hidden novalidate>
+          <label class="fl" for="opw">Password lama<input id="opw" type="password" autocomplete="current-password" maxlength="200"></label>
+          <label class="fl" for="npw">Password baru (minimal 6 karakter)<input id="npw" type="password" autocomplete="new-password" maxlength="200"></label>
+          <p class="err small" id="acerr" role="alert" hidden></p>
+          <div class="row"><button class="btn pri" type="submit">Simpan password</button></div>
+        </form>
+      </section>
+      <p class="st" id="st"></p>
+    </main>
+  </div>
+
+  <!-- TAB 3: weekly schedule & reminder -->
+  <div class="tab" id="t3" hidden>
+    <div class="wrap">
+      <div class="hd"><h1>Jadwal</h1><button class="lk sw" type="button" data-sw>Keluar</button></div>
+    </div>
+    <main class="wrap">
+      <section class="card" id="myj" hidden>
+        <h2>Jadwal kerjamu</h2>
+        <div class="segs"><div class="seg" role="radiogroup" aria-label="Periode jadwal" id="jm"><button type="button" role="radio" data-m="week">Mingguan</button><button type="button" role="radio" data-m="month">Bulanan</button></div><div class="seg" role="radiogroup" aria-label="Bentuk tampilan" id="jv"><button type="button" role="radio" data-v="table">Tabel</button><button type="button" role="radio" data-v="cal">Kalender</button></div></div>
+        <div class="wkn"><button class="nb" id="jp" type="button" aria-label="Sebelumnya">‹</button><span id="jpl"></span><button class="nb" id="jn" type="button" aria-label="Berikutnya">›</button></div>
+        <p class="mute small" style="margin:-6px 0 -4px">Ketuk hari untuk mengubah jadwalnya.</p>
+        <ul class="days" id="jl"></ul>
+        <div class="wcal" id="jwc" hidden></div>
+        <div class="cal jcal" id="jmc" hidden></div>
+        <p class="empty" id="jemp" hidden>Belum ada jadwal di periode ini.</p>
+        <div class="tot jt" id="jtot"><span>Total</span><span id="jj">0 jam</span></div>
+        <div class="jed" id="jed" hidden>
+          <h3 id="jedh">Ubah jadwal</h3>
+          <div class="seg" role="radiogroup" aria-label="Kerja atau libur" id="jedt"><button type="button" role="radio" data-o="0">Kerja</button><button type="button" role="radio" data-o="1">Libur</button></div>
+          <div class="two" id="jedw"><label class="fl" for="jes">Mulai<input type="time" id="jes"></label><label class="fl" for="jee">Selesai<input type="time" id="jee"></label></div>
+          <div class="fl" id="jebw"><span id="jebl">Istirahat</span><div class="bch jeb" id="jeb" role="radiogroup" aria-labelledby="jebl"><button type="button" role="radio" data-b="0">Tidak ada</button><button type="button" role="radio" data-b="30">30 menit</button><button type="button" role="radio" data-b="60">1 jam</button><button type="button" role="radio" data-b="90">1,5 jam</button><button type="button" role="radio" data-b="120">2 jam</button></div></div>
+          <p class="calc" id="jecalc"></p>
+          <label class="fl" for="jwhy" id="jwl">Kenapa diubah?<input id="jwhy" maxlength="120" autocomplete="off"></label>
+          <p class="mute small" id="jeold" hidden></p>
+          <div class="row"><button class="btn pri" id="jesave" type="button">Simpan jadwal</button><button class="btn" id="jex" type="button">Batal</button></div>
+          <div class="row" style="justify-content:space-between"><button class="lk sm" id="jedel" type="button">Hapus jadwal hari ini</button><button class="lk sm" id="jeans" type="button">Isi jam kerja hari itu ›</button></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Isi jadwal mingguan</h2>
+        <div class="wkn"><button class="nb" id="sp" type="button" aria-label="Minggu sebelumnya">‹</button><span id="swl">Minggu ini</span><button class="nb" id="sn" type="button" aria-label="Minggu berikutnya">›</button></div>
+        <label class="btn pri drop wide" id="photo">Pilih / ambil foto jadwal<input type="file" id="img" accept="image/*"></label>
+        <p class="mute small" id="phint">Pilih foto jadwal dari galeri atau ambil foto baru. Bisa juga tempel teks di bawah.</p>
+        <div id="howto" hidden></div>
+        <textarea id="sch" aria-label="Teks jadwal" placeholder="Tulis jadwalmu di sini, contoh:
+Senin - Jumat 08.00-17.00
+Sabtu 08.00-13.00
+Minggu libur"></textarea>
+        <div class="row"><button class="btn" id="parse" type="button">Baca teks jadwal</button></div>
+        <p class="mute" id="busy" hidden></p>
+        <div id="pv"></div>
+      </section>
+
+      <section class="card">
+        <h2>Pengingat harian</h2>
+        <p class="mute">Pasang pengingat di kalender HP. Setiap hari pada jam yang kamu pilih, pengingat muncul dengan link ke halaman ini.</p>
+        <div class="row"><label for="rem" class="mute" style="font-weight:600">Jam</label><input type="time" id="rem" value="17:30" style="width:auto;flex:0 1 160px"><a class="btn pri" id="gcal" href="https://calendar.google.com/" target="_blank" rel="noopener">Pasang di Google Calendar</a></div>
+        <button class="lk" id="ics" type="button" hidden style="justify-self:start">Atau unduh file kalender (.ics) untuk iPhone / Outlook</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- TAB 4: reimburse -->
+  <div class="tab" id="t4" hidden>
+    <div class="wrap">
+      <div class="hd"><h1>Reimburse</h1><button class="lk sw" type="button" data-sw>Keluar</button></div>
+    </div>
+    <main class="wrap">
+      <section class="card">
+        <div class="wkn"><button class="nb" id="rbp" type="button" aria-label="Bulan sebelumnya">‹</button><span id="rbml">Bulan ini</span><button class="nb" id="rbn" type="button" aria-label="Bulan berikutnya">›</button></div>
+        <p class="mute" style="margin-bottom:-14px">Total reimburse</p>
+        <div class="big" id="rbtot">Rp 0</div>
+        <p class="sub" id="rbsub"></p>
+      </section>
+
+      <section class="card" id="rbform">
+        <h2 id="rbh">Tambah reimburse</h2>
+        <label class="btn pri drop wide" id="rbph"><span id="rbphl">Upload / foto struk</span><input type="file" id="rbimg" accept="image/*"></label>
+        <div class="rbf" id="rbfp" hidden><span class="small" id="rbfpt">✓ Foto struk terlampir</span><button class="lk sm" id="rbfx" type="button">Hapus foto</button></div>
+        <p class="mute small" id="rbnote"></p>
+        <p class="mute" id="rbbusy" hidden></p>
+        <label class="fl" for="rbt">Pesan apa?<input id="rbt" maxlength="120" autocomplete="off" placeholder="cokim kesukaan si Jomok"></label>
+        <div class="two">
+          <label class="fl" for="rba">Harga<span class="ig"><small>Rp</small><input id="rba" inputmode="numeric" autocomplete="off" placeholder="50.000"></span></label>
+          <label class="fl" for="rbd">Tanggal<input type="date" id="rbd"></label>
+        </div>
+        <div class="fl"><span id="rbpl">Di-reimburse berapa persen?</span>
+          <div class="bch pcs" id="rbpc" role="radiogroup" aria-labelledby="rbpl"><button type="button" role="radio" data-pc="20">20%</button><button type="button" role="radio" data-pc="40">40%</button><button type="button" role="radio" data-pc="60">60%</button><span class="pcx" id="rbpxw"><input id="rbpx" inputmode="numeric" maxlength="3" placeholder="Isi sendiri" aria-label="Isi persen sendiri"> %</span></div>
+        </div>
+        <p class="calc" id="rbcalc"></p>
+        <div class="row"><button class="btn pri" id="rbadd" type="button">Tambah ke reimburse</button><button class="btn" id="rbx" type="button" hidden>Batal</button></div>
+        <div class="sug" id="rbsug" role="status" hidden>
+          <p><b>Simpan juga foto struknya?</b><br><span id="rbsugt"></span> belum punya foto struk. Simpan fotonya di sini biar tidak hilang.</p>
+          <div class="row"><label class="btn pri">Simpan foto struk<input type="file" accept="image/*" id="rbsugf"></label><button class="lk sm" id="rbsugx" type="button">Nanti saja</button></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="lh"><h2 id="rblh">Daftar</h2><button class="lk sm" id="rbsh" type="button" aria-pressed="false" hidden>Lihat struk</button></div>
+        <ul class="rbl" id="rbl"></ul>
+        <div class="tot" id="rbtt"><span>Total</span><span id="rbj"></span><span id="rbk"></span></div>
+        <div class="row"><a class="btn pri" id="rbwa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="rbcp" type="button">Salin</button></div>
+        <p class="mute small">Foto struk tidak ikut terkirim lewat WhatsApp; kirim fotonya terpisah bila perlu.</p>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tabbar" aria-label="Menu">
+    <div class="in" role="tablist">
+      <button type="button" role="tab" data-t="1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Hari ini</button>
+      <button type="button" role="tab" data-t="2" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V13M10 20V8M15 20v-9M20 20V5"/></svg>Gaji &amp; rekap</button>
+      <button type="button" role="tab" data-t="3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>Jadwal</button>
+      <button type="button" role="tab" data-t="4" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 20.2 10.8 21l-2.4-1.6L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>Reimburse</button>
+    </div>
+  </nav>
+</div>
+
+<div class="viewer" id="rbv" hidden role="dialog" aria-label="Foto struk"><img alt="Foto struk"><button class="btn" id="rbvx" type="button">Tutup</button></div>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button class="lk" id="undo" type="button">Batalkan</button></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const PAGE_URL=location.href.split(/[?#]/)[0];
+const pad=n=>String(n).padStart(2,'0');
+const DN=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const DS=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const MS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const nf=new Intl.NumberFormat('id-ID'),hf=new Intl.NumberFormat('id-ID',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return key(d)};
+const monOf=k=>{const d=fromKey(k);d.setDate(d.getDate()-(d.getDay()+6)%7);return key(d)};
+const firstOf=k=>k.slice(0,8)+'01';
+const addM=(k,n)=>{const d=fromKey(firstOf(k));d.setMonth(d.getMonth()+n);return key(d)};
+const todayK=()=>key(new Date());
+const wdOf=k=>(fromKey(k).getDay()+6)%7;
+const toM=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const rp=n=>'Rp '+nf.format(Math.round(n));
+const fh=h=>hf.format(h)+' jam';
+const ft=t=>t.replace(':','.');
+const okT=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+const nT=t=>{const m=String(t||'').trim().match(/^(\d{1,2})[:.](\d{2})$/);if(!m)return null;const h=+m[1],mi=+m[2];return h<24&&mi<60?pad(h)+':'+pad(mi):null};
+const numH=v=>{const n=+String(v).trim().replace(',','.');return String(v).trim()!==''&&isFinite(n)&&n>=0&&n<=24?Math.round(n*100)/100:null};
+const clB=v=>Math.min(240,Math.max(0,Math.round(+v||0)));
+const span=(s,e,b)=>{let m=toM(e)-toM(s);if(m<=0)m+=1440;return Math.max(0,m-b)/60};
+const dayName=k=>{const d=fromKey(k);return`${DN[wdOf(k)]}, ${d.getDate()} ${MN[d.getMonth()]}`};
+const short=k=>{const d=fromKey(k);return`${DS[wdOf(k)]} ${d.getDate()} ${MS[d.getMonth()]}`};
+const wkLabel=m=>{const a=fromKey(m),b=fromKey(addD(m,6));return`${a.getDate()} ${MS[a.getMonth()]}${a.getFullYear()!==b.getFullYear()?' '+a.getFullYear():''} – ${b.getDate()} ${MS[b.getMonth()]} ${b.getFullYear()}`};
+const mLabel=k=>{const d=fromKey(k);return`${MN[d.getMonth()]} ${d.getFullYear()}`};
+const bTxt=m=>m>=60?hf.format(m/60)+' jam':m+' menit';
+const slugOf=n=>n.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+
+/* ---------- storage ---------- */
+const LS={get(k){try{return JSON.parse(localStorage.getItem('jk2:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('jk2:'+k,JSON.stringify(v))}catch(e){}}};
+let SM=null,smKnown=false;
+const cDay=d=>{if(!d||typeof d!=='object')return null;const o={};const p=numH(d.p),h=numH(d.h);if(d.p!=null&&p!=null)o.p=p;if(typeof d.pt==='string')o.pt=d.pt.slice(0,24);if(d.h!=null&&h!=null)o.h=h;if(d.off===true)o.off=true;if(d.b!=null&&isFinite(+d.b))o.b=clB(d.b);if(typeof d.why==='string'&&d.why.trim())o.why=d.why.slice(0,120);if(typeof d.was==='string'&&d.was)o.was=d.was.slice(0,24);return Object.keys(o).length?o:null};
+const cP=(o,name)=>{
+  const ver=(o&&+o.v)||0,brk=o&&o.brk!=null&&isFinite(+o.brk)?clB(o.brk):60;
+  const P={ts:Math.max(0,+(o&&o.ts)||0),name:String((o&&o.name)||name).slice(0,40),rate:Math.max(0,Math.round(+(o&&o.rate)||0)),rem:okT(o&&o.rem)?o.rem:'17:30',brk,bp:!!(o&&o.bp===true),tpl:typeof(o&&o.tpl)==='string'?o.tpl.slice(0,3000):'',ob:!!(o&&o.ob===true),rbp:o&&+o.rbp>=1&&+o.rbp<=100?Math.round(+o.rbp):null,rb:[],v:4,days:{}};
+  if(o&&Array.isArray(o.rb))for(const x of o.rb.slice(0,2000)){if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.d))continue;const a=Math.max(0,Math.round(+x.a||0)),pc=Math.min(100,Math.max(1,Math.round(+x.pc)||100));if(a)P.rb.push({id:String(x.id||rid()).slice(0,24),d:x.d,t:String(x.t||'Reimburse').slice(0,120),a,pc,f:x.f?1:0})}
+  if(o&&o.days&&typeof o.days==='object')for(const k of Object.keys(o.days))if(/^\d{4}-\d{2}-\d{2}$/.test(k)){const d=cDay(o.days[k]);if(!d)continue;
+    if(d.b==null&&ver<3)d.b=0;else if(d.b==null&&ver===3)d.b=Math.max(d.h||0,d.p||0)>4?brk:0;
+    P.days[k]=d}
+  return P};
+
+let P=null,pid=null,busy=false,again=false,tm=null,TOK=null,retryT=null;
+const CFG=window.JK_CONFIG||{};
+const API={url:String(CFG.url||'').trim().replace(/\/+$/,''),key:String(CFG.key||'').trim(),
+  ok(){return/^https:\/\/\S+$/.test(this.url)&&this.key.length>20},
+  async rpc(fn,args){const h={'Content-Type':'application/json',apikey:this.key};if(/^eyJ/.test(this.key))h.Authorization='Bearer '+this.key;
+    let r;try{r=await fetch(this.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args||{})})}catch(e){throw{code:'offline'}}
+    let j=null;try{j=await r.json()}catch(e){}
+    if(!r.ok)throw{code:r.status===404?'setup':'server',status:r.status};
+    if(j&&j.error)throw{code:j.error};return j}};
+const AERR={offline:'Tidak ada koneksi internet. Coba lagi.',setup:'Database belum disiapkan. Jalankan supabase.sql di Supabase (lihat README).',server:'Server sedang bermasalah. Coba lagi sebentar lagi.',
+  login_failed:'Nama atau password salah.',locked:'Terlalu sering salah password. Coba lagi 10 menit lagi.',name_taken:'Nama ini sudah dipakai. Pakai nama lain, atau pilih Masuk kalau ini akunmu.',
+  name_invalid:'Nama harus 2–40 huruf.',password_short:'Password minimal 6 karakter.',wrong_password:'Password lama salah.',session:'Sesi sudah berakhir. Masuk lagi dengan nama dan password.'};
+const aErr=e=>AERR[e&&e.code]||'Terjadi kesalahan. Coba lagi.';
+
+function save(){if(!P)return;P.ts=Date.now();LS.set(pid,P);if(!TOK)return;clearTimeout(tm);tm=setTimeout(flush,400)}
+async function flush(){
+  if(!TOK||!P)return;if(busy){again=true;return}busy=true;clearTimeout(retryT);const body=JSON.parse(JSON.stringify(P));
+  try{await API.rpc('jk_set',{p_token:TOK,p_id:'profile',p_data:body});setSt(ACC);phSync()}
+  catch(e){if(e.code==='session')expired();else{setSt(OFF);retryT=setTimeout(flush,15000)}}
+  busy=false;if(again){again=false;flush()}
+}
+const setSt=t=>{$('#st').textContent=t};
+const ACC='✓ Tersimpan di akunmu: sama di HP dan komputer.';
+const OFF='Belum tersimpan ke server (cek internet). Datamu aman di perangkat ini dan dikirim otomatis begitu tersambung.';
+/* newer copy on the server (another device) replaces what is shown */
+async function pull(){if(!TOK||!P||busy||tm&&!again&&false)return;
+  try{const r=await API.rpc('jk_get',{p_token:TOK,p_id:'profile'}),dd=r&&r.data;
+    if(dd&&(+dd.ts||0)>(+P.ts||0)&&P){P=cP(dd,P.name);LS.set(pid,P);$('#rate').value=P.rate?nf.format(P.rate):'';$('#rem').value=P.rem;render();setSt(ACC)}}
+  catch(e){if(e.code==='session')expired()}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+window.addEventListener('online',()=>{if(P)flush()});
+
+/* photos: kept on this device, and sent to the account so other devices can open them */
+const b2u=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(b)});
+const phQ=()=>{const a=LS.get('phq:'+pid);return Array.isArray(a)?a:[]};
+const phQset=a=>LS.set('phq:'+pid,[...new Set(a)].slice(-500));
+async function phUp(id){const b=await IDB.get(rbKey(id));if(!b||!TOK)return false;
+  try{await API.rpc('jk_photo_put',{p_token:TOK,p_id:'rb-'+id,p_mime:/^image\/(jpeg|png|webp|gif|heic|heif)$/.test(b.type)?b.type:'image/jpeg',p_b64:await b2u(b)});phQset(phQ().filter(x=>x!==id));return true}
+  catch(e){if(e.code==='session')expired();return false}}
+function phSet(id,b){IDB.put(rbKey(id),b);phQset([...phQ(),id]);phUp(id)}
+function phDel(id){IDB.del(rbKey(id));phQset(phQ().filter(x=>x!==id));if(TOK)API.rpc('jk_photo_del',{p_token:TOK,p_id:'rb-'+id}).catch(()=>{})}
+let phBusy=false;async function phSync(){if(phBusy)return;phBusy=true;try{for(const id of phQ()){if(!P||!P.rb.some(x=>x.id===id&&x.f)){phQset(phQ().filter(x=>x!==id));continue}if(!await phUp(id))break}}finally{phBusy=false}}
+async function phBlob(id){const k=rbKey(id);let b=await IDB.get(k);if(b||!TOK)return b||null;
+  try{const r=await API.rpc('jk_photo_get',{p_token:TOK,p_id:'rb-'+id});const d=r&&r.data;if(!d||!d.b64)return null;
+    b=await(await fetch('data:'+d.mime+';base64,'+d.b64)).blob();IDB.put(k,b);return b}catch(e){return null}}
+
+function photoUI(){$('#photo').hidden=$('#phint').hidden=true;$('#parse').classList.add('pri')}
+
+/* ---------- gate & tabs ---------- */
+let gMode='in';
+function gDraw(){for(const b of document.querySelectorAll('#gseg button'))b.setAttribute('aria-checked',String(b.dataset.m===gMode));
+  const up=gMode==='up';$('#pw2w').hidden=!up;$('#go').textContent=up?'Buat akun':'Masuk';$('#pw').autocomplete=up?'new-password':'current-password';
+  $('#gnote').textContent=up?'Ingat nama dan passwordnya. Pakai yang sama untuk masuk di HP dan komputer lain.':'Pakai nama dan password yang sama di HP dan komputer supaya datanya sama.';$('#gerr').hidden=true}
+$('#gseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;gMode=b.dataset.m;gDraw()});
+$('#pwt').onclick=()=>{const s=$('#pw').type==='password';$('#pw').type=$('#pw2').type=s?'text':'password';$('#pwt').textContent=s?'Sembunyikan':'Lihat';$('#pwt').setAttribute('aria-pressed',String(s))};
+const gErr=t=>{$('#gerr').textContent=t;$('#gerr').hidden=false};
+$('#gf').addEventListener('submit',async e=>{e.preventDefault();
+  const n=$('#nm').value.trim().replace(/\s+/g,' '),pw=$('#pw').value,up=gMode==='up';
+  if(n.length<2){gErr(AERR.name_invalid);$('#nm').focus();return}
+  if(up&&pw.length<6){gErr(AERR.password_short);$('#pw').focus();return}
+  if(!pw){gErr('Isi passwordnya.');$('#pw').focus();return}
+  if(up&&pw!==$('#pw2').value){gErr('Password dan ulangi password belum sama.');$('#pw2').focus();return}
+  $('#go').disabled=true;$('#go').textContent=up?'Membuat akun…':'Masuk…';$('#gerr').hidden=true;
+  try{const r=await API.rpc(up?'jk_signup':'jk_login',{p_name:n,p_password:pw});LS.set('sess',{t:r.token,n:r.name});$('#pw').value=$('#pw2').value='';await enter()}
+  catch(err){gErr(aErr(err))}
+  finally{$('#go').disabled=false;$('#go').textContent=gMode==='up'?'Buat akun':'Masuk'}
+});
+function showForm(msg){$('#gconf').hidden=true;$('#gform').hidden=false;gDraw();if(msg)gErr(msg)}
+function showConf(n){$('#cfn').textContent=n;$('#gform').hidden=true;$('#gconf').hidden=false}
+function toGate(){try{document.activeElement&&document.activeElement.blur()}catch(e){}clearTimeout(tm);clearTimeout(retryT);P=null;TOK=null;parsed=null;$('#pv').innerHTML='';$('#sch').value='';$('#tbox').hidden=true;$('#tedit').textContent='Ubah template pesan';$('#tedit').setAttribute('aria-expanded','false');$('#acp').hidden=true;
+  $('#app').hidden=true;$('#onb').hidden=true;$('#gate').hidden=false;$('#toast').hidden=true;window.scrollTo(0,0)}
+function expired(){const s=LS.get('sess');LS.set('sess',null);toGate();showForm(AERR.session);if(s&&s.n)$('#nm').value=s.n;gMode='in';gDraw();gErr(AERR.session);$('#pw').focus()}
+async function logout(){if(busy||tm){clearTimeout(tm);await flush()}const s=LS.get('sess');if(s&&s.t)API.rpc('jk_logout',{p_token:s.t}).catch(()=>{});LS.set('sess',null);toGate();showForm();$('#nm').value=s&&s.n||'';gMode='in';gDraw();$('#pw').focus()}
+
+async function enter(){
+  const s=LS.get('sess');if(!s||!s.t||!s.n){showForm();return}
+  TOK=s.t;const name=String(s.n).slice(0,40);pid='u-'+slugOf(name);
+  $('#cfy').disabled=true;$('#cfy').textContent='Membuka…';
+  let dd=null,off=false;
+  try{const r=await API.rpc('jk_get',{p_token:TOK,p_id:'profile'});dd=r&&r.data}
+  catch(e){if(e.code==='session'){$('#cfy').disabled=false;$('#cfy').textContent='Iya, lanjut';expired();return}off=true}
+  const L=LS.get(pid),up=!!(L&&typeof L==='object'&&(!dd||(+L.ts||0)>(+dd.ts||0))),data=up?L:(dd||L);
+  P=cP(data,name);P.name=name;
+  if(up&&!off)save();else if(dd)LS.set(pid,P);
+  rbm=firstOf(todayK());$('#rbv').hidden=true;rbShow=false;rbSug=null;$('#rbsug').hidden=true;jek=null;$('#jed').hidden=true;
+  const t=todayK();mode='week';view=monOf(t);mview=firstOf(t);sw=monOf(t);jw=monOf(t);jmo=firstOf(t);select(t);
+  setSt(off?OFF:ACC);if(off)retryT=setTimeout(flush,15000);else phSync();
+  $('#rate').value=P.rate?nf.format(P.rate):'';$('#rem').value=P.rem;$('#acn').textContent=name;
+  undoRb=null;rbReset();
+  $('#gate').hidden=true;$('#cfy').disabled=false;$('#cfy').textContent='Iya, lanjut';
+  if(!P.rate&&!P.ob){$('#obh').textContent='Halo, '+P.name;$('#obr').value='';obBp=P.bp;obDraw();$('#onb').hidden=false;window.scrollTo(0,0);$('#obr').focus();return}
+  $('#app').hidden=false;showTab(1);
+}
+let obBp=false;
+function obDraw(){for(const b of document.querySelectorAll('#obbp button'))b.setAttribute('aria-checked',String((b.dataset.bp==='1')===obBp));$('#obbn').textContent=obBp?'Jam dari datang sampai pulang dibayar penuh, termasuk istirahat.':'Lama istirahat tiap hari dipotong dari jam kerja.'}
+$('#obbp').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;obBp=b.dataset.bp==='1';obDraw()});
+function finishOb(){P.ob=true;save();$('#onb').hidden=true;$('#app').hidden=false;$('#rate').value=P.rate?nf.format(P.rate):'';showTab(1)}
+$('#obr').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'').slice(0,9)||0;e.target.value=v?nf.format(v):''});
+$('#obf').addEventListener('submit',e=>{e.preventDefault();const v=+$('#obr').value.replace(/\D/g,'')||0;if(!v){$('#obr').focus();toast('Isi gaji per jam, atau pilih Nanti saja');return}P.rate=v;P.bp=obBp;finishOb();toast(`Gaji ${rp(v)} / jam, istirahat ${obBp?'dihitung':'tidak dihitung'}`)});
+$('#obs').onclick=()=>finishOb();
+function showTab(n){
+  tab=n;for(const i of[1,2,3,4])$('#t'+i).hidden=n!==i;$('#toast').hidden=true;
+  for(const b of document.querySelectorAll('.tabbar [data-t]'))b.setAttribute('aria-selected',String(+b.dataset.t===n));
+  window.scrollTo(0,0);render();
+}
+document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)showTab(+b.dataset.t)});
+let undoDel=null;
+for(const b of document.querySelectorAll('[data-sw]'))b.onclick=()=>logout();
+$('#aout').onclick=()=>logout();
+$('#acpb').onclick=()=>{const o=$('#acp').hidden;$('#acp').hidden=!o;$('#acpb').setAttribute('aria-expanded',String(o));$('#acerr').hidden=true;if(o)$('#opw').focus()};
+$('#acp').addEventListener('submit',async e=>{e.preventDefault();const o=$('#opw').value,n=$('#npw').value,er=$('#acerr');er.hidden=true;
+  if(n.length<6){er.textContent=AERR.password_short;er.hidden=false;$('#npw').focus();return}
+  try{await API.rpc('jk_passwd',{p_token:TOK,p_old:o,p_new:n});$('#opw').value=$('#npw').value='';$('#acp').hidden=true;$('#acpb').setAttribute('aria-expanded','false');toast('Password diganti. Perangkat lain perlu masuk lagi.')}
+  catch(err){if(err.code==='session'){expired();return}er.textContent=aErr(err);er.hidden=false}});
+
+/* ---------- day logic ---------- */
+let edit=false,tab=1,mode='week',view=monOf(todayK()),mview=firstOf(todayK()),sw=monOf(todayK()),sel=todayK(),yesOpen=false,bSel=60,undo=null,parsed=null;
+const gd=k=>P.days[k]||null;
+const brkOf=d=>d&&d.b!=null?d.b:P.brk;
+const paid=(g,b)=>P.bp?g:Math.max(0,Math.round((g-b/60)*100)/100);
+function state(k){
+  const d=gd(k);if(d&&d.h!=null)return'ok';if(d&&d.off)return'off';
+  if(d&&d.p!=null){const t=todayK();if(k<t)return'due';if(k>t)return'plan';const n=new Date();return n.getHours()*60+n.getMinutes()>=toM(P.rem)?'due':'plan'}
+  return'none';
+}
+function dues(){const t=todayK(),out=[];for(let k=addD(monOf(t),-7);k<t;k=addD(k,1))if(state(k)==='due')out.push(k);return out}
+function lastH(){const ks=Object.keys(P.days).filter(k=>P.days[k].h!=null).sort();return ks.length?P.days[ks[ks.length-1]].h:8+P.brk/60}
+function info(k){const d=gd(k),s=state(k);return{k,d,s,h:s==='ok'?paid(d.h,brkOf(d)):0,p:d&&d.p!=null&&(s==='plan'||s==='due')?paid(d.p,brkOf(d)):0}}
+function periodKeys(){
+  if(mode==='week')return[...Array(7)].map((_,i)=>addD(view,i));
+  const out=[];for(let k=mview;k.slice(0,7)===mview.slice(0,7);k=addD(k,1))out.push(k);return out;
+}
+function select(k){
+  sel=k;const d=gd(k);yesOpen=false;edit=false;
+  $('#hrs').value=hf.format(d&&d.h!=null?d.h:d&&d.p!=null?d.p:lastH());
+  bSel=d&&d.b!=null?d.b:P.brk;
+}
+
+function render(){if(!P)return;$('#hi').textContent='Halo, '+P.name;renderSum();renderAsk();renderT2();renderRb()}
+function renderSum(){
+  const t=todayK(),m=firstOf(t),all=[];for(let k=m;k.slice(0,7)===m.slice(0,7);k=addD(k,1))all.push(info(k));
+  const h=all.reduce((a,x)=>a+x.h,0),n=all.filter(x=>x.s==='ok').length,wk=[...Array(7)].map((_,i)=>info(addD(monOf(t),i))).reduce((a,x)=>a+x.h,0);
+  $('#ml').textContent='Gajiku sejauh ini · '+MN[fromKey(t).getMonth()];
+  $('#ma').classList.toggle('no',!P.rate);
+  if(!P.rate){$('#ma').textContent='Rp –';$('#mh').innerHTML=(n?`<span>${esc(fh(h))} dari ${n} hari kerja</span> · `:'')+'<span>Isi gaji per jam dulu</span> <span>agar totalnya muncul.</span>';$('#mr').textContent='Isi gaji';return}
+  $('#ma').textContent=rp(h*P.rate);$('#mr').textContent='Rekap';
+  $('#mh').innerHTML=n?`<span>${esc(fh(h))} dari ${n} hari kerja</span> · <span>minggu ini ${esc(rp(wk*P.rate))}</span>`:'Belum ada hari kerja yang dicatat bulan ini.';
+}
+
+function renderAsk(){
+  const k=sel,d=gd(k),s=state(k),t=todayK(),isT=k===t,isY=k===addD(t,-1);
+  $('#dt').textContent=isT?'Hari ini · '+dayName(k):isY?'Kemarin · '+dayName(k):dayName(k);
+  const ans=s==='ok'||s==='off',saved=ans&&!edit;
+  $('#q').textContent=saved?'Tersimpan':isT?'Apakah kamu kerja hari ini?':isY?'Apakah kamu kerja kemarin?':'Apakah kamu kerja hari itu?';
+  $('#okic').toggleAttribute('hidden',!saved);$('.yn').hidden=saved;$('#eds').hidden=!saved;$('#edl').hidden=!(ans&&edit);
+  const tag=$('#tag');tag.hidden=!(d&&d.pt);tag.className='tag'+(s==='due'?' due':'');tag.textContent=d&&d.pt?'Jadwal '+d.pt:'';
+  $('#yes').setAttribute('aria-pressed',String(yesOpen||s==='ok'));
+  $('#no').setAttribute('aria-pressed',String(!yesOpen&&s==='off'));
+  $('#more').hidden=saved||!yesOpen;
+  for(const b of document.querySelectorAll('#bch button'))b.setAttribute('aria-checked',String(+b.dataset.b===bSel));
+  $('#save').textContent=s==='ok'?'Simpan perubahan':'Simpan';
+  const done=$('#done');done.hidden=!saved;
+  if(saved&&s==='ok'){const h=paid(d.h,brkOf(d));done.innerHTML=`Kerja <b>${esc(fh(h))}</b>${P.rate?' · <b>'+esc(rp(h*P.rate))+'</b>':''}${h!==d.h||brkOf(d)?`<small>${esc(fh(d.h))}${brkOf(d)?`, istirahat ${esc(bTxt(brkOf(d)))} ${P.bp?'ikut dibayar':'tidak dihitung'}`:''}</small>`:''}`}
+  else if(saved)done.innerHTML='<b>Tidak kerja</b><small>Dihitung kosong (Rp 0)</small>';
+  const du=dues().filter(x=>x!==k);$('#miss').hidden=!du.length;
+  $('#missc').innerHTML=du.map(x=>`<button class="chip" type="button" data-k="${x}">${esc(short(x))}</button>`).join('');
+  $('#back').hidden=isT;
+  calc();
+}
+function calc(){const g=numH($('#hrs').value);if(g==null){$('#calc').textContent='Isi angka 0 sampai 24';return}
+  const b=bSel,h=paid(g,b);let t=!P.bp&&b>0?`${fh(g)} − istirahat ${bTxt(b)} = ${fh(h)}`:P.bp&&b>0?`${fh(g)}, istirahat ikut dibayar`:fh(g);
+  $('#calc').textContent=P.rate?`${t} × ${rp(P.rate)} = ${rp(h*P.rate)}`:t+' · isi gaji per jam di tab Gaji & rekap'}
+
+function renderT2(){
+  const t=todayK(),keys=periodKeys(),all=keys.map(info);
+  const conf=all.reduce((a,x)=>a+x.h,0),planLeft=all.reduce((a,x)=>a+x.p,0),worked=all.filter(x=>x.s==='ok').length;
+  const isNow=mode==='week'?view===monOf(t):mview===firstOf(t);
+  $('#swl').textContent=(sw===monOf(t)?'Minggu ini · ':sw===addD(monOf(t),7)?'Minggu depan · ':'')+wkLabel(sw);
+  renderJ();
+  $('#igr').classList.toggle('need',!P.rate);
+  for(const b of document.querySelectorAll('#seg button'))b.setAttribute('aria-checked',String((b.dataset.bp==='1')===P.bp));
+  $('#bnote').textContent=P.bp?'Istirahat ikut dibayar: jam dari datang sampai pulang dihitung penuh.':'Lama istirahat yang dipilih tiap hari dipotong dari jam kerja.';
+  for(const b of document.querySelectorAll('#per button'))b.setAttribute('aria-checked',String(b.dataset.m===mode));
+  $('#wkl').textContent=mode==='week'?(isNow?'Minggu ini · ':'')+wkLabel(view):mLabel(mview);
+  $('#pay').textContent=rp(conf*P.rate);
+  $('#sub').textContent=`${fh(conf)} · ${worked} hari kerja`;
+  const est=!P.rate?'Isi gaji per jam di atas untuk melihat totalnya.':planLeft?`Perkiraan sampai akhir ${mode==='week'?'minggu':'bulan'}: ${rp((conf+planLeft)*P.rate)} jika sesuai jadwal.`:'';
+  $('#est').hidden=!est;$('#est').textContent=est;
+  $('#strip').hidden=mode!=='week';$('#cal').hidden=mode!=='month';
+  if(mode==='week'){
+    const mx=Math.max(10,...all.map(x=>Math.max(x.h,x.p)));
+    $('#strip').innerHTML=all.map((x,i)=>{
+      const v=x.s==='ok'?hf.format(x.h):x.s==='off'?'tidak':x.p?hf.format(x.p):'';
+      const bar=x.s==='ok'?`<i class="h" style="height:${(x.h/mx*100).toFixed(1)}%"></i>`:x.p?`<i class="p" style="height:${(x.p/mx*100).toFixed(1)}%"></i>`:'';
+      return`<button type="button" class="d ${x.s}${x.k===t?' now':''}" data-k="${x.k}" aria-label="${esc(dayName(x.k))}"><span class="v">${esc(v)}</span><span class="t">${bar}</span><span class="l"><b>${DS[i]}</b>${fromKey(x.k).getDate()}</span></button>`}).join('');
+  }else{
+    $('#cal').innerHTML=DS.map(d=>`<span class="ch">${d}</span>`).join('')+'<span></span>'.repeat(wdOf(keys[0]))+all.map(x=>{
+      const v=x.s==='ok'?hf.format(x.h)+'j':x.s==='off'?'–':x.s==='due'?'•':x.p?hf.format(x.p)+'j':'';
+      return`<button type="button" class="c ${x.s}${x.k===t?' now':''}" data-k="${x.k}" aria-label="${esc(dayName(x.k))}"><b>${fromKey(x.k).getDate()}</b><span>${esc(v)}</span></button>`}).join('');
+  }
+  const rows=all.filter(x=>mode==='week'||x.s!=='none');
+  $('#days').innerHTML=rows.length?rows.map(x=>{
+    const s=x.s==='ok'?(!P.bp&&brkOf(x.d)>0?'ist. '+bTxt(brkOf(x.d)):'Kerja'):x.s==='off'?'Tidak kerja':x.s==='due'?'Belum dijawab':x.s==='plan'?'Jadwal':x.k<=t?'Belum dijawab':'';
+    const h=x.s==='ok'?fh(x.h):x.p?fh(x.p):x.s==='off'?'0 jam':'–';
+    const r=x.s==='ok'&&P.rate?rp(x.h*P.rate):x.s==='off'?'Rp 0':'–';
+    return`<li class="${x.s}"><button type="button" data-k="${x.k}"><b>${esc(short(x.k))}</b><span class="s">${esc(s)}</span><span class="n">${esc(h)}</span><span class="n rp">${esc(r)}</span></button></li>`}).join(''):'<li class="empty">Belum ada isian di bulan ini.</li>';
+  $('#tj').textContent=fh(conf);$('#tp').textContent=rp(conf*P.rate);
+  const msg=message(all,conf,worked);$('#msg').textContent=msg;$('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('#msgl').textContent='Pesan untuk '+(mode==='week'?'minggu ':'bulan ')+perTxt()+':';
+  $('#twarn').hidden=!(P.tpl||'').trim()||/\{\s*rekap\s*\}/i.test(P.tpl);
+  $('#gcal').href=gcal();
+}
+const TPL0='Halo,\nBerikut rekap jam kerja saya, {nama}, untuk {periode}:\n\n{rekap}\n\nTerima kasih.';
+const perTxt=()=>mode==='week'?wkLabel(view):mLabel(mview);
+function message(all,conf,worked){
+  const t=(P.tpl||'').trim()?P.tpl:TPL0,body=recap(all,conf,worked),has=/\{\s*rekap\s*\}/i.test(t);
+  const v={rekap:body,nama:P.name,periode:perTxt(),total:rp(conf*P.rate),jam:fh(conf),hari:String(worked)};
+  const out=t.replace(/\{\s*(rekap|nama|periode|total|jam|hari)\s*\}/gi,(m,k)=>v[k.toLowerCase()]);
+  return has?out:out.replace(/\s+$/,'')+'\n\n'+body;
+}
+function recap(all,conf,worked){
+  let s='';
+  for(const x of all){if(x.s!=='ok')continue;const d=fromKey(x.k);
+    s+=`${DS[wdOf(x.k)]} ${d.getDate()}/${d.getMonth()+1}: ${fh(x.h)}`+(x.h!==x.d.h?` (${fh(x.d.h)} − istirahat ${bTxt(brkOf(x.d))})`:'')+'\n'}
+  const off=all.filter(x=>x.s==='off').length,un=all.filter(x=>x.s==='due');
+  s+=`\nHari kerja: ${worked}`+(off?` · Tidak kerja: ${off}`:'')+(un.length?`\nBelum dijawab: ${un.map(x=>short(x.k)).join(', ')}`:'');
+  return s+`\nIstirahat: ${P.bp?'dihitung (dibayar)':'tidak dihitung'}\nTotal: ${fh(conf)} × ${rp(P.rate)} = ${rp(conf*P.rate)}`;
+}
+function gcal(){
+  const[h,m]=P.rem.split(':').map(Number),a=new Date();a.setHours(h,m,0,0);const b=new Date(a.getTime()+600000);
+  const f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
+  let tz='Asia/Jakarta';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
+  return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Apakah kamu kerja hari ini?')+'&details='+encodeURIComponent('Buka, tulis namamu, lalu jawab Ya atau Tidak:\n'+PAGE_URL)+'&dates='+f(a)+'/'+f(b)+'&ctz='+encodeURIComponent(tz)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY');
+}
+function ics(){
+  const[h,m]=P.rem.split(':').map(Number),a=new Date();a.setHours(h,m,0,0);const b=new Date(a.getTime()+600000);
+  const u=x=>`${x.getUTCFullYear()}${pad(x.getUTCMonth()+1)}${pad(x.getUTCDate())}T${pad(x.getUTCHours())}${pad(x.getUTCMinutes())}00Z`;
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jam Kerja//ID','BEGIN:VEVENT','UID:jamkerja-'+Date.now()+'@jam-kerja','DTSTAMP:'+u(new Date()),'DTSTART:'+u(a),'DTEND:'+u(b),'RRULE:FREQ=DAILY','SUMMARY:Apakah kamu kerja hari ini?','DESCRIPTION:Buka halaman ini\\, tulis namamu\\, lalu jawab Ya atau Tidak: '+PAGE_URL,'URL:'+PAGE_URL,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Isi jam kerja hari ini','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+}
+
+/* ---------- "Jadwal kerjamu": week or month, as a table or a calendar ---------- */
+let jm='week',jv='table',jw=monOf(todayK()),jmo=firstOf(todayK());
+{const o=LS.get('jview');if(o&&(o.m==='week'||o.m==='month'))jm=o.m;if(o&&(o.v==='table'||o.v==='cal'))jv=o.v}
+const tSE=pt=>{const m=String(pt||'').match(/(\d{2})\.(\d{2})\D+(\d{2})\.(\d{2})/);if(!m)return null;const s=+m[1]*60+ +m[2];let e=+m[3]*60+ +m[4];if(e<=s)e+=1440;return{s,e,a:m[1]+'.'+m[2],b:m[3]+'.'+m[4]}};
+function jinfo(k){const d=gd(k);if(!d||!d.pt)return{k,s:'none',h:0};const why=d.why||'',was=d.was&&d.was!==d.pt?d.was:'',chg=!!d.was;if(d.pt==='Libur'||d.p==null)return{k,s:'off',h:0,why,was,chg};
+  return{k,s:'plan',h:paid(d.p,brkOf(d)),pt:d.pt,t:tSE(d.pt),why,was,chg}}
+const whyTxt=x=>x.why?(x.was?`Diubah dari ${x.was}: ${x.why}`:x.chg?`Diubah: ${x.why}`:`Ket: ${x.why}`):'';
+function renderJ(){
+  const t=todayK(),any=Object.values(P.days).some(d=>d&&d.pt);$('#myj').hidden=!any;if(!any)return;
+  for(const b of document.querySelectorAll('#jm button'))b.setAttribute('aria-checked',String(b.dataset.m===jm));
+  for(const b of document.querySelectorAll('#jv button'))b.setAttribute('aria-checked',String(b.dataset.v===jv));
+  let ks=[];if(jm==='week')ks=[...Array(7)].map((_,i)=>addD(jw,i));else for(let k=jmo;k.slice(0,7)===jmo.slice(0,7);k=addD(k,1))ks.push(k);
+  $('#jpl').textContent=jm==='week'?(jw===monOf(t)?'Minggu ini · ':jw===addD(monOf(t),7)?'Minggu depan · ':'')+wkLabel(jw):mLabel(jmo);
+  const all=ks.map(jinfo),has=all.some(x=>x.s!=='none'),th=all.reduce((a,x)=>a+x.h,0),nd=all.filter(x=>x.s==='plan').length;
+  $('#jemp').hidden=has;$('#jtot').hidden=!has;
+  $('#jl').hidden=!has||jv!=='table';$('#jwc').hidden=!has||jv!=='cal'||jm!=='week';$('#jmc').hidden=!has||jv!=='cal'||jm!=='month';
+  $('#jj').textContent=`${fh(th)} · ${nd} hari`;
+  if(!has)return;
+  if(jv==='table'){
+    const rows=jm==='week'?all:all.filter(x=>x.s!=='none');
+    $('#jl').innerHTML=rows.map(x=>`<li class="${x.s}${x.k===t?' now':''}${x.k===jek?' sel':''}"><button type="button" data-k="${x.k}"><b>${esc(short(x.k))}</b><span class="s">${esc(x.s==='plan'?x.pt:x.s==='off'?'Libur':'Belum ada jadwal')}${x.why?`<small>${esc(whyTxt(x))}</small>`:''}</span><span class="n">${esc(x.s==='plan'?fh(x.h):x.s==='off'?'0 jam':'–')}</span></button></li>`).join('');
+  }else if(jm==='week'){
+    const ts=all.filter(x=>x.t);let lo=ts.length?Math.floor(Math.min(...ts.map(x=>x.t.s))/60):7,hi=ts.length?Math.ceil(Math.max(...ts.map(x=>x.t.e))/60):18;
+    if(hi-lo<8){hi=Math.min(lo+8,30)}const R=(hi-lo)*60;
+    $('#jwc').innerHTML=all.map((x,i)=>{const d=fromKey(x.k);let body='';
+      if(x.t){const top=(x.t.s-lo*60)/R*100,h=(x.t.e-x.t.s)/R*100;body=`<i class="wb" style="top:${top.toFixed(1)}%;height:${h.toFixed(1)}%"><span>${x.t.a}</span><b>${esc(hf.format(x.h))}j</b><span>${x.t.b}</span></i>`}
+      else if(x.s==='off')body='<span class="wl">Libur</span>';
+      return`<button type="button" class="wcol${x.k===t?' now':''}${x.k===jek?' sel':''}" data-k="${x.k}" aria-label="${esc(dayName(x.k)+': '+(x.t?x.pt+', '+fh(x.h):x.s==='off'?'libur':'belum ada jadwal')+(x.why?'. '+whyTxt(x):''))}"><span class="wh">${DS[i]}<b>${d.getDate()}</b>${x.why?'<span class="cdot"></span>':''}</span><span class="wtr">${body}</span></button>`}).join('');
+  }else{
+    $('#jmc').innerHTML=DS.map(d=>`<span class="ch">${d}</span>`).join('')+'<span></span>'.repeat(wdOf(ks[0]))+all.map(x=>{
+      const v=x.t?`<span>${x.t.a}</span><span>${x.t.b}</span>`:x.s==='off'?'<span class="lb">Libur</span>':'';
+      return`<button type="button" class="c ${x.s==='plan'?'sc':x.s}${x.k===t?' now':''}${x.k===jek?' sel':''}" data-k="${x.k}" aria-label="${esc(dayName(x.k)+': '+(x.t?x.pt:x.s==='off'?'libur':'belum ada jadwal')+(x.why?'. '+whyTxt(x):''))}"><b>${fromKey(x.k).getDate()}</b>${v}${x.why?'<span class="cdot"></span>':''}</button>`}).join('');
+  }
+}
+$('#jm').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;jm=b.dataset.m;LS.set('jview',{m:jm,v:jv});renderJ()});
+$('#jv').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;jv=b.dataset.v;LS.set('jview',{m:jm,v:jv});renderJ()});
+$('#jp').onclick=()=>{if(jm==='week')jw=addD(jw,-7);else jmo=addM(jmo,-1);renderJ()};
+$('#jn').onclick=()=>{if(jm==='week')jw=addD(jw,7);else jmo=addM(jmo,1);renderJ()};
+for(const id of['#jl','#jwc','#jmc'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openJed(b.dataset.k)});
+/* edit one day of the saved schedule, with the reason it changed */
+let jek=null,jeOff=false,jeB=60;
+function jeDraw(){for(const b of document.querySelectorAll('#jedt button'))b.setAttribute('aria-checked',String((b.dataset.o==='1')===jeOff));
+  for(const b of document.querySelectorAll('#jeb button'))b.setAttribute('aria-checked',String(+b.dataset.b===jeB));
+  $('#jedw').hidden=$('#jebw').hidden=jeOff;
+  const s=$('#jes').value,e=$('#jee').value;
+  if(jeOff)$('#jecalc').textContent='Hari ini libur (0 jam).'.replace('Hari ini','Hari itu');
+  else if(!okT(s)||!okT(e)||s===e)$('#jecalc').textContent='Isi jam mulai dan selesai.';
+  else{const g=span(s,e,0),h=paid(g,jeB);$('#jecalc').textContent=!P.bp&&jeB?`${fh(g)} − istirahat ${bTxt(jeB)} = ${fh(h)}`:fh(g)}}
+function openJed(k){
+  jek=k;const d=gd(k),t=d&&d.pt&&d.pt!=='Libur'?tSE(d.pt):null,has=!!(d&&d.pt);
+  jeOff=!!(d&&d.pt==='Libur');jeB=d&&d.b!=null?d.b:P.brk;
+  $('#jes').value=t?t.a.replace('.',':'):'08:00';$('#jee').value=t?t.b.replace('.',':'):'17:00';$('#jwhy').value='';
+  $('#jedh').textContent=(has?'Ubah jadwal ':'Tambah jadwal ')+dayName(k);
+  $('#jwl').firstChild.textContent=has?'Kenapa diubah?':'Keterangan (opsional)';
+  $('#jwhy').placeholder=has?'dave npd akut mager liatnya':'Lembur akhir bulan';
+  $('#jeold').hidden=!(d&&d.why);$('#jeold').textContent=d&&d.why?`Keterangan sekarang: ${d.was&&d.was!==d.pt?'diubah dari '+d.was+', ':''}${d.why}`:'';
+  $('#jedel').hidden=!has;$('#jed').hidden=false;jeDraw();renderJ();
+  $('#jed').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeJed(){jek=null;$('#jed').hidden=true;if(P)renderJ()}
+$('#jedt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;jeOff=b.dataset.o==='1';jeDraw()});
+$('#jeb').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;jeB=+b.dataset.b;jeDraw()});
+$('#jes').addEventListener('input',jeDraw);$('#jee').addEventListener('input',jeDraw);
+$('#jex').onclick=closeJed;
+$('#jeans').onclick=()=>{const k=jek;closeJed();answerDay(k)};
+$('#jesave').onclick=()=>{
+  const k=jek;if(!k)return;const d0=gd(k)||{},prev=d0.pt||null,why=$('#jwhy').value.trim().replace(/\s+/g,' ').slice(0,120);
+  let pt,p=null;
+  if(jeOff)pt='Libur';else{const s=$('#jes').value,e=$('#jee').value;if(!okT(s)||!okT(e)||s===e){toast('Isi jam mulai dan selesai');return}pt=`${ft(s)}–${ft(e)}`;p=Math.round(span(s,e,0)*100)/100}
+  const bCh=!jeOff&&d0.h==null&&(d0.b!=null?d0.b:P.brk)!==jeB,changed=!!prev&&(prev!==pt||bCh);
+  if(changed&&!why){toast('Tulis kenapa jadwalnya diubah');$('#jwhy').focus();return}
+  if(prev&&!changed&&!why){closeJed();return}
+  change(()=>{const d={...d0};
+    if(jeOff){delete d.p;if(d.h==null)d.off=true}else{d.p=p;if(d.h==null){if(prev==='Libur')delete d.off;d.b=jeB}}
+    if(changed){if(!d.was)d.was=prev;d.why=why}else if(why)d.why=why;
+    d.pt=pt;P.days[k]=d},prev?`Jadwal ${short(k)} diubah`:`Jadwal ${short(k)} ditambahkan`);
+  closeJed();render();
+};
+$('#jedel').onclick=()=>{const k=jek,d0=gd(k);if(!d0||!d0.pt)return;
+  change(()=>{const d={...d0},lib=d.pt==='Libur';delete d.p;delete d.pt;delete d.why;delete d.was;if(lib&&d.h==null)delete d.off;if(d.h==null&&!d.off)delete d.b;
+    if(Object.keys(d).length)P.days[k]=d;else delete P.days[k]},`Jadwal ${short(k)} dihapus`);closeJed();render()};
+
+
+/* ---------- actions ---------- */
+function toast(msg,canUndo){const t=$('#toast');t.querySelector('span').textContent=msg;$('#undo').hidden=!canUndo;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{t.hidden=true},6000)}
+function change(fn,msg){undoDel=null;undoRb=null;undo=JSON.stringify(P.days);fn();save();toast(msg,true)}
+function answerDay(k){if(tab!==1)showTab(1);select(k);render();window.scrollTo(0,0)}
+function afterAnswer(k){const t=todayK();select(k!==t&&state(t)!=='ok'&&state(t)!=='off'&&!dues().length?t:k);render()}
+$('#yes').onclick=()=>{yesOpen=true;renderAsk()};
+$('#edit').onclick=()=>{edit=true;yesOpen=state(sel)==='ok';renderAsk();$('#yes').focus()};
+$('#cancel').onclick=()=>{select(sel);renderAsk()};
+$('#no').onclick=()=>{const k=sel;change(()=>{const d={...(gd(k)||{})};delete d.h;if(!d.pt)delete d.b;d.off=true;P.days[k]=d},`${short(k)}: tidak kerja, dihitung kosong`);afterAnswer(k)};
+$('#save').onclick=()=>{
+  const g=numH($('#hrs').value);if(g==null){toast('Isi jam antara 0 dan 24');$('#hrs').focus();return}
+  const k=sel,b=bSel;P.brk=b;
+  change(()=>{const d={...(gd(k)||{})};delete d.off;d.h=g;d.b=b;P.days[k]=d},`${short(k)}: ${fh(paid(g,b))} tersimpan`);afterAnswer(k);
+};
+$('#del').onclick=()=>{const k=sel;change(()=>{const d={...(gd(k)||{})};delete d.h;delete d.off;if(!d.pt)delete d.b;if(Object.keys(d).length)P.days[k]=d;else delete P.days[k]},`Jawaban ${short(k)} dikosongkan`);select(k);render()};
+$('#undo').onclick=()=>{if(undoRb){const u=undoRb;undoRb=null;P.rb.splice(Math.min(u.i,P.rb.length),0,u.it);if(u.b)phSet(u.it.id,u.b);save();renderRb();$('#toast').hidden=true;return}if(undoDel){const u=undoDel;undoDel=null;if(u.ls)LS.set(u.id,u.ls);if(u.dd&&col)col.doc(u.id).set(u.dd).catch(()=>{});for(const[k,b]of u.bl||[])IDB.put(k,b);remember(u.n);$('#toast').hidden=true;return}if(undo==null)return;P.days=cP({days:JSON.parse(undo),v:4},P.name).days;undo=null;save();select(sel);render();$('#toast').hidden=true};
+$('#bch').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;bSel=+b.dataset.b;renderAsk()});
+const stepH=d=>{const h=numH($('#hrs').value)??0;$('#hrs').value=hf.format(Math.min(24,Math.max(0,Math.round((h+d)*2)/2)));calc()};
+$('#minus').onclick=()=>stepH(-.5);$('#plus').onclick=()=>stepH(.5);
+$('#hrs').addEventListener('input',calc);
+$('#hrs').addEventListener('keydown',e=>{if(e.key==='Enter')$('#save').click()});
+$('#missc').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)answerDay(b.dataset.k)});
+$('#back').onclick=()=>answerDay(todayK());
+$('#tedit').onclick=()=>{const o=$('#tbox').hidden;$('#tbox').hidden=!o;$('#tedit').setAttribute('aria-expanded',String(o));$('#tedit').textContent=o?'Tutup template':'Ubah template pesan';if(o){$('#tpl').value=(P.tpl||'').trim()?P.tpl:TPL0;$('#tpl').focus()}};
+$('#tpl').addEventListener('input',e=>{P.tpl=e.target.value.slice(0,3000);save();renderT2()});
+$('#tch').addEventListener('pointerdown',e=>{if(e.target.closest('[data-t]'))e.preventDefault()});
+$('#tch').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const a=$('#tpl'),i=a.selectionStart??a.value.length,j=a.selectionEnd??i;
+  a.value=a.value.slice(0,i)+b.dataset.t+a.value.slice(j);a.focus();a.selectionStart=a.selectionEnd=i+b.dataset.t.length;a.dispatchEvent(new Event('input'))});
+$('#treset').onclick=()=>{P.tpl='';$('#tpl').value=TPL0;save();renderT2();toast('Template awal dipakai lagi')};
+$('#mr').onclick=()=>{if(mode!=='month'){mode='month';mview=firstOf(todayK())}showTab(2);if(!P.rate)$('#rate').focus()};
+$('#per').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;const t=todayK();view=monOf(t);mview=firstOf(t);render()});
+$('#wp').onclick=()=>{if(mode==='week')view=addD(view,-7);else mview=addM(mview,-1);render()};
+$('#wn').onclick=()=>{if(mode==='week')view=addD(view,7);else mview=addM(mview,1);render()};
+$('#sp').onclick=()=>{sw=addD(sw,-7);parsed=null;$('#pv').innerHTML='';render()};
+$('#sn').onclick=()=>{sw=addD(sw,7);parsed=null;$('#pv').innerHTML='';render()};
+for(const id of['#strip','#cal','#days'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)answerDay(b.dataset.k)});
+$('#rate').addEventListener('input',e=>{if(!P)return;P.rate=+e.target.value.replace(/\D/g,'')||0;save();render()});
+$('#rate').addEventListener('blur',()=>{if(!P)return;$('#rate').value=P.rate?nf.format(P.rate):''});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;P.bp=b.dataset.bp==='1';save();render();toast(P.bp?'Istirahat dihitung (dibayar)':'Istirahat tidak dihitung')});
+$('#rem').onchange=e=>{if(okT(e.target.value)){P.rem=e.target.value;save();render()}};
+$('#cp').onclick=async()=>{const all=periodKeys().map(info),conf=all.reduce((a,x)=>a+x.h,0);try{await navigator.clipboard.writeText(message(all,conf,all.filter(x=>x.s==='ok').length));toast('Pesan disalin')}catch(e){toast('Tidak bisa menyalin di sini; pakai tombol WhatsApp')}};
+$('#ics').onclick=()=>{try{const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='pengingat-jam-kerja.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Buka file itu untuk menambah pengingat ke kalender')}catch(e){toast('File tidak bisa diunduh di sini')}};
+
+/* ---------- schedule ---------- */
+const DIDX={senin:0,sen:0,monday:0,mon:0,selasa:1,sel:1,tuesday:1,tue:1,rabu:2,rab:2,wednesday:2,wed:2,kamis:3,kam:3,thursday:3,thu:3,jumat:4,"jum'at":4,jum:4,friday:4,fri:4,sabtu:5,sab:5,saturday:5,sat:5,minggu:6,ahad:6,min:6,sunday:6,sun:6};
+const DAYRE=/\b(senin|selasa|rabu|kamis|jum'?at|sabtu|minggu|ahad|monday|tuesday|wednesday|thursday|friday|saturday|sunday|sen|sel|rab|kam|jum|sab|min|mon|tue|wed|thu|fri|sat|sun)\b/g;
+const SEP='(?:-|–|—|s\\.?\\/d\\.?|sd|sampai|hingga|to)';
+const TRE=new RegExp('(\\d{1,2})(?:[.:](\\d{2}))?\\s*(am|pm)?\\s*'+SEP+'\\s*(\\d{1,2})(?:[.:](\\d{2}))?\\s*(am|pm)?');
+const OFFRE=/\b(libur|off|cuti|tidak masuk|day off|free)\b/;
+function normL(raw){
+  let l=' '+raw.toLowerCase()+' ';
+  l=l.replace(/\d{1,2}\/\d{1,2}(\/\d{2,4})?/g,' ').replace(/\b\d{1,2}\s+(jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)[a-z]*\b(\s+\d{4})?/g,' ');
+  return l.replace(/(\d{1,2})(?:[.:](\d{2}))?\s*(pagi|siang|sore|malam)\b/g,(m0,h,mm,w)=>{h=+h;if((w==='sore'||w==='malam')&&h<12)h+=12;if(w==='siang'&&h<6)h+=12;return pad(h%24)+'.'+(mm||'00')});
+}
+function tOf(m){let s=+m[1],sm=+(m[2]||0),e=+m[4],em=+(m[5]||0);
+  if(m[3]==='pm'&&s<12)s+=12;if(m[6]==='pm'&&e<12)e+=12;
+  if(!m[2]&&!m[5]&&!m[6]&&e<=s&&e<12&&e+12>s)e+=12;
+  return s<24&&e<=24&&sm<60&&em<60?{s:pad(s)+':'+pad(sm),e:pad(e%24)+':'+pad(em)}:null}
+/* a table: one line of day names, then a row (yours) of times / libur in the same order */
+function tableParse(lines,who){
+  const hi=lines.findIndex(l=>{const n=normL(l);return[...n.matchAll(DAYRE)].length>=3&&!TRE.test(n)});if(hi<0)return null;
+  const hd=[...normL(lines[hi]).matchAll(DAYRE)].map(t=>DIDX[t[1]]);
+  const w=who?who.toLowerCase().split(' ')[0]:'',rest=lines.slice(hi+1);
+  const row=(w&&rest.find(l=>l.toLowerCase().includes(w)))||(rest.length===1?rest[0]:null);if(!row)return null;
+  const re=new RegExp(TRE.source+'|'+OFFRE.source,'g'),ents=[...normL(row).matchAll(re)].map(m=>m[7]?{off:true}:tOf(m));
+  if(ents.length<2||ents.length>hd.length||ents.some(x=>!x))return null;
+  const out=Array(7).fill(null);ents.forEach((x,i)=>{out[hd[i]]=x});return out;
+}
+function parseText(txt,who){
+  let lines=txt.replace(/[’`]/g,"'").split(/\n|;|\|/).map(l=>l.trim()).filter(Boolean);
+  const tb=tableParse(lines,who);if(tb)return tb;
+  if(who){const w=who.toLowerCase().split(' ')[0],f=lines.filter(l=>l.toLowerCase().includes(w));if(f.length)lines=f}
+  lines=lines.flatMap(l=>l.split(/,(?=\s*(?:senin|selasa|rabu|kamis|jum|sabtu|minggu|ahad)\b)/i)).map(l=>l.trim()).filter(Boolean);
+  const out=Array(7).fill(null);let groups=[],found=0,qn=0,qLast=null;
+  const put=(days,r)=>{for(const i of days){out[i]=r;found++}};
+  for(const raw of lines){
+    let l=normL(raw),b=null;
+    l=l.replace(/(istirahat|ist\.?|break|rehat)\s*:?\s*(\d+(?:[.,]\d+)?)\s*(jam|j|hours?|h|menit|mnt|min|m)?\b/g,(m0,w,n,u)=>{n=+n.replace(',','.');b=Math.round(u&&/^(jam|j|h)/.test(u)?n*60:u?n:n<=3?n*60:n);return' '});
+    let tm=null;const m=l.match(TRE);if(m){tm=tOf(m);l=l.replace(m[0],' ')}
+    const off=OFFRE.test(l);
+    const toks=[...l.matchAll(DAYRE)];let days=[];
+    if(/setiap hari|tiap hari|every ?day|daily/.test(l))days=[0,1,2,3,4,5,6];
+    else if(toks.length){const ids=toks.map(t=>DIDX[t[1]]);
+      const mid=toks.length===2?l.slice(toks[0].index+toks[0][0].length,toks[1].index):'';
+      if(toks.length===2&&new RegExp('^\\s*'+SEP+'\\s*$').test(mid)){for(let i=ids[0];;i=(i+1)%7){days.push(i);if(i===ids[1]||days.length>=7)break}}
+      else days=[...new Set(ids)]}
+    if(!(tm||off)){if(days.length)groups.push(days);continue}
+    const r=off?{off:true}:{...tm,b};
+    if(days.length){put([...new Set(groups.flat().concat(days))],r);groups=[];continue}
+    if(!groups.length)continue;
+    if(groups.length===1){put(groups.shift(),r);continue}
+    put(groups.shift(),r);qn++;qLast=r;   /* days listed one per line, then their times in the same order */
+  }
+  if(groups.length&&qn===1)put(groups.flat(),qLast);
+  return found?out:null;
+}
+function toPlan(r){if(!r)return null;if(r.off)return{off:true};return{pt:`${ft(r.s)}–${ft(r.e)}`,h:Math.round(span(r.s,r.e,0)*100)/100,b:r.b}}
+function errMsg(t){const p=document.createElement('p');p.className='err';p.textContent=t;$('#pv').replaceChildren(p)}
+let pvMeta=null;
+const nrm=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+/* how well a name on the schedule fits the name typed at the start: "Dave P." and "DAVE" fit "Dave Predator" */
+function nameScore(a,b){const x=nrm(a),y=nrm(b);if(!x.length||!y.length)return 0;if(x.join(' ')===y.join(' '))return 9;
+  const[s,l]=x.length<=y.length?[x,y]:[y,x];let full=0,ini=0,miss=0;
+  for(const t of s){if(l.includes(t))full++;else if(l.some(u=>(t.length===1&&u[0]===t)||(u.length===1&&t[0]===u)))ini++;else miss++}
+  return full&&!miss?full*2+ini:0}
+function pickPerson(people,match){
+  if(people.length===1)return 0;
+  if(match){const i=people.findIndex(p=>nrm(p.name).join(' ')===nrm(match).join(' '));if(i>=0)return i}
+  const sc=people.map(p=>nameScore(p.name,P.name)),best=Math.max(...sc);
+  return best>0&&sc.filter(x=>x===best).length===1?sc.indexOf(best):-1;
+}
+const pName=p=>p.name||'Tanpa nama';
+function showPv(res,meta){
+  pvMeta=meta||null;
+  if(meta&&meta.idx<0){parsed=null;
+    $('#pv').innerHTML=`<p class="fnd">Claude membaca ${meta.people.length} nama, tapi <b>${esc(P.name)}</b> tidak ketemu. Pilih namamu:</p><div class="chips tch">${meta.people.map((p,i)=>`<button class="chip" type="button" data-pi="${i}">${esc(pName(p))}</button>`).join('')}</div>`;return}
+  parsed=res?res.map(toPlan):null;
+  if(!parsed){errMsg('Tidak menemukan hari dan jam di jadwal ini. Coba tulis seperti "Senin 08.00-17.00", atau pilih foto jadwalnya.');return}
+  renderPv();
+}
+function pvTotals(){let h=0,n=0;for(const r of parsed)if(r&&!r.off){h+=paid(r.h,r.b!=null?r.b:P.brk);n++}return{h,n}}
+function sumTxt(){const{h,n}=pvTotals();return`<b>${esc(fh(h))}</b> kerja dalam ${n} hari`}
+function renderPv(){
+  const w=sw,m=pvMeta,me=m&&m.people[m.idx];parsed.w=w;
+  const who=me?(m.people.length>1&&!m.manual?`<p class="fnd">Claude menemukan <b>${esc(pName(me))}</b> di jadwal.</p>`:me.name?`<p class="fnd">Jadwal untuk <b>${esc(me.name)}</b>.</p>`:''):'';
+  const others=m&&m.people.length>1?`<details class="oth"><summary>Bukan kamu? Pilih nama lain</summary><div class="chips tch">${m.people.map((p,i)=>i===m.idx?'':`<button class="chip" type="button" data-pi="${i}">${esc(pName(p))}</button>`).join('')}</div></details>`:'';
+  const rows=parsed.map((r,i)=>{if(!r)return'';const k=addD(w,i);
+    return`<li><b>${esc(short(k))}</b><span>${r.off?'Libur':esc(r.pt)+`<br><span class="mute small">istirahat ${bTxt(r.b!=null?r.b:P.brk)}${r.b==null?' (bawaan)':''}</span>`}</span><span class="pi">${r.off?'':`<input data-i="${i}" inputmode="decimal" value="${esc(hf.format(r.h))}" aria-label="Jam ${esc(short(k))}"> jam`}</span></li>`}).join('');
+  $('#pv').innerHTML=`${who}<div class="pvsum"><span class="mute small">${esc(wkLabel(w))}${!P.bp?' · sudah dipotong istirahat':''}</span><p id="pvs">${sumTxt()}</p></div>${others}<p class="mute small" style="margin:12px 0 2px">Jam per hari dihitung dari datang sampai pulang; ubah jika perlu.</p><ul class="pvl">${rows}</ul><div class="row" style="margin-top:12px"><button class="btn pri" id="pv-ok" type="button">Simpan jadwal</button><button class="btn" id="pv-x" type="button">Batal</button></div>`;
+}
+$('#pv').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null&&parsed&&parsed[i]){const h=numH(e.target.value);if(h!=null){parsed[i].h=h;$('#pvs').innerHTML=sumTxt()}}});
+$('#pv').addEventListener('click',e=>{
+  const pb=e.target.closest('[data-pi]');if(pb&&pvMeta){pvMeta.idx=+pb.dataset.pi;pvMeta.manual=true;parsed=pvMeta.people[pvMeta.idx].out.map(toPlan);renderPv();return}
+  if(e.target.id==='pv-x'){parsed=null;pvMeta=null;$('#pv').innerHTML=''}
+  if(e.target.id==='pv-ok'&&parsed){let n=0;const pv=parsed,w=pv.w;
+    change(()=>{pv.forEach((r,i)=>{if(!r)return;const k=addD(w,i),d={...(gd(k)||{})};
+      delete d.why;delete d.was;if(r.off){delete d.p;d.pt='Libur';if(d.h==null)d.off=true}else{d.p=r.h;d.pt=r.pt;if(d.h==null){delete d.off;if(r.b!=null)d.b=r.b;else delete d.b}}
+      P.days[k]=d;n++})},'Jadwal disimpan');
+    toast(`Jadwal ${n} hari disimpan`,true);jw=w;jmo=firstOf(addD(w,3));parsed=null;$('#pv').innerHTML='';$('#sch').value='';select(sel);mode='week';view=w;render()}
+});
+$('#parse').onclick=()=>{const t=$('#sch').value.trim();if(!t){toast('Tempel teks jadwal dulu');$('#sch').focus();return}
+  const r=parseText(t,P.name);if(r||!SM)showPv(r);else askClaude(t,null)};
+$('#img').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(SM)askClaude('',f);else if(!smKnown)errMsg('Masih menyiapkan pembaca foto. Pilih fotonya lagi beberapa detik lagi.');else photoUI()});
+const ERR={not_granted:'Izin baca foto belum diberikan. Muat ulang halaman lalu pilih Izinkan, atau isi jadwalnya manual.',sampling_disabled:'Membaca foto tidak tersedia untuk akun ini. Isi jadwalnya manual di kotak di atas.',images_unavailable:'Membaca foto tidak tersedia di sini. Kirim fotonya lewat web di komputer, atau isi manual.',rate_limited:'Terlalu sering. Coba lagi sebentar lagi.',image_rejected:'Foto tidak bisa dibaca. Coba foto JPG atau PNG lain.',invalid_json:'Jadwal di foto tidak terbaca jelas. Coba foto yang lebih tajam atau tempel teksnya.',empty_completion:'Jadwal tidak terbaca jelas. Coba foto yang lebih tajam.',refused:'Foto ini tidak bisa dibaca. Coba foto lain.',session_expired:'Sesi habis. Masuk lagi ke Claude lalu coba lagi.'};
+async function askClaude(txt,file){
+  if(!SM){errMsg(smKnown?'Membaca foto hanya bisa lewat web di komputer (claude.ai, sudah masuk). Di sini, tulis jadwalnya manual.':'Masih menyiapkan pembaca foto. Coba lagi beberapa detik lagi.');return}
+  const w=sw,dates=[...Array(7)].map((_,i)=>{const d=fromKey(addD(w,i));return`${i+1}=${DN[i]} ${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`}).join(', '),nm=P.name.replace(/"/g,'');
+  const prompt=`Baca jadwal kerja mingguan ${file?'pada gambar terlampir':'di bawah'}. Minggu yang dimaksud: ${dates}.
+Tulis jadwal SETIAP orang yang ada, dengan nama persis seperti tertulis (name null jika jadwal hanya untuk satu orang tanpa nama). Untuk setiap hari yang disebut: jam mulai dan selesai dalam format 24 jam HH:MM (ubah "4 sore" menjadi 16:00), menit istirahat jika tertulis (null jika tidak), dan off=true jika libur/off. Jangan masukkan hari yang tidak disebut. Jika jadwal memakai tanggal, cocokkan ke nomor hari di atas.
+Orang yang dicari bernama "${nm}". Di "match" tulis nama persis seperti di jadwal yang paling mungkin orang itu (bisa disingkat, huruf besar, nama depan saja, atau nama panggilan), atau null jika tidak ada.
+Balas hanya JSON seperti: {"match":"DAVE P.","people":[{"name":"DAVE P.","days":[{"day":1,"start":"08:00","end":"17:00","break_minutes":60,"off":false}]}]}`+(file?'':'\n\nJadwal:\n'+txt.slice(0,6000));
+  $('#parse').disabled=true;$('#photo').style.opacity=.5;$('#photo').style.pointerEvents='none';
+  const bz=$('#busy');bz.hidden=false;bz.textContent=(file?`Claude sedang membaca foto: mencari nama ${P.name} dan menghitung jam kerjamu…`:`Claude sedang membaca jadwal: mencari nama ${P.name}…`)+' (bisa 10–30 detik). Jika Claude meminta izin, pilih Izinkan.';$('#pv').innerHTML='';
+  try{
+    const r=await SM.json(prompt,file?{images:[file]}:{});
+    const rd=list=>{const out=Array(7).fill(null);let n=0;
+      for(const x of(Array.isArray(list)?list:[])){if(!x)continue;const i=Math.round(+x.day)-1;if(!(i>=0&&i<7))continue;
+        if(x.off===true){out[i]={off:true};n++;continue}
+        const s=nT(x.start),e=nT(x.end);if(s&&e){out[i]={s,e,b:x.break_minutes==null||!isFinite(+x.break_minutes)?null:clB(x.break_minutes)};n++}}
+      return n?out:null};
+    const list=r&&Array.isArray(r.people)?r.people:r&&Array.isArray(r.days)?[{name:null,days:r.days}]:[],people=[];
+    for(const p of list.slice(0,80)){const out=rd(p&&p.days);if(out)people.push({name:p&&typeof p.name==='string'?p.name.trim().slice(0,60):'',out})}
+    if(!people.length){errMsg(file?'Tidak menemukan jadwal di foto ini. Coba foto yang lebih tajam, atau tempel teksnya.':'Tidak menemukan jadwal di teks ini.');return}
+    const idx=pickPerson(people,r&&typeof r.match==='string'?r.match:null);
+    showPv(idx>=0?people[idx].out:null,{people,idx});$('#pv').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){const c=e&&e.code;if(c!=='cancelled')errMsg(ERR[c]||'Gagal membaca jadwal. Coba lagi.');if(/^(not_granted|sampling_disabled|images_unavailable)$/.test(c))$('#howto').hidden=false}
+  finally{bz.hidden=true;$('#parse').disabled=false;$('#photo').style.opacity='';$('#photo').style.pointerEvents=''}
+}
+
+/* ---------- reimburse ---------- */
+const MEM=new Map();
+const IDB={p:null,open(){if(!this.p)this.p=new Promise(r=>{try{const q=indexedDB.open('jk-struk',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});return this.p},
+  async put(k,v){MEM.set(k,v);const d=await this.open();if(!d)return;try{d.transaction('f','readwrite').objectStore('f').put(v,k)}catch(e){}},
+  async get(k){if(MEM.has(k))return MEM.get(k);const d=await this.open();if(!d)return null;return new Promise(r=>{try{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})},
+  async del(k){MEM.delete(k);const d=await this.open();if(!d)return;try{d.transaction('f','readwrite').objectStore('f').delete(k)}catch(e){}}};
+const URLS=new Map();
+async function phURL(k){if(URLS.has(k))return URLS.get(k);const b=await phBlob(k.slice(k.indexOf('/')+1));if(!b)return null;const u=URL.createObjectURL(b);URLS.set(k,u);return u}
+function phDrop(k){const u=URLS.get(k);if(u)URL.revokeObjectURL(u);URLS.delete(k)}
+async function shrink(f){try{const u=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+  const s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.72));return b||f}catch(e){return f}}
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const rbAmt=x=>Math.round(x.a*x.pc/100);
+let rbm=firstOf(todayK()),rbEdit=null,rbPc=null,rbNew=null,rbOld=false,undoRb=null,rbShow=false,rbSug=null;
+const rbKey=id=>pid+'/'+id;
+function rbPhotoUI(){const on=!!(rbNew||rbOld);$('#rbfp').hidden=!on;$('#rbfpt').textContent=rbNew?'✓ Foto struk terlampir':'✓ Foto struk tersimpan';$('#rbphl').textContent=on?'Ganti foto struk':'Upload / foto struk'}
+function rbSetPhoto(b){rbNew=b?{b}:null;rbOld=false;rbPhotoUI()}
+function rbSugHide(){rbSug=null;$('#rbsug').hidden=true}
+async function rbAttach(id,f){const it=P.rb.find(x=>x.id===id);if(!it||!f)return;const b=await shrink(f),k=rbKey(id);
+  phDrop(k);it.f=1;phSet(id,b);if(rbEdit===id&&!rbNew){rbOld=true;rbPhotoUI()}if(rbSug===id)rbSugHide();undoRb=null;save();renderRb();toast('Foto struk disimpan')}
+function rbDrawPc(){let hit=false;for(const b of document.querySelectorAll('#rbpc [data-pc]')){const on=+b.dataset.pc===rbPc;hit=hit||on;b.setAttribute('aria-checked',String(on))}
+  const own=!hit&&rbPc!=null;$('#rbpxw').classList.toggle('on',own);if(own)$('#rbpx').value=rbPc;else if(document.activeElement!==$('#rbpx'))$('#rbpx').value=''}
+function rbCalc(){const a=+$('#rba').value.replace(/\D/g,'')||0;$('#rbcalc').textContent=a&&!rbPc?'Pilih berapa persen yang di-reimburse.':a?(rbPc===100?`Di-reimburse penuh: ${rp(a)}`:`${rbPc}% dari ${rp(a)} = ${rp(Math.round(a*rbPc/100))}`):'Isi harganya untuk melihat jumlah reimburse.'}
+function rbReset(){rbEdit=null;$('#rbt').value='';$('#rba').value='';$('#rbd').value=todayK();rbPc=P?P.rbp:null;rbSetPhoto(null);
+  $('#rbh').textContent='Tambah reimburse';$('#rbadd').textContent='Tambah ke reimburse';$('#rbx').hidden=true;$('#rbbusy').hidden=true;rbDrawPc();rbCalc()}
+function rbMonth(){return P.rb.filter(x=>x.d.slice(0,7)===rbm.slice(0,7)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.id<b.id?1:-1)}
+function rbMsg(list){let s=`Reimburse ${P.name}\n${mLabel(rbm)}\n\n`;
+  for(const x of[...list].reverse()){const d=fromKey(x.d);s+=`${d.getDate()}/${d.getMonth()+1} ${x.t}: ${rp(x.a)}`+(x.pc!==100?` × ${x.pc}% = ${rp(rbAmt(x))}`:'')+(x.f?' (ada struk)':'')+'\n'}
+  const ta=list.reduce((a,x)=>a+x.a,0),tr=list.reduce((a,x)=>a+rbAmt(x),0);
+  return s+`\nTotal struk: ${rp(ta)}\nTotal reimburse: ${rp(tr)}`}
+function renderRb(){
+  if(!P)return;const t=todayK(),list=rbMonth(),ta=list.reduce((a,x)=>a+x.a,0),tr=list.reduce((a,x)=>a+rbAmt(x),0);
+  $('#rbml').textContent=(rbm===firstOf(t)?'Bulan ini · ':'')+mLabel(rbm);
+  $('#rbtot').textContent=rp(tr);$('#rbsub').textContent=list.length?`dari ${rp(ta)} total struk · ${list.length} struk`:'Belum ada reimburse di bulan ini.';
+  const anyF=list.some(x=>x.f);$('#rbsh').hidden=!anyF;$('#rbsh').textContent=rbShow?'Tutup struk':'Lihat struk';$('#rbsh').setAttribute('aria-pressed',String(rbShow));const show=rbShow&&anyF;
+  $('#rblh').textContent='Daftar '+mLabel(rbm);$('#rbtt').hidden=!list.length;$('#rbwa').parentElement.hidden=!list.length;
+  $('#rbj').textContent=rp(ta);$('#rbk').textContent=rp(tr);
+  $('#rbl').innerHTML=list.length?list.map(x=>{const d=fromKey(x.d);
+    return`<li><button type="button" class="rw" data-rb="${esc(x.id)}" aria-label="Ubah ${esc(x.t)}"><span class="rt">${esc(x.t)}<small>${d.getDate()} ${MS[d.getMonth()]} · ${esc(rp(x.a))}${x.pc!==100?' · '+x.pc+'%':''}${x.f?' · <span class="nw">✓ struk tersimpan</span>':''}</small></span><span class="ra">${esc(rp(rbAmt(x)))}</span></button><button type="button" class="x" data-rbx="${esc(x.id)}" aria-label="Hapus ${esc(x.t)}">×</button>${x.f?(show?`<button type="button" class="rbim" data-rbv="${esc(x.id)}" aria-label="Perbesar struk ${esc(x.t)}"><img alt="Struk ${esc(x.t)}"></button>`:''):`<div class="rbs"><label class="lk sm">+ Simpan foto struk<input type="file" accept="image/*" data-rbf="${esc(x.id)}" aria-label="Simpan foto struk ${esc(x.t)}"></label></div>`}</li>`}).join(''):'<li class="empty">Belum ada. Tambahkan dari struk atau isi manual di atas.</li>';
+  for(const b of document.querySelectorAll('#rbl .rbim'))phURL(rbKey(b.dataset.rbv)).then(u=>{if(u)b.querySelector('img').src=u;else{b.classList.add('gone');b.textContent='Foto struk ini belum bisa dimuat. Cek internet, lalu buka lagi.'}});
+  if(rbSug&&!P.rb.some(x=>x.id===rbSug&&!x.f))rbSugHide();
+  $('#rbwa').href='https://wa.me/?text='+encodeURIComponent(rbMsg(list));
+  $('#rbnote').textContent='Foto struk disimpan di akunmu, jadi bisa dilihat dari HP dan komputer.';
+}
+$('#rbp').onclick=()=>{rbm=addM(rbm,-1);renderRb()};$('#rbn').onclick=()=>{rbm=addM(rbm,1);renderRb()};
+$('#rba').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'').slice(0,10)||0;e.target.value=v?nf.format(v):'';rbCalc()});
+$('#rbpc').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;rbPc=+b.dataset.pc;rbDrawPc();rbCalc()});
+$('#rbpx').addEventListener('input',e=>{const v=Math.min(100,+e.target.value.replace(/\D/g,'')||0);e.target.value=v||'';rbPc=v||null;rbDrawPc();rbCalc()});
+$('#rbfx').onclick=()=>{rbSetPhoto(null)};
+$('#rbx').onclick=()=>{rbReset()};
+$('#rbimg').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const b=await shrink(f);rbSetPhoto(b);if(SM)readStruk(b)});
+async function readStruk(b){
+  const bz=$('#rbbusy');bz.className='mute';bz.hidden=false;bz.textContent='Claude sedang membaca struk… (bisa 10–30 detik). Jika Claude meminta izin, pilih Izinkan.';$('#rbadd').disabled=true;
+  try{const y=fromKey(todayK()).getFullYear();
+    const r=await SM.json(`Ini foto struk / nota pembelian. Balas hanya JSON seperti {"merchant":"Indomaret","date":"${y}-12-04","items":[{"name":"Air mineral","price":5000}],"total":45000}. merchant = nama toko atau layanan. date = tanggal di struk (YYYY-MM-DD) atau null; tahun sekarang ${y}. Harga dalam rupiah sebagai angka bulat (12.000 ditulis 12000). total = jumlah akhir yang dibayar jika tertulis, atau null.`,{images:[b]});
+    const items=r&&Array.isArray(r.items)?r.items.filter(x=>x&&typeof x.name==='string'):[],sum=items.reduce((a,x)=>a+(Math.round(+x.price)||0),0);
+    const tot=Math.round(+(r&&r.total))||sum,mer=r&&typeof r.merchant==='string'?r.merchant.trim():'';
+    const desc=(mer+(items.length?(mer?': ':'')+items.slice(0,3).map(x=>x.name.trim()).join(', ')+(items.length>3?', …':''):'')).slice(0,120);
+    if(desc&&!$('#rbt').value.trim())$('#rbt').value=desc;if(tot>0)$('#rba').value=nf.format(tot);
+    const d=r&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)?r.date:null;
+    if(d&&!isNaN(fromKey(d))&&d<=addD(todayK(),1)&&d>=addD(todayK(),-400))$('#rbd').value=d;
+    rbCalc();bz.textContent=tot>0?'Sudah diisi dari struk. Cek lalu tekan Tambah ke reimburse.':'Struk terbaca, tapi totalnya tidak jelas. Isi harganya manual.';
+  }catch(e){const c=e&&e.code;if(c==='cancelled')bz.hidden=true;else{bz.className='err';bz.textContent=(ERR[c]||'Gagal membaca struk.')+' Isi manual di bawah.'}}
+  finally{$('#rbadd').disabled=false}
+}
+$('#rbadd').onclick=()=>{
+  let t=$('#rbt').value.trim().replace(/\s+/g,' '),a=+$('#rba').value.replace(/\D/g,'')||0;
+  if(!a){const m=t.match(/(?:rp\.?\s*)?(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(rb|ribu|k)?\s*$/i);if(m){a=+m[1].replace(/[.,]/g,'')*(m[2]?1000:1);t=t.slice(0,m.index).replace(/[\s:=-]+$/,'').trim()}}
+  if(!a){toast('Isi harganya dulu');$('#rba').focus();return}
+  if(!rbPc){toast('Pilih berapa persen yang di-reimburse');return}
+  const d=/^\d{4}-\d{2}-\d{2}$/.test($('#rbd').value)?$('#rbd').value:todayK(),id=rbEdit||rid();
+  const item={id,d,t:(t||'Reimburse').slice(0,120),a,pc:rbPc,f:(rbNew||rbOld)?1:0};
+  if(rbNew){phDrop(rbKey(id));phSet(id,rbNew.b)}else if(rbEdit&&!rbOld){phDrop(rbKey(id));phDel(id)}
+  const i=P.rb.findIndex(x=>x.id===id);if(i>=0)P.rb[i]=item;else P.rb.push(item);
+  P.rbp=rbPc;undoRb=null;save();const was=!!rbEdit;rbm=firstOf(d);rbReset();
+  if(!item.f){rbSug=id;$('#rbsugt').textContent=item.t;$('#rbsug').hidden=false}else if(rbSug===id)rbSugHide();
+  renderRb();toast(was?'Perubahan disimpan':`Ditambahkan: ${rp(rbAmt(item))}`);
+};
+$('#rbl').addEventListener('click',async e=>{
+  const v=e.target.closest('[data-rbv]');if(v){const u=await phURL(rbKey(v.dataset.rbv));if(u){$('#rbv img').src=u;$('#rbv').hidden=false;$('#rbvx').focus()}else toast('Foto struk ada di perangkat lain');return}
+  const x=e.target.closest('[data-rbx]');if(x){const i=P.rb.findIndex(r=>r.id===x.dataset.rbx);if(i<0)return;const it=P.rb[i],k=rbKey(it.id),b=it.f?await phBlob(it.id):null;
+    P.rb.splice(i,1);if(it.f){phDrop(k);phDel(it.id)}if(rbEdit===it.id)rbReset();save();renderRb();undo=null;undoDel=null;undoRb={it,i,b,k};toast(`${it.t} dihapus`,true);return}
+  const r=e.target.closest('[data-rb]');if(!r)return;const it=P.rb.find(q=>q.id===r.dataset.rb);if(!it)return;
+  rbEdit=it.id;$('#rbt').value=it.t;$('#rba').value=nf.format(it.a);$('#rbd').value=it.d;rbPc=it.pc;rbSetPhoto(null);rbOld=!!it.f;rbPhotoUI();
+  $('#rbh').textContent='Ubah reimburse';$('#rbadd').textContent='Simpan perubahan';$('#rbx').hidden=false;$('#rbbusy').hidden=true;rbDrawPc();rbCalc();
+  $('#rbform').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('#rbl').addEventListener('change',e=>{const i=e.target.closest('[data-rbf]');if(!i)return;const f=i.files&&i.files[0];if(f)rbAttach(i.dataset.rbf,f)});
+$('#rbsugf').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f&&rbSug)rbAttach(rbSug,f)});
+$('#rbsugx').onclick=rbSugHide;
+$('#rbsh').onclick=()=>{rbShow=!rbShow;renderRb()};
+$('#rbcp').onclick=async()=>{try{await navigator.clipboard.writeText(rbMsg(rbMonth()));toast('Rincian disalin')}catch(e){toast('Tidak bisa menyalin di sini; pakai tombol WhatsApp')}};
+$('#rbvx').onclick=()=>{$('#rbv').hidden=true};
+$('#rbv').addEventListener('click',e=>{if(e.target===$('#rbv'))$('#rbv').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rbv').hidden)$('#rbv').hidden=true});
+
+/* ---------- boot ---------- */
+$('#cfy').onclick=()=>enter();
+$('#cfx').onclick=()=>logout();
+if(!API.ok()){$('#gconf').hidden=true;$('#gform').hidden=false;gDraw();$('#go').disabled=true;$('#gst').textContent='Aplikasi belum disambungkan ke database: isi config.js dengan URL dan kunci Supabase (lihat README).'}
+else{const s=LS.get('sess');if(s&&s.t&&s.n)showConf(String(s.n).slice(0,40));else showForm()}
+smKnown=true;photoUI();$('#ics').hidden=false;
+setInterval(()=>{if(P)render()},60000);
+}
+</script>
+</body>
+</html>
