@@ -166,11 +166,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .oblbl{font-size:15px;font-weight:600;margin-top:10px}
 .ob .seg button{min-height:44px}
 #obbn{margin-top:-4px}
-.pvl{list-style:none;margin:0;padding:0}
-.pvsum{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
-.pvsum p{font-size:21px;line-height:1.3}
-.pvsum p span{display:block;font-size:17px;color:var(--mute)}
-.pvsum p span b{color:var(--ink)}
 .msg{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#e7f8dc,#1f3a2a);color:var(--ink);border-radius:18px 18px 18px 6px;padding:14px 16px;font-size:15px;line-height:1.45;max-height:300px;overflow:auto;margin-top:-6px}
 .tbox{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .tch{justify-content:flex-start}
@@ -181,9 +176,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .warn ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .warn .plk{min-height:44px;font-size:14px;color:var(--mute)}
 .lrow input{min-height:44px;font-size:14px;color:var(--mute)}
-.pvl li{display:grid;grid-template-columns:6.2em minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.pvl .pi{display:flex;align-items:center;gap:6px;justify-content:flex-end}
-.pvl input{width:4.5em;min-height:44px;text-align:right;padding:0 8px}
 .err{color:light-dark(#d70015,#ff453a)}
 .rate{display:grid;gap:8px;font-size:15px;font-weight:600}
 .ig{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:52px;font-weight:400}
@@ -246,6 +238,24 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 #acct p{margin:0}
 
 
+.gl{list-style:none;margin:0;padding:0}
+.gl li{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.gl li:first-child{border-top:0;padding-top:4px}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gh b{font-weight:600;font-size:16px;white-space:nowrap}
+.gl li.none .gh b{color:var(--mute);font-weight:500}
+.gh .seg{flex:0 0 156px}
+.gh .seg button{min-height:38px;font-size:14px}
+.gt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 5.6em;gap:6px;align-items:center}
+.gt input[type=time]{padding:0 8px;min-height:44px;font-size:16px;min-width:0}
+.gt input[type=time]::-webkit-calendar-picker-indicator{display:none}   /* room for "05:00 PM" on phones set to 12-hour time */
+.gt>span[aria-hidden]{color:var(--mute)}
+.ig.gj{padding:0 8px 0 4px;min-height:44px;gap:2px}
+.ig.gj input{font-size:16px;min-height:40px;padding:0 2px;text-align:right;min-width:0}
+.ig.gj small{font-size:14px}
+@media (max-width:360px){.gt{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.gt .gj{grid-column:1/-1}}
+.gbc{justify-content:flex-start}
+.gsum{font-size:17px;padding:12px 2px 0;border-top:1px solid var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .fl{display:grid;gap:6px;font-size:15px;font-weight:600}
 .fl input,.fl .ig{font-weight:400}
@@ -464,13 +474,12 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
       <section class="card">
         <h2>Isi jadwal mingguan</h2>
         <div class="wkn"><button class="nb" id="sp" type="button" aria-label="Minggu sebelumnya">‹</button><span id="swl">Minggu ini</span><button class="nb" id="sn" type="button" aria-label="Minggu berikutnya">›</button></div>
-        <p class="mute small">Tulis atau tempel jadwalmu, lalu tekan Baca teks jadwal. Hasilnya bisa kamu cek dan betulkan sebelum disimpan.</p>
-        <textarea id="sch" aria-label="Teks jadwal" placeholder="Tulis jadwalmu di sini, contoh:
-Senin - Jumat 08.00-17.00
-Sabtu 08.00-13.00
-Minggu libur"></textarea>
-        <div class="row"><button class="btn pri" id="parse" type="button">Baca teks jadwal</button></div>
-        <div id="pv"></div>
+        <p class="mute small">Pilih Kerja atau Libur di tiap hari, lalu isi jam mulai dan selesai. Jam kerjanya dihitung otomatis dan bisa kamu ubah. Saat memilih Kerja, jamnya ikut hari sebelumnya.</p>
+        <button class="lk sm" id="gcopy" type="button" hidden style="justify-self:start">Salin jadwal minggu lalu</button>
+        <ul class="gl" id="gl"></ul>
+        <div class="fl"><span id="gbl">Istirahat tiap hari kerja</span><div class="bch gbc" id="gb" role="radiogroup" aria-labelledby="gbl"><button type="button" role="radio" data-b="0">Tidak ada</button><button type="button" role="radio" data-b="30">30 menit</button><button type="button" role="radio" data-b="60">1 jam</button><button type="button" role="radio" data-b="90">1,5 jam</button><button type="button" role="radio" data-b="120">2 jam</button></div></div>
+        <p class="gsum" id="gsum"></p>
+        <div class="row"><button class="btn pri" id="gsave" type="button">Simpan jadwal</button><button class="btn" id="gx" type="button" hidden>Batal</button></div>
       </section>
 
       <section class="card">
@@ -633,7 +642,7 @@ $('#gf').addEventListener('submit',async e=>{e.preventDefault();
 });
 function showForm(msg){$('#gconf').hidden=true;$('#gform').hidden=false;gDraw();if(msg)gErr(msg)}
 function showConf(n){$('#cfn').textContent=n;$('#gform').hidden=true;$('#gconf').hidden=false}
-function toGate(){try{document.activeElement&&document.activeElement.blur()}catch(e){}clearTimeout(tm);clearTimeout(retryT);P=null;TOK=null;parsed=null;$('#pv').innerHTML='';$('#sch').value='';$('#tbox').hidden=true;$('#tedit').textContent='Ubah template pesan';$('#tedit').setAttribute('aria-expanded','false');$('#acp').hidden=true;
+function toGate(){try{document.activeElement&&document.activeElement.blur()}catch(e){}clearTimeout(tm);clearTimeout(retryT);P=null;TOK=null;wfw=null;wfRows=null;wfDrafts.clear();$('#tbox').hidden=true;$('#tedit').textContent='Ubah template pesan';$('#tedit').setAttribute('aria-expanded','false');$('#acp').hidden=true;
   $('#app').hidden=true;$('#onb').hidden=true;$('#gate').hidden=false;$('#toast').hidden=true;window.scrollTo(0,0)}
 function expired(){const s=LS.get('sess');LS.set('sess',null);toGate();showForm(AERR.session);if(s&&s.n)$('#nm').value=s.n;gMode='in';gDraw();gErr(AERR.session);$('#pw').focus()}
 async function logout(){if(busy||tm){clearTimeout(tm);await flush()}const s=LS.get('sess');if(s&&s.t)API.rpc('jk_logout',{p_token:s.t}).catch(()=>{});LS.set('sess',null);toGate();showForm();$('#nm').value=s&&s.n||'';gMode='in';gDraw();$('#pw').focus()}
@@ -679,7 +688,7 @@ $('#acp').addEventListener('submit',async e=>{e.preventDefault();const o=$('#opw
   catch(err){if(err.code==='session'){expired();return}er.textContent=aErr(err);er.hidden=false}});
 
 /* ---------- day logic ---------- */
-let edit=false,tab=1,mode='week',view=monOf(todayK()),mview=firstOf(todayK()),sw=monOf(todayK()),sel=todayK(),yesOpen=false,bSel=60,undo=null,parsed=null;
+let edit=false,tab=1,mode='week',view=monOf(todayK()),mview=firstOf(todayK()),sw=monOf(todayK()),sel=todayK(),yesOpen=false,bSel=60,undo=null;
 const gd=k=>P.days[k]||null;
 const brkOf=d=>d&&d.b!=null?d.b:P.brk;
 const paid=(g,b)=>P.bp?g:Math.max(0,Math.round((g-b/60)*100)/100);
@@ -741,7 +750,7 @@ function renderT2(){
   const conf=all.reduce((a,x)=>a+x.h,0),planLeft=all.reduce((a,x)=>a+x.p,0),worked=all.filter(x=>x.s==='ok').length;
   const isNow=mode==='week'?view===monOf(t):mview===firstOf(t);
   $('#swl').textContent=(sw===monOf(t)?'Minggu ini · ':sw===addD(monOf(t),7)?'Minggu depan · ':'')+wkLabel(sw);
-  renderJ();
+  renderWeekForm();renderJ();
   $('#igr').classList.toggle('need',!P.rate);
   for(const b of document.querySelectorAll('#seg button'))b.setAttribute('aria-checked',String((b.dataset.bp==='1')===P.bp));
   $('#bnote').textContent=P.bp?'Istirahat ikut dibayar: jam dari datang sampai pulang dihitung penuh.':'Lama istirahat yang dipilih tiap hari dipotong dari jam kerja.';
@@ -919,8 +928,8 @@ $('#mr').onclick=()=>{if(mode!=='month'){mode='month';mview=firstOf(todayK())}sh
 $('#per').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;const t=todayK();view=monOf(t);mview=firstOf(t);render()});
 $('#wp').onclick=()=>{if(mode==='week')view=addD(view,-7);else mview=addM(mview,-1);render()};
 $('#wn').onclick=()=>{if(mode==='week')view=addD(view,7);else mview=addM(mview,1);render()};
-$('#sp').onclick=()=>{sw=addD(sw,-7);parsed=null;$('#pv').innerHTML='';render()};
-$('#sn').onclick=()=>{sw=addD(sw,7);parsed=null;$('#pv').innerHTML='';render()};
+$('#sp').onclick=()=>{sw=addD(sw,-7);render()};
+$('#sn').onclick=()=>{sw=addD(sw,7);render()};
 for(const id of['#strip','#cal','#days'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)answerDay(b.dataset.k)});
 $('#rate').addEventListener('input',e=>{if(!P)return;P.rate=+e.target.value.replace(/\D/g,'')||0;save();render()});
 $('#rate').addEventListener('blur',()=>{if(!P)return;$('#rate').value=P.rate?nf.format(P.rate):''});
@@ -929,89 +938,61 @@ $('#rem').onchange=e=>{if(okT(e.target.value)){P.rem=e.target.value;save();rende
 $('#cp').onclick=async()=>{const all=periodKeys().map(info),conf=all.reduce((a,x)=>a+x.h,0);try{await navigator.clipboard.writeText(message(all,conf,all.filter(x=>x.s==='ok').length));toast('Pesan disalin')}catch(e){toast('Tidak bisa menyalin di sini; pakai tombol WhatsApp')}};
 $('#ics').onclick=()=>{try{const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='pengingat-jam-kerja.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Buka file itu untuk menambah pengingat ke kalender')}catch(e){toast('File tidak bisa diunduh di sini')}};
 
-/* ---------- schedule ---------- */
-const DIDX={senin:0,sen:0,monday:0,mon:0,selasa:1,sel:1,tuesday:1,tue:1,rabu:2,rab:2,wednesday:2,wed:2,kamis:3,kam:3,thursday:3,thu:3,jumat:4,"jum'at":4,jum:4,friday:4,fri:4,sabtu:5,sab:5,saturday:5,sat:5,minggu:6,ahad:6,min:6,sunday:6,sun:6};
-const DAYRE=/\b(senin|selasa|rabu|kamis|jum'?at|sabtu|minggu|ahad|monday|tuesday|wednesday|thursday|friday|saturday|sunday|sen|sel|rab|kam|jum|sab|min|mon|tue|wed|thu|fri|sat|sun)\b/g;
-const SEP='(?:-|–|—|s\\.?\\/d\\.?|sd|sampai|hingga|to)';
-const TRE=new RegExp('(\\d{1,2})(?:[.:](\\d{2}))?\\s*(am|pm)?\\s*'+SEP+'\\s*(\\d{1,2})(?:[.:](\\d{2}))?\\s*(am|pm)?');
-const OFFRE=/\b(libur|off|cuti|tidak masuk|day off|free)\b/;
-function normL(raw){
-  let l=' '+raw.toLowerCase()+' ';
-  l=l.replace(/\d{1,2}\/\d{1,2}(\/\d{2,4})?/g,' ').replace(/\b\d{1,2}\s+(jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)[a-z]*\b(\s+\d{4})?/g,' ');
-  return l.replace(/(\d{1,2})(?:[.:](\d{2}))?\s*(pagi|siang|sore|malam)\b/g,(m0,h,mm,w)=>{h=+h;if((w==='sore'||w==='malam')&&h<12)h+=12;if(w==='siang'&&h<6)h+=12;return pad(h%24)+'.'+(mm||'00')});
-}
-function tOf(m){let s=+m[1],sm=+(m[2]||0),e=+m[4],em=+(m[5]||0);
-  if(m[3]==='pm'&&s<12)s+=12;if(m[6]==='pm'&&e<12)e+=12;
-  if(!m[2]&&!m[5]&&!m[6]&&e<=s&&e<12&&e+12>s)e+=12;
-  return s<24&&e<=24&&sm<60&&em<60?{s:pad(s)+':'+pad(sm),e:pad(e%24)+':'+pad(em)}:null}
-/* a table: one line of day names, then a row (yours) of times / libur in the same order */
-function tableParse(lines,who){
-  const re=new RegExp(TRE.source+'|'+OFFRE.source,'g'),cells=l=>[...normL(l).matchAll(re)].map(m=>m[7]?{off:true}:tOf(m));
-  const hi=lines.findIndex(l=>{const n=normL(l);return[...n.matchAll(DAYRE)].length>=3&&!TRE.test(n)});
-  if(hi<0){/* no readable header: a row with your name and exactly 7 times / libur is read as Senin–Minggu */
-    const w=who?who.toLowerCase().split(' ')[0]:'',row=w&&lines.find(l=>l.toLowerCase().includes(w)&&!normL(l).match(DAYRE));
-    const ents=row?cells(row):[];return ents.length===7&&ents.every(Boolean)?ents:null}
-  const hd=[...normL(lines[hi]).matchAll(DAYRE)].map(t=>DIDX[t[1]]);
-  const w=who?who.toLowerCase().split(' ')[0]:'',rest=lines.slice(hi+1);
-  const row=(w&&rest.find(l=>l.toLowerCase().includes(w)))||(rest.length===1?rest[0]:null);if(!row)return null;
-  const ents=cells(row);
-  if(ents.length<2||ents.length>hd.length||ents.some(x=>!x))return null;
-  const out=Array(7).fill(null);ents.forEach((x,i)=>{out[hd[i]]=x});return out;
-}
-function parseText(txt,who){
-  let lines=txt.replace(/[’`]/g,"'").split(/\n|;|\|/).map(l=>l.trim()).filter(Boolean);
-  const tb=tableParse(lines,who);if(tb)return tb;
-  if(who){const w=who.toLowerCase().split(' ')[0],f=lines.filter(l=>{const n=normL(l);return l.toLowerCase().includes(w)&&(TRE.test(n)||OFFRE.test(n))});if(f.length)lines=f}
-  lines=lines.flatMap(l=>l.split(/,(?=\s*(?:senin|selasa|rabu|kamis|jum|sabtu|minggu|ahad)\b)/i)).map(l=>l.trim()).filter(Boolean);
-  const out=Array(7).fill(null);let groups=[],found=0,qn=0,qLast=null;
-  const put=(days,r)=>{for(const i of days){out[i]=r;found++}};
-  for(const raw of lines){
-    let l=normL(raw),b=null;
-    l=l.replace(/(istirahat|ist\.?|break|rehat)\s*:?\s*(\d+(?:[.,]\d+)?)\s*(jam|j|hours?|h|menit|mnt|min|m)?\b/g,(m0,w,n,u)=>{n=+n.replace(',','.');b=Math.round(u&&/^(jam|j|h)/.test(u)?n*60:u?n:n<=3?n*60:n);return' '});
-    let tm=null;const m=l.match(TRE);if(m){tm=tOf(m);l=l.replace(m[0],' ')}
-    const off=OFFRE.test(l);
-    const toks=[...l.matchAll(DAYRE)];let days=[];
-    if(/setiap hari|tiap hari|every ?day|daily/.test(l))days=[0,1,2,3,4,5,6];
-    else if(toks.length){const ids=toks.map(t=>DIDX[t[1]]);
-      const mid=toks.length===2?l.slice(toks[0].index+toks[0][0].length,toks[1].index):'';
-      if(toks.length===2&&new RegExp('^\\s*'+SEP+'\\s*$').test(mid)){for(let i=ids[0];;i=(i+1)%7){days.push(i);if(i===ids[1]||days.length>=7)break}}
-      else days=[...new Set(ids)]}
-    if(!(tm||off)){if(days.length)groups.push(days);continue}
-    const r=off?{off:true}:{...tm,b};
-    if(days.length){put([...new Set(groups.flat().concat(days))],r);groups=[];continue}
-    if(!groups.length)continue;
-    if(groups.length===1){put(groups.shift(),r);continue}
-    put(groups.shift(),r);qn++;qLast=r;   /* days listed one per line, then their times in the same order */
-  }
-  if(groups.length&&qn===1)put(groups.flat(),qLast);
-  return found?out:null;
-}
-function toPlan(r){if(!r)return null;if(r.off)return{off:true};return{pt:`${ft(r.s)}–${ft(r.e)}`,h:Math.round(span(r.s,r.e,0)*100)/100,b:r.b}}
-function errMsg(t){const p=document.createElement('p');p.className='err';p.textContent=t;$('#pv').replaceChildren(p)}
-function showPv(res){
-  parsed=res?res.map(toPlan):null;
-  if(!parsed){errMsg('Tidak menemukan hari dan jam di jadwal ini. Coba tulis seperti "Senin 08.00-17.00".');return}
-  renderPv();
-}
-function pvTotals(){let h=0,n=0;for(const r of parsed)if(r&&!r.off){h+=paid(r.h,r.b!=null?r.b:P.brk);n++}return{h,n}}
-function sumTxt(){const{h,n}=pvTotals();return`<b>${esc(fh(h))}</b> kerja dalam ${n} hari`}
-function renderPv(){
-  const w=sw;parsed.w=w;
-  const rows=parsed.map((r,i)=>{if(!r)return'';const k=addD(w,i);
-    return`<li><b>${esc(short(k))}</b><span>${r.off?'Libur':esc(r.pt)+`<br><span class="mute small">istirahat ${bTxt(r.b!=null?r.b:P.brk)}${r.b==null?' (bawaan)':''}</span>`}</span><span class="pi">${r.off?'':`<input data-i="${i}" inputmode="decimal" value="${esc(hf.format(r.h))}" aria-label="Jam ${esc(short(k))}"> jam`}</span></li>`}).join('');
-  $('#pv').innerHTML=`<div class="pvsum"><span class="mute small">${esc(wkLabel(w))}${!P.bp?' · sudah dipotong istirahat':''}</span><p id="pvs">${sumTxt()}</p></div><p class="mute small" style="margin:12px 0 2px">Jam per hari dihitung dari datang sampai pulang; ubah jika perlu.</p><ul class="pvl">${rows}</ul><div class="row" style="margin-top:12px"><button class="btn pri" id="pv-ok" type="button">Simpan jadwal</button><button class="btn" id="pv-x" type="button">Batal</button></div>`;
-}
-$('#pv').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null&&parsed&&parsed[i]){const h=numH(e.target.value);if(h!=null){parsed[i].h=h;$('#pvs').innerHTML=sumTxt()}}});
-$('#pv').addEventListener('click',e=>{
-  if(e.target.id==='pv-x'){parsed=null;$('#pv').innerHTML=''}
-  if(e.target.id==='pv-ok'&&parsed){let n=0;const pv=parsed,w=pv.w;
-    change(()=>{pv.forEach((r,i)=>{if(!r)return;const k=addD(w,i),d={...(gd(k)||{})};
-      delete d.why;delete d.was;if(r.off){delete d.p;d.pt='Libur';if(d.h==null)d.off=true}else{d.p=r.h;d.pt=r.pt;if(d.h==null){delete d.off;if(r.b!=null)d.b=r.b;else delete d.b}}
-      P.days[k]=d;n++})},'Jadwal disimpan');
-    toast(`Jadwal ${n} hari disimpan`,true);jw=w;jmo=firstOf(addD(w,3));parsed=null;$('#pv').innerHTML='';$('#sch').value='';select(sel);mode='week';view=w;render()}
-});
-$('#parse').onclick=()=>{const t=$('#sch').value.trim();if(!t){toast('Tempel teks jadwal dulu');$('#sch').focus();return}
-  showPv(parseText(t,P.name))};
+/* ---------- weekly schedule form: each day Kerja or Libur, from – to, and its hours ---------- */
+let wfw=null,wfRows=null,wfBase=null;const wfDrafts=new Map();
+const okSE=(s,e)=>okT(s)&&okT(e)&&s!==e;
+function wfFrom(k){const d=gd(k),b=d&&d.b!=null?d.b:P.brk;
+  if(!d||!d.pt)return{st:'',s:'',e:'',b,h:null};
+  if(d.pt==='Libur')return{st:'off',s:'',e:'',b,h:null};
+  const t=tSE(d.pt),s=t?t.a.replace('.',':'):'',e=t?t.b.replace('.',':'):'';
+  let h=null;if(d.p!=null){const v=paid(d.p,b);if(!okSE(s,e)||Math.abs(v-paid(span(s,e,0),b))>.01)h=v}
+  return{st:'work',s,e,b,h}}
+const wfWeek=w=>[...Array(7)].map((_,i)=>wfFrom(addD(w,i)));
+const wfSig=r=>r.st==='work'?['w',r.s,r.e,r.b,r.h].join('|'):r.st;   /* what a row means; off and empty rows ignore leftover times */
+const wfH=r=>r.h!=null?r.h:okSE(r.s,r.e)?paid(span(r.s,r.e,0),r.b):null;   /* hours worked that day, after the break */
+const wfDirty=()=>!!wfRows&&wfRows.some((r,i)=>wfSig(r)!==wfSig(wfBase[i]));
+const wfCopy=a=>a.map(r=>({...r}));
+function renderWeekForm(){
+  const w=sw,fresh=wfWeek(w);
+  if(wfw!==w){if(wfw&&wfDirty())wfDrafts.set(wfw,{rows:wfRows,base:wfBase});const dr=wfDrafts.get(w);wfDrafts.delete(w);wfw=w;
+    if(dr){wfRows=dr.rows;wfBase=dr.base}else{wfRows=wfCopy(fresh);wfBase=fresh}wfDraw();return}
+  if(!wfDirty()&&fresh.map(wfSig).join()!==wfBase.map(wfSig).join()){wfRows=wfCopy(fresh);wfBase=fresh;wfDraw()}else wfFoot()}
+function wfRow(r,i){const lb=esc(short(addD(wfw,i))),h=wfH(r);
+  return`<div class="gh"><b>${lb}</b><div class="seg" role="radiogroup" aria-label="${lb}"><button type="button" role="radio" data-gs="work" aria-checked="${r.st==='work'}">Kerja</button><button type="button" role="radio" data-gs="off" aria-checked="${r.st==='off'}">Libur</button></div></div>`+
+    (r.st==='work'?`<div class="gt"><input type="time" data-gf="s" value="${esc(r.s)}" aria-label="Mulai ${lb}"><span aria-hidden="true">–</span><input type="time" data-gf="e" value="${esc(r.e)}" aria-label="Selesai ${lb}"><span class="ig gj"><input data-gf="h" inputmode="decimal" maxlength="5" value="${h!=null?esc(hf.format(h)):''}" aria-label="Jam kerja ${lb}"><small>jam</small></span></div>`:'')}
+function wfDraw(){$('#gl').innerHTML=wfRows.map((r,i)=>`<li data-i="${i}" class="${r.st||'none'}">${wfRow(r,i)}</li>`).join('');wfFoot()}
+function wfFoot(){let h=0,n=0,off=0;for(const r of wfRows){if(r.st==='work'){h+=wfH(r)||0;n++}if(r.st==='off')off++}
+  $('#gsum').innerHTML=n||off?`Total <b>${esc(fh(Math.round(h*100)/100))}</b> kerja dalam ${n} hari${off?` · ${off} hari libur`:''}${n&&!P.bp?'<br><span class="mute small">sudah dipotong istirahat</span>':''}`:'<span class="mute">Belum ada hari yang diisi.</span>';
+  const bs=[...new Set(wfRows.filter(r=>r.st==='work').map(r=>r.b))],cb=bs.length===1?bs[0]:bs.length?null:wfRows[0].b;
+  for(const b of document.querySelectorAll('#gb [data-b]'))b.setAttribute('aria-checked',String(+b.dataset.b===cb));
+  $('#gx').hidden=!wfDirty();$('#gcopy').hidden=!wfWeek(addD(wfw,-7)).some(r=>r.st)}
+function wfHv(li,r){const x=li.querySelector('[data-gf="h"]');if(x&&document.activeElement!==x){const h=wfH(r);x.value=h!=null?hf.format(h):''}}
+$('#gl').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;const li=b.closest('li'),i=+li.dataset.i,r=wfRows[i],v=b.dataset.gs;
+  if(r.st===v)r.st='';   /* tap the chosen one again to empty the day */
+  else{if(v==='work'&&!okSE(r.s,r.e)){const src=wfRows.slice(0,i).reverse().find(x=>x.st==='work'&&okSE(x.s,x.e))||wfRows.slice(i+1).find(x=>x.st==='work'&&okSE(x.s,x.e));
+      r.s=src?src.s:'08:00';r.e=src?src.e:'17:00';r.h=src?src.h:null}r.st=v}
+  li.className=r.st||'none';li.innerHTML=wfRow(r,i);wfFoot();const f=li.querySelector(`[data-gs="${v}"]`);if(f)f.focus()});
+$('#gl').addEventListener('input',e=>{const f=e.target.dataset.gf;if(!f)return;const li=e.target.closest('li'),r=wfRows[+li.dataset.i];
+  if(f==='h'){const raw=e.target.value.trim(),v=numH(raw);if(v==null&&raw!=='')return;r.h=v;if(v!=null&&okSE(r.s,r.e)&&Math.abs(v-paid(span(r.s,r.e,0),r.b))<.005)r.h=null}
+  else{r[f]=e.target.value;r.h=null;wfHv(li,r)}
+  wfFoot()});
+$('#gl').addEventListener('focusout',e=>{if(e.target.dataset.gf!=='h')return;const li=e.target.closest('li');setTimeout(()=>{if(wfRows&&li.isConnected)wfHv(li,wfRows[+li.dataset.i])},0)});
+$('#gb').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const v=+b.dataset.b;for(const r of wfRows)r.b=v;
+  for(const li of document.querySelectorAll('#gl li'))wfHv(li,wfRows[+li.dataset.i]);wfFoot()});
+$('#gcopy').onclick=()=>{wfRows=wfWeek(addD(wfw,-7));wfDraw();toast('Jadwal minggu lalu disalin. Cek, lalu simpan.')};
+$('#gx').onclick=()=>{wfRows=wfCopy(wfBase);wfDraw()};
+$('#gsave').onclick=()=>{const w=wfw,ch=wfRows.map((r,i)=>wfSig(r)!==wfSig(wfBase[i]));
+  if(!ch.some(Boolean)){toast(wfRows.some(r=>r.st)?'Jadwal minggu ini sudah tersimpan':'Pilih Kerja atau Libur dulu');return}
+  const bad=wfRows.findIndex((r,i)=>ch[i]&&r.st==='work'&&!okSE(r.s,r.e));
+  if(bad>=0){toast(`Isi jam mulai dan selesai untuk ${short(addD(w,bad))}`);const x=$(`#gl li[data-i="${bad}"] [data-gf="${okT(wfRows[bad].s)?'e':'s'}"]`);if(x)x.focus();return}
+  const rows=wfRows;
+  change(()=>{rows.forEach((r,i)=>{if(!ch[i])return;const k=addD(w,i),d={...(gd(k)||{})};delete d.why;delete d.was;
+    if(r.st==='off'){delete d.p;d.pt='Libur';if(d.h==null)d.off=true}
+    else if(r.st==='work'){const g=r.h!=null?(P.bp?r.h:r.h+r.b/60):span(r.s,r.e,0);d.p=Math.min(24,Math.round(g*100)/100);d.pt=`${ft(r.s)}–${ft(r.e)}`;if(d.h==null){delete d.off;d.b=r.b}}
+    else{const lib=d.pt==='Libur';delete d.p;delete d.pt;if(lib&&d.h==null)delete d.off;if(d.h==null&&!d.off)delete d.b}
+    if(Object.keys(d).length)P.days[k]=d;else delete P.days[k]})},`Jadwal ${ch.filter(Boolean).length} hari disimpan`);
+  wfw=null;wfRows=null;jw=w;jmo=firstOf(addD(w,3));mode='week';view=w;select(sel);render()};
+
 /* ---------- reimburse ---------- */
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const rbAmt=x=>Math.round(x.a*x.pc/100);
