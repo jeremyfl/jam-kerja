@@ -44,6 +44,6 @@ Lalu beri tahu orangnya password baru itu, dan minta dia menggantinya di bagian 
 
 ## Catatan
 - Project Supabase gratis akan **dijeda kalau tidak dipakai 7 hari**. Kalau aplikasi tidak bisa masuk, buka dashboard Supabase dan tekan **Restore**. Datanya tidak hilang.
-- Foto jadwal dibaca langsung di perangkat (gratis, tanpa API key) memakai Tesseract.js dari jsDelivr. Pertama kali butuh internet untuk mengunduh pembacanya (sekitar 3 MB). Hasilnya dimasukkan ke kotak teks jadwal supaya bisa dicek dan dibetulkan. Paling akurat untuk screenshot yang diketik; foto miring, buram, atau tulisan tangan sering salah baca.
-- Foto struk juga dibaca otomatis: pesanan, harga, dan tanggal terisi sendiri, dan tetap bisa diubah. Kalau struk berisi beberapa barang, tiap barang jadi reimburse sendiri (fotonya disimpan sekali). Pajak atau biaya lain dibuat jadi baris terpisah yang bisa dihapus.
+- **Baca foto pakai AI (opsional, per orang).** Foto jadwal dan struk dibaca otomatis kalau orangnya menyambungkan AI miliknya sendiri di tab **Gaji & rekap** > **Baca foto pakai AI**: API key Claude (dari platform.claude.com) atau ChatGPT (dari platform.openai.com). Key hanya disimpan di perangkat itu dan dikirim langsung ke Claude/OpenAI, tidak ke Supabase. Biayanya dipotong dari saldo API orang itu sendiri. Tanpa AI, jadwal dan struk tetap bisa diisi manual.
+- Struk dengan beberapa barang dipisah jadi beberapa reimburse (fotonya disimpan sekali). Pajak atau biaya lain jadi baris sendiri yang bisa dihapus. Semua isian tetap bisa diubah.
 - Password disimpan sebagai hash bcrypt. Setelah 8 kali salah password, akun dikunci 10 menit.
