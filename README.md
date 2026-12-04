@@ -44,6 +44,5 @@ Lalu beri tahu orangnya password baru itu, dan minta dia menggantinya di bagian 
 
 ## Catatan
 - Project Supabase gratis akan **dijeda kalau tidak dipakai 7 hari**. Kalau aplikasi tidak bisa masuk, buka dashboard Supabase dan tekan **Restore**. Datanya tidak hilang.
-- **Baca foto pakai AI (opsional, per orang).** Foto jadwal dan struk dibaca otomatis kalau orangnya menyambungkan AI miliknya sendiri di tab **Gaji & rekap** > **Baca foto pakai AI**: API key Claude (dari platform.claude.com) atau ChatGPT (dari platform.openai.com). Key hanya disimpan di perangkat itu dan dikirim langsung ke Claude/OpenAI, tidak ke Supabase. Biayanya dipotong dari saldo API orang itu sendiri. Tanpa AI, jadwal dan struk tetap bisa diisi manual.
-- Struk dengan beberapa barang dipisah jadi beberapa reimburse (fotonya disimpan sekali). Pajak atau biaya lain jadi baris sendiri yang bisa dihapus. Semua isian tetap bisa diubah.
+- Foto hanya dipakai untuk **bukti struk** di Reimburse (opsional). Fotonya disimpan di akun, jadi bisa dilihat dari HP dan komputer. Pesanan dan harga diisi sendiri. Jadwal diisi dengan menulis atau menempel teks.
 - Password disimpan sebagai hash bcrypt. Setelah 8 kali salah password, akun dikunci 10 menit.

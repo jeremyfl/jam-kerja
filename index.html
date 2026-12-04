@@ -169,21 +169,14 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .ob .seg button{min-height:44px}
 #obbn{margin-top:-4px}
 .pvl{list-style:none;margin:0;padding:0}
-.fnd{font-size:17px;margin-bottom:8px}
 .pvsum{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
 .pvsum p{font-size:21px;line-height:1.3}
 .pvsum p span{display:block;font-size:17px;color:var(--mute)}
 .pvsum p span b{color:var(--ink)}
-.oth summary{cursor:pointer;color:var(--blue);font-size:15px;padding:10px 0 4px;min-height:44px;display:flex;align-items:center}
-.oth .chips{margin-top:4px}
 .msg{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#e7f8dc,#1f3a2a);color:var(--ink);border-radius:18px 18px 18px 6px;padding:14px 16px;font-size:15px;line-height:1.45;max-height:300px;overflow:auto;margin-top:-6px}
 .tbox{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .tch{justify-content:flex-start}
 .tch .chip{background:var(--soft);min-height:40px;padding:0 14px}
-.how{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;display:grid;gap:8px}
-.how ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.how .mute{display:block;font-size:14px}
-.how hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .warn{display:grid;gap:10px;text-align:left;font-size:15px;background:color-mix(in srgb,var(--or) 10%,var(--card));border:1px solid color-mix(in srgb,var(--or) 35%,transparent)}
 .warn p{margin:0}
@@ -266,11 +259,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .pcx input{flex:1;width:100%;font-size:15px;min-height:44px;text-align:center;padding:0 6px;border-radius:980px}
 .pcx.on input{border:2px solid var(--ink);font-weight:600}
 .rbf{display:flex;align-items:center;gap:12px}
-.rbil{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.rbil li{display:grid;grid-template-columns:minmax(0,1fr) 118px 32px;gap:6px;align-items:center}
-.rbil li>input{min-height:44px;font-size:16px;font-weight:400}
-.rbil .ig{min-height:44px;padding:0 8px}.rbil .ig input{font-size:16px;min-height:40px;padding:0 4px}
-.rbil .x{width:32px;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
 .rbf{padding:10px 14px;border-radius:12px;background:var(--soft)}
 .rbf span{flex:1}
 .rbl{list-style:none;margin:0;padding:0}
@@ -461,20 +449,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
           <div class="row"><button class="btn pri" type="submit">Simpan password</button></div>
         </form>
       </section>
-      <section class="card" id="aic">
-        <h2>Baca foto pakai AI</h2>
-        <p id="aist"></p>
-        <div class="row" id="aion" hidden><button class="btn" id="aiedit" type="button">Ganti key</button><button class="btn" id="aioff" type="button">Putuskan</button></div>
-        <form class="acp" id="aif" hidden novalidate>
-          <div class="fl"><span id="aipl">AI yang dipakai</span>
-            <div class="bch" id="aip" role="radiogroup" aria-labelledby="aipl"><button type="button" role="radio" data-ap="claude" aria-checked="true">Claude</button><button type="button" role="radio" data-ap="openai" aria-checked="false">ChatGPT</button></div></div>
-          <label class="fl" for="aik">API key<input id="aik" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300"></label>
-          <p class="mute small" id="aihow"></p>
-          <p class="err small" id="aierr" role="alert" hidden></p>
-          <div class="row"><button class="btn pri" type="submit" id="aigo">Sambungkan</button><button class="btn" type="button" id="aix">Batal</button></div>
-        </form>
-        <p class="mute small">Key hanya disimpan di perangkat ini dan dikirim langsung ke Claude atau OpenAI, tidak ke server aplikasi ini. Biaya baca foto dipotong dari saldo API-mu sendiri. Di HP atau komputer lain, sambungkan lagi.</p>
-      </section>
       <p class="st" id="st"></p>
     </main>
   </div>
@@ -510,15 +484,12 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
       <section class="card">
         <h2>Isi jadwal mingguan</h2>
         <div class="wkn"><button class="nb" id="sp" type="button" aria-label="Minggu sebelumnya">‹</button><span id="swl">Minggu ini</span><button class="nb" id="sn" type="button" aria-label="Minggu berikutnya">›</button></div>
-        <label class="btn pri drop wide" id="photo">Pilih / ambil foto jadwal<input type="file" id="img" accept="image/*"></label>
-        <p class="mute small" id="phint">Foto atau screenshot jadwal dibaca langsung di perangkat ini, gratis. Hasilnya masuk ke kotak di bawah, jadi bisa kamu cek dan betulkan. Paling akurat untuk screenshot yang tulisannya diketik dan jelas.</p>
-        <div id="howto" hidden></div>
+        <p class="mute small">Tulis atau tempel jadwalmu, lalu tekan Baca teks jadwal. Hasilnya bisa kamu cek dan betulkan sebelum disimpan.</p>
         <textarea id="sch" aria-label="Teks jadwal" placeholder="Tulis jadwalmu di sini, contoh:
 Senin - Jumat 08.00-17.00
 Sabtu 08.00-13.00
 Minggu libur"></textarea>
-        <div class="row"><button class="btn" id="parse" type="button">Baca teks jadwal</button></div>
-        <p class="mute" id="busy" hidden></p>
+        <div class="row"><button class="btn pri" id="parse" type="button">Baca teks jadwal</button></div>
         <div id="pv"></div>
       </section>
 
@@ -548,13 +519,7 @@ Minggu libur"></textarea>
         <h2 id="rbh">Tambah reimburse</h2>
         <label class="btn pri drop wide" id="rbph"><span id="rbphl">Upload / foto struk</span><input type="file" id="rbimg" accept="image/*"></label>
         <div class="rbf" id="rbfp" hidden><span class="small" id="rbfpt">✓ Foto struk terlampir</span><button class="lk sm" id="rbfx" type="button">Hapus foto</button></div>
-        <p class="mute small" id="rbnote"></p>
-        <p class="mute" id="rbbusy" hidden></p>
-        <div class="fl" id="rbits" hidden><span id="rbith">Isi struk</span>
-          <ul class="rbil" id="rbil"></ul>
-          <div class="row" style="justify-content:space-between"><button class="lk sm" id="rbiadd" type="button">+ Tambah barang</button><button class="lk sm" id="rbijoin" type="button">Gabungkan jadi satu</button></div>
-          <p class="mute small" id="rbinote" style="font-weight:400;margin:0"></p>
-        </div>
+        <p class="mute small" id="rbnote">Foto struk disimpan di akunmu sebagai bukti. Pesanan dan harga diisi sendiri.</p>
         <label class="fl" for="rbt">Pesan apa?<input id="rbt" maxlength="120" autocomplete="off" placeholder="cokim kesukaan si Jomok"></label>
         <div class="two">
           <label class="fl" for="rba">Harga<span class="ig"><small>Rp</small><input id="rba" inputmode="numeric" autocomplete="off" placeholder="50.000"></span></label>
@@ -620,7 +585,6 @@ const rp=n=>'Rp '+nf.format(Math.round(n));
 const fh=h=>hf.format(h)+' jam';
 const ft=t=>t.replace(':','.');
 const okT=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t);
-const nT=t=>{const m=String(t||'').trim().match(/^(\d{1,2})[:.](\d{2})$/);if(!m)return null;const h=+m[1],mi=+m[2];return h<24&&mi<60?pad(h)+':'+pad(mi):null};
 const numH=v=>{const n=+String(v).trim().replace(',','.');return String(v).trim()!==''&&isFinite(n)&&n>=0&&n<=24?Math.round(n*100)/100:null};
 const clB=v=>Math.min(240,Math.max(0,Math.round(+v||0)));
 const span=(s,e,b)=>{let m=toM(e)-toM(s);if(m<=0)m+=1440;return Math.max(0,m-b)/60};
@@ -689,10 +653,6 @@ async function phBlob(id){const k=rbKey(id);let b=await IDB.get(k);if(b||!TOK)re
   try{const r=await API.rpc('jk_photo_get',{p_token:TOK,p_id:'rb-'+id});const d=r&&r.data;if(!d||!d.b64)return null;
     b=await(await fetch('data:'+d.mime+';base64,'+d.b64)).blob();IDB.put(k,b);return b}catch(e){return null}}
 
-function photoUI(){const a=aiCfg();$('#parse').classList.toggle('pri',!a);
-  if(a)$('#phint').textContent=`Foto jadwal dibaca oleh ${aiName(a.p)} milikmu. Bisa juga tulis atau tempel teks jadwal di bawah.`;
-  else $('#phint').innerHTML='Supaya foto jadwal bisa dibaca otomatis, sambungkan Claude atau ChatGPT milikmu. <button class="lk sm" type="button" data-goai>Sambungkan AI</button> Atau tulis jadwalnya di bawah.'}
-
 /* ---------- gate & tabs ---------- */
 let gMode='in';
 function gDraw(){for(const b of document.querySelectorAll('#gseg button'))b.setAttribute('aria-checked',String(b.dataset.m===gMode));
@@ -732,7 +692,7 @@ async function enter(){
   rbm=firstOf(todayK());$('#rbv').hidden=true;rbShow=false;rbSug=null;$('#rbsug').hidden=true;jek=null;$('#jed').hidden=true;
   const t=todayK();mode='week';view=monOf(t);mview=firstOf(t);sw=monOf(t);jw=monOf(t);jmo=firstOf(t);select(t);
   setSt(off?OFF:ACC);if(off)retryT=setTimeout(flush,15000);else phSync();
-  $('#rate').value=P.rate?nf.format(P.rate):'';$('#rem').value=P.rem;$('#acn').textContent=name;$('#aif').hidden=true;aiDraw();
+  $('#rate').value=P.rate?nf.format(P.rate):'';$('#rem').value=P.rem;$('#acn').textContent=name;
   undoRb=null;rbReset();
   $('#gate').hidden=true;$('#cfy').disabled=false;$('#cfy').textContent='Iya, lanjut';
   if(!P.rate&&!P.ob){$('#obh').textContent='Halo, '+P.name;$('#obr').value='';obBp=P.bp;obDraw();$('#onb').hidden=false;window.scrollTo(0,0);$('#obr').focus();return}
@@ -754,26 +714,6 @@ document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.
 let undoDel=null;
 for(const b of document.querySelectorAll('[data-sw]'))b.onclick=()=>logout();
 $('#aout').onclick=()=>logout();
-/* connect your own AI */
-let aiP='claude';
-function aiForm(open){$('#aif').hidden=!open;$('#aierr').hidden=true;const o=$('#aiopen');if(o)o.hidden=open;if(open){$('#aik').value='';aiPick(aiP)}}
-function aiPick(p){aiP=p;for(const b of document.querySelectorAll('#aip [data-ap]'))b.setAttribute('aria-checked',String(b.dataset.ap===p));
-  $('#aik').placeholder=p==='claude'?'sk-ant-…':'sk-…';
-  $('#aihow').textContent=p==='claude'?'Buat key di platform.claude.com (menu API Keys) dan isi saldo di Billing. Tempel key-nya (diawali sk-ant-) di sini.':'Buat key di platform.openai.com (menu API keys) dan isi saldo di Billing. Tempel key-nya (diawali sk-) di sini.'}
-function aiDraw(){const a=aiCfg();$('#aion').hidden=!a;
-  $('#aist').textContent=a?`Tersambung ke ${aiName(a.p)}${a.p==='openai'?' ('+a.m+')':''}. Foto jadwal dan struk dibaca otomatis.`:'Belum tersambung. Supaya foto jadwal dan struk terbaca otomatis, sambungkan AI milikmu sendiri: Claude atau ChatGPT.';
-  if(a)aiP=a.p;aiForm(!a&&!$('#aif').hidden);if(!a&&$('#aif').hidden)$('#aist').insertAdjacentHTML('beforeend',' <button class="lk sm" type="button" id="aiopen">Sambungkan</button>');
-  photoUI();if(P)renderRb()}
-$('#aic').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b){aiPick(b.dataset.ap);$('#aierr').hidden=true;$('#aik').focus();return}
-  if(e.target.id==='aiopen'||e.target.id==='aiedit'){aiForm(true);$('#aik').focus()}
-  if(e.target.id==='aix'){aiForm(false);aiDraw()}
-  if(e.target.id==='aioff'){try{localStorage.removeItem('jk2:ai:'+pid)}catch(x){}aiForm(false);aiDraw();toast('AI diputuskan dari perangkat ini')}});
-$('#aif').addEventListener('submit',async e=>{e.preventDefault();const k=$('#aik').value.trim(),er=$('#aierr'),go=$('#aigo');er.hidden=true;
-  if(!(aiP==='claude'?/^sk-ant-[\w-]{20,}$/:/^sk-[\w-]{20,}$/).test(k)){er.textContent=aiP==='claude'?'Key Claude diawali sk-ant-. Salin lagi key-nya.':'Key OpenAI diawali sk-. Salin lagi key-nya.';er.hidden=false;$('#aik').focus();return}
-  go.disabled=true;go.textContent='Mengecek…';
-  try{const m=await aiTest(aiP,k);LS.set('ai:'+pid,{p:aiP,k,m});$('#aik').value='';aiForm(false);aiDraw();toast(`${aiName(aiP)} tersambung`)}
-  catch(x){er.textContent=ERR[aiErr(x).code];er.hidden=false}
-  finally{go.disabled=false;go.textContent='Sambungkan'}});
 $('#acpb').onclick=()=>{const o=$('#acp').hidden;$('#acp').hidden=!o;$('#acpb').setAttribute('aria-expanded',String(o));$('#acerr').hidden=true;if(o)$('#opw').focus()};
 $('#acp').addEventListener('submit',async e=>{e.preventDefault();const o=$('#opw').value,n=$('#npw').value,er=$('#acerr');er.hidden=true;
   if(n.length<6){er.textContent=AERR.password_short;er.hidden=false;$('#npw').focus();return}
@@ -1090,42 +1030,22 @@ function parseText(txt,who){
 }
 function toPlan(r){if(!r)return null;if(r.off)return{off:true};return{pt:`${ft(r.s)}–${ft(r.e)}`,h:Math.round(span(r.s,r.e,0)*100)/100,b:r.b}}
 function errMsg(t){const p=document.createElement('p');p.className='err';p.textContent=t;$('#pv').replaceChildren(p)}
-let pvMeta=null;
-const nrm=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
-/* how well a name on the schedule fits the name typed at the start: "Dave P." and "DAVE" fit "Dave Predator" */
-function nameScore(a,b){const x=nrm(a),y=nrm(b);if(!x.length||!y.length)return 0;if(x.join(' ')===y.join(' '))return 9;
-  const[s,l]=x.length<=y.length?[x,y]:[y,x];let full=0,ini=0,miss=0;
-  for(const t of s){if(l.includes(t))full++;else if(l.some(u=>(t.length===1&&u[0]===t)||(u.length===1&&t[0]===u)))ini++;else miss++}
-  return full&&!miss?full*2+ini:0}
-function pickPerson(people,match){
-  if(people.length===1)return 0;
-  if(match){const i=people.findIndex(p=>nrm(p.name).join(' ')===nrm(match).join(' '));if(i>=0)return i}
-  const sc=people.map(p=>nameScore(p.name,P.name)),best=Math.max(...sc);
-  return best>0&&sc.filter(x=>x===best).length===1?sc.indexOf(best):-1;
-}
-const pName=p=>p.name||'Tanpa nama';
-function showPv(res,meta){
-  pvMeta=meta||null;
-  if(meta&&meta.idx<0){parsed=null;
-    $('#pv').innerHTML=`<p class="fnd">${aiName()} membaca ${meta.people.length} nama, tapi <b>${esc(P.name)}</b> tidak ketemu. Pilih namamu:</p><div class="chips tch">${meta.people.map((p,i)=>`<button class="chip" type="button" data-pi="${i}">${esc(pName(p))}</button>`).join('')}</div>`;return}
+function showPv(res){
   parsed=res?res.map(toPlan):null;
-  if(!parsed){errMsg('Tidak menemukan hari dan jam di jadwal ini. Coba tulis seperti "Senin 08.00-17.00", atau pilih foto jadwalnya.');return}
+  if(!parsed){errMsg('Tidak menemukan hari dan jam di jadwal ini. Coba tulis seperti "Senin 08.00-17.00".');return}
   renderPv();
 }
 function pvTotals(){let h=0,n=0;for(const r of parsed)if(r&&!r.off){h+=paid(r.h,r.b!=null?r.b:P.brk);n++}return{h,n}}
 function sumTxt(){const{h,n}=pvTotals();return`<b>${esc(fh(h))}</b> kerja dalam ${n} hari`}
 function renderPv(){
-  const w=sw,m=pvMeta,me=m&&m.people[m.idx];parsed.w=w;
-  const who=me?(m.people.length>1&&!m.manual?`<p class="fnd">${aiName()} menemukan <b>${esc(pName(me))}</b> di jadwal.</p>`:me.name?`<p class="fnd">Jadwal untuk <b>${esc(me.name)}</b>.</p>`:''):'';
-  const others=m&&m.people.length>1?`<details class="oth"><summary>Bukan kamu? Pilih nama lain</summary><div class="chips tch">${m.people.map((p,i)=>i===m.idx?'':`<button class="chip" type="button" data-pi="${i}">${esc(pName(p))}</button>`).join('')}</div></details>`:'';
+  const w=sw;parsed.w=w;
   const rows=parsed.map((r,i)=>{if(!r)return'';const k=addD(w,i);
     return`<li><b>${esc(short(k))}</b><span>${r.off?'Libur':esc(r.pt)+`<br><span class="mute small">istirahat ${bTxt(r.b!=null?r.b:P.brk)}${r.b==null?' (bawaan)':''}</span>`}</span><span class="pi">${r.off?'':`<input data-i="${i}" inputmode="decimal" value="${esc(hf.format(r.h))}" aria-label="Jam ${esc(short(k))}"> jam`}</span></li>`}).join('');
-  $('#pv').innerHTML=`${who}<div class="pvsum"><span class="mute small">${esc(wkLabel(w))}${!P.bp?' · sudah dipotong istirahat':''}</span><p id="pvs">${sumTxt()}</p></div>${others}<p class="mute small" style="margin:12px 0 2px">Jam per hari dihitung dari datang sampai pulang; ubah jika perlu.</p><ul class="pvl">${rows}</ul><div class="row" style="margin-top:12px"><button class="btn pri" id="pv-ok" type="button">Simpan jadwal</button><button class="btn" id="pv-x" type="button">Batal</button></div>`;
+  $('#pv').innerHTML=`<div class="pvsum"><span class="mute small">${esc(wkLabel(w))}${!P.bp?' · sudah dipotong istirahat':''}</span><p id="pvs">${sumTxt()}</p></div><p class="mute small" style="margin:12px 0 2px">Jam per hari dihitung dari datang sampai pulang; ubah jika perlu.</p><ul class="pvl">${rows}</ul><div class="row" style="margin-top:12px"><button class="btn pri" id="pv-ok" type="button">Simpan jadwal</button><button class="btn" id="pv-x" type="button">Batal</button></div>`;
 }
 $('#pv').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null&&parsed&&parsed[i]){const h=numH(e.target.value);if(h!=null){parsed[i].h=h;$('#pvs').innerHTML=sumTxt()}}});
 $('#pv').addEventListener('click',e=>{
-  const pb=e.target.closest('[data-pi]');if(pb&&pvMeta){pvMeta.idx=+pb.dataset.pi;pvMeta.manual=true;parsed=pvMeta.people[pvMeta.idx].out.map(toPlan);renderPv();return}
-  if(e.target.id==='pv-x'){parsed=null;pvMeta=null;$('#pv').innerHTML=''}
+  if(e.target.id==='pv-x'){parsed=null;$('#pv').innerHTML=''}
   if(e.target.id==='pv-ok'&&parsed){let n=0;const pv=parsed,w=pv.w;
     change(()=>{pv.forEach((r,i)=>{if(!r)return;const k=addD(w,i),d={...(gd(k)||{})};
       delete d.why;delete d.was;if(r.off){delete d.p;d.pt='Libur';if(d.h==null)d.off=true}else{d.p=r.h;d.pt=r.pt;if(d.h==null){delete d.off;if(r.b!=null)d.b=r.b;else delete d.b}}
@@ -1133,80 +1053,7 @@ $('#pv').addEventListener('click',e=>{
     toast(`Jadwal ${n} hari disimpan`,true);jw=w;jmo=firstOf(addD(w,3));parsed=null;$('#pv').innerHTML='';$('#sch').value='';select(sel);mode='week';view=w;render()}
 });
 $('#parse').onclick=()=>{const t=$('#sch').value.trim();if(!t){toast('Tempel teks jadwal dulu');$('#sch').focus();return}
-  const r=parseText(t,P.name);if(r||!aiCfg())showPv(r);else aiSched(t,null)};
-$('#img').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  aiSched('',f)});
-/* ---------- reading photos with the person's own AI (Claude or ChatGPT); the key stays on this device ---------- */
-const AI_SDK='https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.17.0/+esm',CLAUDE_MODEL='claude-opus-5-5';
-const aiCfg=()=>{const a=pid?LS.get('ai:'+pid):null;return a&&typeof a.k==='string'&&a.k&&(a.p==='claude'||a.p==='openai')?a:null};
-const aiName=p=>(p||(aiCfg()||{}).p)==='openai'?'ChatGPT':'Claude';
-let aiLib=null;
-function claudeLib(){if(!aiLib)aiLib=import(AI_SDK).then(m=>m.default||m.Anthropic).catch(()=>{aiLib=null;throw{code:'net'}});return aiLib}
-const ERR={no_ai:'Belum ada AI yang tersambung. Sambungkan Claude atau ChatGPT milikmu dulu.',bad_key:'API key ditolak. Cek lagi key-nya di bagian Baca foto pakai AI.',no_credit:'Saldo API habis. Isi saldo di akun API-mu, lalu coba lagi.',ai_bad:'Permintaan ditolak oleh AI. Cek saldo akun API-mu, atau coba foto lain.',rate_limited:'Terlalu sering. Coba lagi sebentar lagi.',bad_model:'Model AI tidak tersedia untuk key ini. Sambungkan ulang di bagian Baca foto pakai AI.',refused:'Foto ini tidak bisa dibaca. Coba foto lain.',invalid_json:'Foto tidak terbaca jelas. Coba foto yang lebih tajam.',net:'Tidak bisa tersambung ke AI. Cek internet, lalu coba lagi.',ai_down:'Layanan AI sedang bermasalah. Coba lagi sebentar lagi.',ai_error:'Gagal membaca foto. Coba lagi.'};
-function aiErr(e,A){
-  if(A&&e instanceof A.APIError){if(e instanceof A.AuthenticationError||e instanceof A.PermissionDeniedError)return{code:'bad_key'};if(e instanceof A.RateLimitError)return{code:'rate_limited'};
-    if(e instanceof A.NotFoundError)return{code:'bad_model'};if(e instanceof A.BadRequestError)return{code:'ai_bad'};if(e instanceof A.APIConnectionError)return{code:'net'};return{code:'ai_down'}}
-  return e&&typeof e.code==='string'&&ERR[e.code]?e:{code:'ai_error'}}
-async function aiImg(f){const b=await shrink(f,2000,.85);return{mime:b.type==='image/png'?'image/png':'image/jpeg',b64:await b2u(b)}}
-/* one request, JSON shaped by the schema; Claude through the official SDK, ChatGPT through the Responses API */
-async function aiJSON(prompt,schema,file){
-  const c=aiCfg();if(!c)throw{code:'no_ai'};
-  const img=file?await aiImg(file):null;
-  if(c.p==='claude'){
-    const A=await claudeLib(),cl=new A({apiKey:c.k,dangerouslyAllowBrowser:true,maxRetries:1});let r;
-    try{r=await cl.beta.messages.create({model:CLAUDE_MODEL,max_tokens:16000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
-      output_config:{effort:'medium',format:{type:'json_schema',schema}},
-      messages:[{role:'user',content:[...(img?[{type:'image',source:{type:'base64',media_type:img.mime,data:img.b64}}]:[]),{type:'text',text:prompt}]}]})}
-    catch(e){throw aiErr(e,A)}
-    if(r.stop_reason==='refusal')throw{code:'refused'};if(r.stop_reason==='max_tokens')throw{code:'invalid_json'};
-    try{return JSON.parse(r.content.filter(b=>b.type==='text').map(b=>b.text).join(''))}catch(e){throw{code:'invalid_json'}}}
-  let res;
-  try{res=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+c.k,'Content-Type':'application/json'},
-    body:JSON.stringify({model:c.m,input:[{role:'user',content:[{type:'input_text',text:prompt},...(img?[{type:'input_image',image_url:`data:${img.mime};base64,${img.b64}`,detail:'high'}]:[])]}],
-      text:{format:{type:'json_schema',name:'hasil',schema,strict:true}}})})}catch(e){throw{code:'net'}}
-  const j=await res.json().catch(()=>null),ec=j&&j.error&&j.error.code;
-  if(!res.ok)throw{code:res.status===401||res.status===403?'bad_key':ec==='insufficient_quota'?'no_credit':res.status===429?'rate_limited':res.status===404||ec==='model_not_found'?'bad_model':res.status===400?'ai_bad':'ai_down'};
-  const parts=(j&&Array.isArray(j.output)?j.output:[]).filter(o=>o&&o.type==='message').flatMap(o=>o.content||[]);
-  if(parts.some(x=>x.type==='refusal'))throw{code:'refused'};
-  try{return JSON.parse(parts.filter(x=>x.type==='output_text').map(x=>x.text).join(''))}catch(e){throw{code:'invalid_json'}}}
-/* checks the key once when it is saved; for ChatGPT also picks a current vision model the key can use */
-async function aiTest(p,k){
-  if(p==='claude'){const A=await claudeLib(),cl=new A({apiKey:k,dangerouslyAllowBrowser:true,maxRetries:0});try{await cl.models.retrieve(CLAUDE_MODEL)}catch(e){throw aiErr(e,A)}return CLAUDE_MODEL}
-  let res;try{res=await fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+k}})}catch(e){throw{code:'net'}}
-  if(res.status===401||res.status===403)throw{code:'bad_key'};if(!res.ok)throw{code:'ai_down'};
-  const ids=(((await res.json().catch(()=>null))||{}).data||[]).filter(x=>x&&/^gpt-\d/.test(x.id)&&!/audio|realtime|tts|transcribe|search|image|embed|instruct|codex|-pro\b|preview|oss/.test(x.id))
-    .sort((a,b)=>(b.created||0)-(a.created||0)).map(x=>x.id);
-  const m=['gpt-6.2-astra','gpt-6.1-terra'].find(x=>ids.includes(x))||ids.find(x=>!/mini|nano/.test(x))||ids[0];if(!m)throw{code:'bad_model'};return m}
-function aiNeed(el){el.innerHTML=`${esc(ERR.no_ai)} <button class="lk sm" type="button" data-goai>Sambungkan AI</button>`}
-document.addEventListener('click',e=>{if(!e.target.closest('[data-goai]'))return;$('[data-t="2"]').click();
-  setTimeout(()=>{$('#aic').scrollIntoView({behavior:'smooth',block:'start'});if(!aiCfg()){aiForm(true);$('#aik').focus({preventScroll:true})}},60)});
-
-const SCHED_SCHEMA={type:'object',additionalProperties:false,required:['match','people'],properties:{match:{type:'string'},people:{type:'array',items:{type:'object',additionalProperties:false,required:['name','days'],properties:{name:{type:'string'},
-  days:{type:'array',items:{type:'object',additionalProperties:false,required:['day','start','end','break_minutes','off'],properties:{day:{type:'integer'},start:{type:'string'},end:{type:'string'},break_minutes:{type:'integer'},off:{type:'boolean'}}}}}}}}};
-async function aiSched(txt,file){
-  if(!aiCfg()){const p=document.createElement('p');p.className='err';aiNeed(p);$('#pv').replaceChildren(p);return}
-  const w=sw,dates=[...Array(7)].map((_,i)=>{const d=fromKey(addD(w,i));return`${i+1}=${DN[i]} ${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`}).join(', '),nm=P.name.replace(/"/g,'');
-  const prompt=`Baca jadwal kerja mingguan ${file?'pada gambar terlampir':'di bawah'}. Minggu yang dimaksud: ${dates}.
-Tulis jadwal SETIAP orang yang ada, dengan nama persis seperti tertulis (name "" jika jadwal hanya untuk satu orang tanpa nama). Untuk setiap hari yang disebut: day = nomor hari di atas, start dan end = jam mulai dan selesai dalam format 24 jam HH:MM (ubah "4 sore" menjadi 16:00), break_minutes = menit istirahat jika tertulis atau -1 jika tidak, off = true jika libur/off (start dan end "" kalau libur). Jangan masukkan hari yang tidak disebut. Jika jadwal memakai tanggal, cocokkan ke nomor hari di atas.
-Orang yang dicari bernama "${nm}". Di match tulis nama persis seperti di jadwal yang paling mungkin orang itu (bisa disingkat, huruf besar, nama depan saja, atau nama panggilan), atau "" jika tidak ada.`+(file?'':'\n\nJadwal:\n'+txt.slice(0,6000));
-  $('#parse').disabled=true;$('#photo').style.opacity=.5;$('#photo').style.pointerEvents='none';
-  const bz=$('#busy');bz.hidden=false;bz.textContent=`${aiName()} sedang membaca ${file?'foto':'jadwal'}: mencari nama ${P.name}… (bisa 10–30 detik)`;$('#pv').innerHTML='';
-  try{
-    const r=await aiJSON(prompt,SCHED_SCHEMA,file);
-    const rd=list=>{const out=Array(7).fill(null);let n=0;
-      for(const x of(Array.isArray(list)?list:[])){if(!x)continue;const i=Math.round(+x.day)-1;if(!(i>=0&&i<7))continue;
-        if(x.off===true){out[i]={off:true};n++;continue}
-        const s=nT(x.start),e=nT(x.end);if(s&&e){out[i]={s,e,b:x.break_minutes==null||!isFinite(+x.break_minutes)||+x.break_minutes<0?null:clB(x.break_minutes)};n++}}
-      return n?out:null};
-    const list=r&&Array.isArray(r.people)?r.people:[],people=[];
-    for(const p of list.slice(0,80)){const out=rd(p&&p.days);if(out)people.push({name:p&&typeof p.name==='string'?p.name.trim().slice(0,60):'',out})}
-    if(!people.length){errMsg(file?'Tidak menemukan jadwal di foto ini. Coba foto yang lebih tajam, atau tulis jadwalnya di kotak di atas.':'Tidak menemukan jadwal di teks ini.');return}
-    const idx=pickPerson(people,r&&typeof r.match==='string'&&r.match?r.match:null);
-    showPv(idx>=0?people[idx].out:null,{people,idx});$('#pv').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){const c=aiErr(e).code;if(c==='no_ai'){const p=document.createElement('p');p.className='err';aiNeed(p);$('#pv').replaceChildren(p)}else errMsg(ERR[c])}
-  finally{bz.hidden=true;$('#parse').disabled=false;$('#photo').style.opacity='';$('#photo').style.pointerEvents=''}
-}
-
+  showPv(parseText(t,P.name))};
 /* ---------- reimburse ---------- */
 const MEM=new Map();
 const IDB={p:null,open(){if(!this.p)this.p=new Promise(r=>{try{const q=indexedDB.open('jk-struk',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});return this.p},
@@ -1221,9 +1068,9 @@ async function shrink(f,max=1400,q=.72){try{const u=URL.createObjectURL(f),im=ne
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return b||f}catch(e){return f}}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const rbAmt=x=>Math.round(x.a*x.pc/100);
-let rbm=firstOf(todayK()),rbEdit=null,rbPc=null,rbNew=null,rbOld=false,undoRb=null,rbShow=false,rbSug=null,rbItems=null;
+let rbm=firstOf(todayK()),rbEdit=null,rbPc=null,rbNew=null,rbOld=false,undoRb=null,rbShow=false,rbSug=null;
 const rbKey=id=>pid+'/'+id;
-const pk=x=>x.fp||x.id;   /* photo id: items split from one receipt share its photo */
+const pk=x=>x.fp||x.id;   /* photo id: older entries split from one receipt share its photo */
 const phUsed=k=>P.rb.some(x=>x.f&&pk(x)===k);
 function rbPhotoUI(){const on=!!(rbNew||rbOld);$('#rbfp').hidden=!on;$('#rbfpt').textContent=rbNew?'✓ Foto struk terlampir':'✓ Foto struk tersimpan';$('#rbphl').textContent=on?'Ganti foto struk':'Upload / foto struk'}
 function rbSetPhoto(b){rbNew=b?{b}:null;rbOld=false;rbPhotoUI()}
@@ -1232,9 +1079,9 @@ async function rbAttach(id,f){const it=P.rb.find(x=>x.id===id);if(!it||!f)return
   phDrop(k);it.f=1;delete it.fp;phSet(id,b);if(old&&old!==id&&!phUsed(old)){phDrop(rbKey(old));phDel(old)}if(rbEdit===id&&!rbNew){rbOld=true;rbPhotoUI()}if(rbSug===id)rbSugHide();undoRb=null;save();renderRb();toast('Foto struk disimpan')}
 function rbDrawPc(){let hit=false;for(const b of document.querySelectorAll('#rbpc [data-pc]')){const on=+b.dataset.pc===rbPc;hit=hit||on;b.setAttribute('aria-checked',String(on))}
   const own=!hit&&rbPc!=null;$('#rbpxw').classList.toggle('on',own);if(own)$('#rbpx').value=rbPc;else if(document.activeElement!==$('#rbpx'))$('#rbpx').value=''}
-function rbCalc(){const a=rbItems?rbItems.reduce((q,x)=>q+(x.a||0),0):+$('#rba').value.replace(/\D/g,'')||0;$('#rbcalc').textContent=a&&!rbPc?'Pilih berapa persen yang di-reimburse.':a?(rbPc===100?`Di-reimburse penuh: ${rp(a)}`:`${rbPc}% dari ${rp(a)} = ${rp(Math.round(a*rbPc/100))}`):'Isi harganya untuk melihat jumlah reimburse.'}
-function rbReset(){rbEdit=null;rbItems=null;$('#rbt').value='';$('#rba').value='';delete $('#rbt').dataset.auto;delete $('#rba').dataset.auto;$('#rbd').value=todayK();rbPc=P?P.rbp:null;rbSetPhoto(null);
-  $('#rbh').textContent='Tambah reimburse';$('#rbadd').textContent='Tambah ke reimburse';$('#rbx').hidden=true;$('#rbbusy').hidden=true;rbDrawPc();rbItemsUI()}
+function rbCalc(){const a=+$('#rba').value.replace(/\D/g,'')||0;$('#rbcalc').textContent=a&&!rbPc?'Pilih berapa persen yang di-reimburse.':a?(rbPc===100?`Di-reimburse penuh: ${rp(a)}`:`${rbPc}% dari ${rp(a)} = ${rp(Math.round(a*rbPc/100))}`):'Isi harganya untuk melihat jumlah reimburse.'}
+function rbReset(){rbEdit=null;$('#rbt').value='';$('#rba').value='';$('#rbd').value=todayK();rbPc=P?P.rbp:null;rbSetPhoto(null);
+  $('#rbh').textContent='Tambah reimburse';$('#rbadd').textContent='Tambah ke reimburse';$('#rbx').hidden=true;rbDrawPc();rbCalc()}
 function rbMonth(){return P.rb.filter(x=>x.d.slice(0,7)===rbm.slice(0,7)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.id<b.id?1:-1)}
 function rbMsg(list){let s=`Reimburse ${P.name}\n${mLabel(rbm)}\n\n`;
   for(const x of[...list].reverse()){const d=fromKey(x.d);s+=`${d.getDate()}/${d.getMonth()+1} ${x.t}: ${rp(x.a)}`+(x.pc!==100?` × ${x.pc}% = ${rp(rbAmt(x))}`:'')+(x.f?' (ada struk)':'')+'\n'}
@@ -1252,8 +1099,6 @@ function renderRb(){
   for(const b of document.querySelectorAll('#rbl .rbim'))phURL(rbKey(b.dataset.rbv)).then(u=>{if(u)b.querySelector('img').src=u;else{b.classList.add('gone');b.textContent='Foto struk ini belum bisa dimuat. Cek internet, lalu buka lagi.'}});
   if(rbSug&&!P.rb.some(x=>x.id===rbSug&&!x.f))rbSugHide();
   $('#rbwa').href='https://wa.me/?text='+encodeURIComponent(rbMsg(list));
-  const ai=aiCfg();if(ai)$('#rbnote').textContent=`Foto struk dibaca ${aiName(ai.p)} milikmu untuk mengisi pesanan dan harga (bisa kamu ubah), lalu disimpan di akunmu.`;
-  else $('#rbnote').innerHTML='Foto struk disimpan di akunmu. Mau pesanan dan harga terisi otomatis dari foto? <button class="lk sm" type="button" data-goai>Sambungkan AI</button>';
 }
 $('#rbp').onclick=()=>{rbm=addM(rbm,-1);renderRb()};$('#rbn').onclick=()=>{rbm=addM(rbm,1);renderRb()};
 $('#rba').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'').slice(0,10)||0;e.target.value=v?nf.format(v):'';rbCalc()});
@@ -1261,73 +1106,8 @@ $('#rbpc').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if
 $('#rbpx').addEventListener('input',e=>{const v=Math.min(100,+e.target.value.replace(/\D/g,'')||0);e.target.value=v||'';rbPc=v||null;rbDrawPc();rbCalc()});
 $('#rbfx').onclick=()=>{rbSetPhoto(null)};
 $('#rbx').onclick=()=>{rbReset()};
-$('#rbimg').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;$('#rbbusy').hidden=true;const b=await shrink(f);rbSetPhoto(b);if(aiCfg())aiStruk(f)});
-/* items from one receipt, each saved as its own reimburse */
-function rbItemsUI(){const on=!!rbItems;$('#rbits').hidden=!on;$('label[for=rbt]').hidden=on;$('label[for=rba]').hidden=on;
-  if(on){$('#rbil').innerHTML=rbItems.map((x,i)=>`<li><input data-in="${i}" value="${esc(x.t)}" maxlength="120" placeholder="Nama barang" aria-label="Barang ${i+1}"><span class="ig"><small>Rp</small><input data-ia="${i}" inputmode="numeric" value="${x.a?nf.format(x.a):''}" placeholder="0" aria-label="Harga barang ${i+1}"></span><button type="button" class="x" data-ix="${i}" aria-label="Hapus barang ${i+1}">×</button></li>`).join('');
-    $('#rbith').textContent=`Isi struk: ${rbItems.length} barang`;$('#rbinote').textContent=rbItems.note||'';$('#rbinote').hidden=!rbItems.note;
-    $('#rbadd').textContent=`Tambah ${rbItems.length} reimburse`}
-  else $('#rbadd').textContent=rbEdit?'Simpan perubahan':'Tambah ke reimburse';
-  rbCalc()}
-function rbJoin(){if(!rbItems)return;const L=rbItems.filter(x=>x.t.trim()||x.a),nm=L.map(x=>x.t.trim()).filter(Boolean),sum=L.reduce((q,x)=>q+(x.a||0),0);
-  const t=(L.length===1?nm[0]||'':(rbItems.mer?rbItems.mer+': ':'')+nm.join(', ')).slice(0,120);rbItems=null;
-  $('#rbt').value=t;$('#rbt').dataset.auto=t;$('#rba').value=sum?nf.format(sum):'';$('#rba').dataset.auto=$('#rba').value;rbItemsUI()}
-$('#rbil').addEventListener('input',e=>{if(!rbItems)return;const n=e.target.dataset.in,m=e.target.dataset.ia;rbItems.touched=true;
-  if(n!=null&&rbItems[n])rbItems[n].t=e.target.value;
-  if(m!=null&&rbItems[m]){const v=+e.target.value.replace(/\D/g,'').slice(0,10)||0;e.target.value=v?nf.format(v):'';rbItems[m].a=v;rbCalc()}});
-$('#rbil').addEventListener('click',e=>{const x=e.target.closest('[data-ix]');if(!x||!rbItems)return;rbItems.splice(+x.dataset.ix,1);rbItems.touched=true;
-  if(rbItems.length<2){rbJoin();toast('Tinggal satu barang');return}rbItemsUI();const nx=$(`#rbil [data-ix="${Math.min(+x.dataset.ix,rbItems.length-1)}"]`);if(nx)nx.focus()});
-$('#rbiadd').onclick=()=>{if(!rbItems)return;rbItems.push({t:'',a:0});rbItems.touched=true;rbItemsUI();$(`#rbil [data-in="${rbItems.length-1}"]`).focus()};
-$('#rbijoin').onclick=()=>{rbJoin();$('#rbt').focus()};
-const STRUK_SCHEMA={type:'object',additionalProperties:false,required:['merchant','date','items','charges','total'],properties:{merchant:{type:'string'},date:{type:'string'},
-  items:{type:'array',items:{type:'object',additionalProperties:false,required:['name','price'],properties:{name:{type:'string'},price:{type:'integer'}}}},
-  charges:{type:'array',items:{type:'object',additionalProperties:false,required:['name','amount'],properties:{name:{type:'string'},amount:{type:'integer'}}}},total:{type:'integer'}}};
-async function aiStruk(f){
-  const tok=rbNew,bz=$('#rbbusy');bz.className='mute';bz.hidden=false;bz.textContent=`${aiName()} sedang membaca struk… (bisa 10–30 detik)`;$('#rbadd').disabled=true;
-  try{const y=fromKey(todayK()).getFullYear();
-    const r=await aiJSON(`Ini foto struk / nota pembelian. Isi:
-- merchant: nama toko atau layanan ("" jika tidak ada).
-- date: tanggal di struk dalam format YYYY-MM-DD, atau "" jika tidak ada. Tahun sekarang ${y}.
-- items: setiap barang atau menu yang dibeli, urut seperti di struk. name: nama barang seperti tertulis, dirapikan supaya mudah dibaca (tanpa jumlah dan harga). price: harga total baris itu (sudah dikali jumlah, sudah dipotong diskon khusus barang itu).
-- charges: pajak (PPN/PB1), service, ongkir, biaya kemasan, pembulatan, atau biaya lain untuk seluruh struk dengan amount positif; potongan, diskon, atau voucher untuk seluruh struk dengan amount negatif. Kosongkan jika tidak ada.
-- total: jumlah akhir yang harus dibayar, atau 0 jika tidak tertulis.
-Semua harga dalam rupiah sebagai angka bulat (12.000 ditulis 12000). Jangan masukkan tunai, kembalian, atau metode bayar sebagai barang.`,STRUK_SCHEMA,f);
-    if(rbNew===tok)strukFill(r);
-  }catch(e){if(rbNew===tok){const c=aiErr(e).code;bz.className='err';if(c==='no_ai')aiNeed(bz);else bz.textContent=ERR[c]+' Isi manual di bawah.'}}
-  finally{if(rbNew===tok||!rbNew)$('#rbadd').disabled=false}
-}
-function strukFill(r){
-  const bz=$('#rbbusy'),t=$('#rbt'),a=$('#rba'),int=v=>Math.max(0,Math.round(+v||0));
-  const its=(r&&Array.isArray(r.items)?r.items:[]).filter(x=>x&&typeof x.name==='string'&&x.name.trim()).map(x=>({t:x.name.trim().replace(/\s+/g,' ').slice(0,120),a:int(x.price)}));
-  const ch=(r&&Array.isArray(r.charges)?r.charges:[]).filter(x=>x&&Math.round(+x.amount));
-  const tot=int(r&&r.total),mer=r&&typeof r.merchant==='string'?r.merchant.trim().replace(/\s+/g,' ').slice(0,40):'',d=r&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)?r.date:null;
-  const mine=(t.value.trim()&&t.value!==t.dataset.auto)||(a.value&&a.value!==a.dataset.auto);
-  if(d&&!isNaN(fromKey(d))&&d<=addD(todayK(),1)&&d>=addD(todayK(),-400))$('#rbd').value=d;
-  if(its.length>=2&&!rbEdit&&!mine&&!(rbItems&&rbItems.touched)){
-    /* 2+ items: each one becomes its own reimburse */
-    const rows=its.slice(0,90);let note='';
-    for(const c of ch){const v=Math.round(+c.amount);if(v>0)rows.push({t:((typeof c.name==='string'&&c.name.trim())||'Biaya lain').slice(0,60)+(mer?' ('+mer+')':''),a:v})}
-    const minus=ch.reduce((q,c)=>q+Math.min(0,Math.round(+c.amount)),0);
-    if(ch.some(c=>+c.amount>0))note='Pajak atau biaya lain dibuat jadi baris sendiri. Hapus kalau tidak ikut di-reimburse.';
-    if(minus<0)note=(note?note+' ':'')+`Ada potongan ${rp(-minus)} di struk; sesuaikan harga barang kalau perlu.`;
-    rbItems=rows;rbItems.mer=mer;rbItems.note=note;t.value='';a.value='';delete t.dataset.auto;delete a.dataset.auto;rbItemsUI();
-    bz.textContent=`${its.length} barang terbaca dari struk. Tiap barang jadi reimburse sendiri; cek dan ubah kalau ada yang salah.`;return}
-  const desc=(its.length===1?its[0].t:mer).slice(0,120),sum=tot||(its.length===1?its[0].a:0);
-  if(desc&&(!t.value.trim()||t.value===t.dataset.auto)){t.value=desc;t.dataset.auto=desc}
-  if(sum>0&&(!a.value||a.value===a.dataset.auto)){a.value=nf.format(sum);a.dataset.auto=a.value}
-  rbCalc();
-  bz.textContent=sum>0?(desc?'Pesanan dan harga sudah diisi dari struk.':'Harga sudah diisi dari struk.')+' Cek dulu, ubah kalau ada yang salah.':desc?'Pesanan sudah diisi dari struk, tapi totalnya tidak terbaca. Isi harganya manual.':'Struk tidak terbaca jelas. Isi pesanan dan harganya manual.';
-}
+$('#rbimg').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;rbSetPhoto(await shrink(f))});
 $('#rbadd').onclick=()=>{
-  if(rbItems){const rows=rbItems.map(x=>({t:x.t.trim().replace(/\s+/g,' '),a:x.a||0})).filter(x=>x.t||x.a),bad=rows.findIndex(x=>!x.a);
-    if(!rows.length){toast('Isi barangnya dulu');return}
-    if(bad>=0){toast(`Isi harga ${rows[bad].t||'barang'} dulu`);const q=rbItems.findIndex(x=>x.t.trim()===rows[bad].t&&!x.a);if(q>=0)$(`#rbil [data-ia="${q}"]`).focus();return}
-    if(!rbPc){toast('Pilih berapa persen yang di-reimburse');return}
-    const d=/^\d{4}-\d{2}-\d{2}$/.test($('#rbd').value)?$('#rbd').value:todayK(),ids=new Set(P.rb.map(x=>x.id)),nid=()=>{let v;do v=rid();while(ids.has(v));ids.add(v);return v};
-    let fp=null;if(rbNew){fp='s-'+nid();phSet(fp,rbNew.b)}
-    const base=nid(),made=rows.slice(0,99).map((x,i)=>({id:base+String(99-i).padStart(2,'0'),d,t:(x.t||'Reimburse').slice(0,120),a:x.a,pc:rbPc,f:fp?1:0,...(fp?{fp}:{})}));
-    P.rb.push(...made);P.rbp=rbPc;undoRb=null;save();rbm=firstOf(d);rbReset();renderRb();
-    toast(`${made.length} reimburse ditambahkan: ${rp(made.reduce((q,x)=>q+rbAmt(x),0))}`);return}
   let t=$('#rbt').value.trim().replace(/\s+/g,' '),a=+$('#rba').value.replace(/\D/g,'')||0;
   if(!a){const m=t.match(/(?:rp\.?\s*)?(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(rb|ribu|k)?\s*$/i);if(m){a=+m[1].replace(/[.,]/g,'')*(m[2]?1000:1);t=t.slice(0,m.index).replace(/[\s:=-]+$/,'').trim()}}
   if(!a){toast('Isi harganya dulu');$('#rba').focus();return}
@@ -1346,8 +1126,8 @@ $('#rbl').addEventListener('click',async e=>{
   const x=e.target.closest('[data-rbx]');if(x){const i=P.rb.findIndex(r=>r.id===x.dataset.rbx);if(i<0)return;const it=P.rb[i],k=pk(it),b=it.f?await phBlob(k):null;
     P.rb.splice(i,1);let del=false;if(it.f&&!phUsed(k)){phDrop(rbKey(k));phDel(k);del=true}if(rbEdit===it.id)rbReset();save();renderRb();undo=null;undoDel=null;undoRb={it,i,b,k,del};toast(`${it.t} dihapus`,true);return}
   const r=e.target.closest('[data-rb]');if(!r)return;const it=P.rb.find(q=>q.id===r.dataset.rb);if(!it)return;
-  rbEdit=it.id;rbItems=null;rbItemsUI();$('#rbt').value=it.t;$('#rba').value=nf.format(it.a);$('#rbd').value=it.d;rbPc=it.pc;rbSetPhoto(null);rbOld=!!it.f;rbPhotoUI();
-  $('#rbh').textContent='Ubah reimburse';$('#rbadd').textContent='Simpan perubahan';$('#rbx').hidden=false;$('#rbbusy').hidden=true;rbDrawPc();rbCalc();
+  rbEdit=it.id;$('#rbt').value=it.t;$('#rba').value=nf.format(it.a);$('#rbd').value=it.d;rbPc=it.pc;rbSetPhoto(null);rbOld=!!it.f;rbPhotoUI();
+  $('#rbh').textContent='Ubah reimburse';$('#rbadd').textContent='Simpan perubahan';$('#rbx').hidden=false;rbDrawPc();rbCalc();
   $('#rbform').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('#rbl').addEventListener('change',e=>{const i=e.target.closest('[data-rbf]');if(!i)return;const f=i.files&&i.files[0];if(f)rbAttach(i.dataset.rbf,f)});
@@ -1364,7 +1144,8 @@ $('#cfy').onclick=()=>enter();
 $('#cfx').onclick=()=>logout();
 if(!API.ok()){$('#gconf').hidden=true;$('#gform').hidden=false;gDraw();$('#go').disabled=true;$('#gst').textContent='Aplikasi belum disambungkan ke database: isi config.js dengan URL dan kunci Supabase (lihat README).'}
 else{const s=LS.get('sess');if(s&&s.t&&s.n)showConf(String(s.n).slice(0,40));else showForm()}
-photoUI();$('#ics').hidden=false;
+try{for(const k of Object.keys(localStorage))if(k.startsWith('jk2:ai:'))localStorage.removeItem(k)}catch(e){}
+$('#ics').hidden=false;
 setInterval(()=>{if(P)render()},60000);
 }
 </script>
