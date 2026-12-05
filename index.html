@@ -37,6 +37,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 input,textarea{font-family:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;width:100%}
 textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:360px){.row.fit>.btn{flex:1 1 100%}}
 .mute{color:var(--mute);font-size:15px}
 .small{font-size:14px}
 [hidden]{display:none!important}
@@ -106,7 +107,7 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .bch button{min-height:44px;padding:0 16px;border-radius:980px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
 .bch button:hover{border-color:var(--ink)}
 .bch button[aria-checked=true]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
-.calc{text-align:center;color:var(--mute);font-size:15px;min-height:22px}
+.calc{text-align:center;color:var(--mute);font-size:15px;min-height:22px;text-wrap:balance}
 .done{text-align:center;font-size:17px}
 .done small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 .okic{width:56px;height:56px;justify-self:center;color:var(--blue)}
@@ -170,12 +171,10 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .tbox{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .tch{justify-content:flex-start}
 .tch .chip{background:var(--soft);min-height:40px;padding:0 14px}
-.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .warn{display:grid;gap:10px;text-align:left;font-size:15px;background:color-mix(in srgb,var(--or) 10%,var(--card));border:1px solid color-mix(in srgb,var(--or) 35%,transparent)}
 .warn p{margin:0}
 .warn ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .warn .plk{min-height:44px;font-size:14px;color:var(--mute)}
-.lrow input{min-height:44px;font-size:14px;color:var(--mute)}
 .err{color:light-dark(#d70015,#ff453a)}
 .rate{display:grid;gap:8px;font-size:15px;font-weight:600}
 .ig{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:52px;font-weight:400}
@@ -265,11 +264,23 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .fl input,.fl .ig{font-weight:400}
 .fl .ig{min-height:48px}
 .fl .ig input{font-size:19px;font-weight:600;min-height:44px}
-.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.8fr);gap:8px}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr);gap:8px}
 .pcs button{padding:0 4px}
-.pcx{display:flex;align-items:center;gap:4px;font-weight:400;font-size:15px}
-.pcx input{flex:1;width:100%;font-size:15px;min-height:44px;text-align:center;padding:0 6px;border-radius:980px}
-.pcx.on input{border:2px solid var(--ink);font-weight:600}
+/* own-percent pill; 16px text so iPhone does not zoom the page when it is tapped */
+.pcx{display:flex;align-items:center;min-width:0;min-height:44px;padding:0 4px;border:1px solid var(--line);border-radius:980px;font-weight:400}
+.pcx input{flex:1;min-width:0;width:100%;min-height:42px;padding:0 2px;border:0;border-radius:0;background:transparent;font-size:16px;text-align:center}
+.pcx input:focus-visible{outline:0}
+.pcx:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.pcx.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pcx.on input{font-weight:600}
+/* date box: our own text and icon; the phone's date field lies invisible on top, so a tap anywhere opens its picker */
+.dt{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:400;font-size:17px}
+.dt span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dt input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;-webkit-appearance:none;appearance:none;font-size:16px;cursor:pointer}
+.dt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;cursor:pointer}
+.dt input:focus-visible{outline:0}
+.dt:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
 .rbl{list-style:none;margin:0;padding:0}
 .rbl li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
 .rbl li.empty{display:block}
@@ -280,7 +291,11 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .rw:hover{background:var(--soft)}
 .rw:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:-3px}
 .rt{overflow-wrap:anywhere}
-.rt small{display:block;color:var(--mute);font-size:14px}
+.rw .rt,.rw .ra{align-self:baseline}
+.rbl .rw{row-gap:2px}
+.rm{grid-column:1/-1;color:var(--mute);font-size:14px}
+.rm span{white-space:nowrap}
+#rbtt{padding:14px 44px 0 4px}
 .ra{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rbl .x{width:36px;min-height:44px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;flex:none;font-family:inherit}
 .rbl .x:hover{color:light-dark(#d70015,#ff453a)}
@@ -406,7 +421,7 @@ kerja hari ini?</p>
         <div class="wkn"><button class="nb" id="kp" type="button" aria-label="Bulan sebelumnya">‹</button><span id="kml">Bulan ini</span><button class="nb" id="kn" type="button" aria-label="Bulan berikutnya">›</button></div>
         <p class="mute small" id="msgl">Pesan yang akan dikirim:</p>
         <div class="msg" id="msg" tabindex="0" aria-label="Pratinjau pesan"></div>
-        <div class="row"><a class="btn pri" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="cp" type="button">Salin pesan</button></div>
+        <div class="row fit"><a class="btn pri" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="cp" type="button">Salin pesan</button></div>
         <button class="lk" id="tedit" type="button" aria-expanded="false" style="justify-self:start">Ubah template pesan</button>
         <div class="tbox" id="tbox" hidden>
           <label for="tpl" style="font-weight:600">Template pesanmu</label>
@@ -483,28 +498,26 @@ kerja hari ini?</p>
         <div class="wkn"><button class="nb" id="rbp" type="button" aria-label="Bulan sebelumnya">‹</button><span id="rbml">Bulan ini</span><button class="nb" id="rbn" type="button" aria-label="Bulan berikutnya">›</button></div>
         <p class="mute" style="margin-bottom:-14px">Total reimburse</p>
         <div class="big" id="rbtot">Rp 0</div>
-        <p class="sub" id="rbsub"></p>
+        <p class="sub" id="rbsub" style="text-wrap:balance"></p>
       </section>
 
       <section class="card" id="rbform">
         <h2 id="rbh">Tambah reimburse</h2>
         <label class="fl" for="rbt">Pesan apa?<input id="rbt" maxlength="120" autocomplete="off" placeholder="cokim kesukaan si Jomok"></label>
-        <div class="two">
-          <label class="fl" for="rba">Harga<span class="ig"><small>Rp</small><input id="rba" inputmode="numeric" autocomplete="off" placeholder="50.000"></span></label>
-          <label class="fl" for="rbd">Tanggal<input type="date" id="rbd"></label>
-        </div>
+        <label class="fl" for="rba">Harga<span class="ig"><small>Rp</small><input id="rba" inputmode="numeric" autocomplete="off" placeholder="50.000"></span></label>
+        <label class="fl" for="rbd">Tanggal<span class="dt"><span id="rbdv"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="rbd"></span></label>
         <div class="fl"><span id="rbpl">Di-reimburse berapa persen?</span>
-          <div class="bch pcs" id="rbpc" role="radiogroup" aria-labelledby="rbpl"><button type="button" role="radio" data-pc="20">20%</button><button type="button" role="radio" data-pc="40">40%</button><button type="button" role="radio" data-pc="60">60%</button><span class="pcx" id="rbpxw"><input id="rbpx" inputmode="numeric" maxlength="3" placeholder="Isi sendiri" aria-label="Isi persen sendiri"> %</span></div>
+          <div class="bch pcs" id="rbpc" role="radiogroup" aria-labelledby="rbpl"><button type="button" role="radio" data-pc="20">20%</button><button type="button" role="radio" data-pc="40">40%</button><button type="button" role="radio" data-pc="60">60%</button><span class="pcx" id="rbpxw"><input id="rbpx" inputmode="numeric" maxlength="4" placeholder="Lainnya" aria-label="Isi persen sendiri"></span></div>
         </div>
         <p class="calc" id="rbcalc"></p>
-        <div class="row"><button class="btn pri" id="rbadd" type="button">Tambah ke reimburse</button><button class="btn" id="rbx" type="button" hidden>Batal</button></div>
+        <div class="row fit"><button class="btn pri" id="rbadd" type="button">Tambah ke reimburse</button><button class="btn" id="rbx" type="button" hidden>Batal</button></div>
       </section>
 
       <section class="card">
         <div class="lh"><h2 id="rblh">Daftar</h2></div>
         <ul class="rbl" id="rbl"></ul>
         <div class="tot" id="rbtt"><span>Total</span><span id="rbj"></span><span id="rbk"></span></div>
-        <div class="row"><a class="btn pri" id="rbwa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="rbcp" type="button">Salin</button></div>
+        <div class="row fit"><a class="btn pri" id="rbwa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="rbcp" type="button">Salin</button></div>
       </section>
     </main>
   </div>
@@ -1023,9 +1036,12 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const rbAmt=x=>Math.round(x.a*x.pc/100);
 let rbm=firstOf(todayK()),rbEdit=null,rbPc=null,undoRb=null;
 function rbDrawPc(){let hit=false;for(const b of document.querySelectorAll('#rbpc [data-pc]')){const on=+b.dataset.pc===rbPc;hit=hit||on;b.setAttribute('aria-checked',String(on))}
-  const own=!hit&&rbPc!=null;$('#rbpxw').classList.toggle('on',own);if(own)$('#rbpx').value=rbPc;else if(document.activeElement!==$('#rbpx'))$('#rbpx').value=''}
-function rbCalc(){const a=+$('#rba').value.replace(/\D/g,'')||0;$('#rbcalc').textContent=a&&!rbPc?'Pilih berapa persen yang di-reimburse.':a?(rbPc===100?`Di-reimburse penuh: ${rp(a)}`:`${rbPc}% dari ${rp(a)} = ${rp(Math.round(a*rbPc/100))}`):'Isi harganya untuk melihat jumlah reimburse.'}
-function rbReset(){rbEdit=null;$('#rbt').value='';$('#rba').value='';$('#rbd').value=todayK();rbPc=P?P.rbp:null;
+  const own=!hit&&rbPc!=null;$('#rbpxw').classList.toggle('on',own);if(own)$('#rbpx').value=document.activeElement===$('#rbpx')?rbPc:rbPc+'%';else if(document.activeElement!==$('#rbpx'))$('#rbpx').value=''}
+function rbCalc(){const a=+$('#rba').value.replace(/\D/g,'')||0;$('#rbcalc').textContent=a&&!rbPc?'Pilih berapa persen yang di\u2011reimburse.':a?(rbPc===100?`Di-reimburse penuh: ${rp(a)}`:`${rbPc}% dari ${rp(a)} = ${rp(Math.round(a*rbPc/100))}`):'Isi harganya untuk melihat jumlah reimburse.'}
+function rbdShow(){const v=$('#rbd').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){$('#rbdv').textContent='Pilih tanggal';return}const d=fromKey(v);$('#rbdv').textContent=`${DS[wdOf(v)]}, ${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()}`}
+$('#rbd').addEventListener('input',rbdShow);
+$('#rbd').addEventListener('change',()=>{if(!$('#rbd').value)$('#rbd').value=todayK();rbdShow()});   /* cleared in the picker: back to today */
+function rbReset(){rbEdit=null;$('#rbt').value='';$('#rba').value='';$('#rbd').value=todayK();rbdShow();rbPc=P?P.rbp:null;
   $('#rbh').textContent='Tambah reimburse';$('#rbadd').textContent='Tambah ke reimburse';$('#rbx').hidden=true;rbDrawPc();rbCalc()}
 function rbMonth(){return P.rb.filter(x=>x.d.slice(0,7)===rbm.slice(0,7)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.id<b.id?1:-1)}
 function rbMsg(list){let s=`Reimburse ${P.name}\n${mLabel(rbm)}\n\n`;
@@ -1035,16 +1051,18 @@ function rbMsg(list){let s=`Reimburse ${P.name}\n${mLabel(rbm)}\n\n`;
 function renderRb(){
   if(!P)return;const t=todayK(),list=rbMonth(),ta=list.reduce((a,x)=>a+x.a,0),tr=list.reduce((a,x)=>a+rbAmt(x),0);
   $('#rbml').textContent=(rbm===firstOf(t)?'Bulan ini · ':'')+mLabel(rbm);
-  $('#rbtot').textContent=rp(tr);$('#rbsub').textContent=list.length?`dari ${rp(ta)} total struk · ${list.length} struk`:'Belum ada reimburse di bulan ini.';
-  $('#rblh').textContent='Daftar '+mLabel(rbm);$('#rbtt').hidden=!list.length;$('#rbwa').parentElement.hidden=!list.length;
+  $('#rbtot').textContent=rp(tr);$('#rbsub').textContent=list.length?`dari ${rp(ta)} total struk\u00a0· ${list.length}\u00a0struk`:'Belum ada reimburse di bulan ini.';
+  $('#rblh').textContent='Daftar '+mLabel(rbm).replace(' ','\u00a0');$('#rbtt').hidden=!list.length;$('#rbwa').parentElement.hidden=!list.length;
   $('#rbj').textContent=rp(ta);$('#rbk').textContent=rp(tr);
   $('#rbl').innerHTML=list.length?list.map(x=>{const d=fromKey(x.d);
-    return`<li><button type="button" class="rw" data-rb="${esc(x.id)}" aria-label="Ubah ${esc(x.t)}"><span class="rt">${esc(x.t)}<small>${d.getDate()} ${MS[d.getMonth()]} · ${esc(rp(x.a))}${x.pc!==100?' · '+x.pc+'%':''}</small></span><span class="ra">${esc(rp(rbAmt(x)))}</span></button><button type="button" class="x" data-rbx="${esc(x.id)}" aria-label="Hapus ${esc(x.t)}">×</button></li>`}).join(''):'<li class="empty">Belum ada. Tambahkan di atas.</li>';
+    return`<li><button type="button" class="rw" data-rb="${esc(x.id)}" aria-label="Ubah ${esc(x.t)}"><span class="rt">${esc(x.t)}</span><span class="ra">${esc(rp(rbAmt(x)))}</span><small class="rm"><span>${d.getDate()} ${MS[d.getMonth()]}</span>&nbsp;· <span>${esc(rp(x.a))}</span>${x.pc!==100?`&nbsp;· <span>${x.pc}%</span>`:''}</small></button><button type="button" class="x" data-rbx="${esc(x.id)}" aria-label="Hapus ${esc(x.t)}">×</button></li>`}).join(''):'<li class="empty">Belum ada. Tambahkan di atas.</li>';
   $('#rbwa').href='https://wa.me/?text='+encodeURIComponent(rbMsg(list));
 }
 $('#rbp').onclick=()=>{rbm=addM(rbm,-1);renderRb()};$('#rbn').onclick=()=>{rbm=addM(rbm,1);renderRb()};
 $('#rba').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'').slice(0,10)||0;e.target.value=v?nf.format(v):'';rbCalc()});
 $('#rbpc').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;rbPc=+b.dataset.pc;rbDrawPc();rbCalc()});
+$('#rbpx').addEventListener('focus',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
+$('#rbpx').addEventListener('blur',e=>{if(e.target.value)e.target.value=e.target.value.replace(/\D/g,'')+'%'});
 $('#rbpx').addEventListener('input',e=>{const v=Math.min(100,+e.target.value.replace(/\D/g,'')||0);e.target.value=v||'';rbPc=v||null;rbDrawPc();rbCalc()});
 $('#rbx').onclick=()=>{rbReset()};
 $('#rbadd').onclick=()=>{
@@ -1062,7 +1080,7 @@ $('#rbl').addEventListener('click',e=>{
   const x=e.target.closest('[data-rbx]');if(x){const i=P.rb.findIndex(r=>r.id===x.dataset.rbx);if(i<0)return;const it=P.rb[i];
     P.rb.splice(i,1);if(rbEdit===it.id)rbReset();save();renderRb();undo=null;undoRb={it,i};toast(`${it.t} dihapus`,true);return}
   const r=e.target.closest('[data-rb]');if(!r)return;const it=P.rb.find(q=>q.id===r.dataset.rb);if(!it)return;
-  rbEdit=it.id;$('#rbt').value=it.t;$('#rba').value=nf.format(it.a);$('#rbd').value=it.d;rbPc=it.pc;
+  rbEdit=it.id;$('#rbt').value=it.t;$('#rba').value=nf.format(it.a);$('#rbd').value=it.d;rbdShow();rbPc=it.pc;
   $('#rbh').textContent='Ubah reimburse';$('#rbadd').textContent='Simpan perubahan';$('#rbx').hidden=false;rbDrawPc();rbCalc();
   $('#rbform').scrollIntoView({behavior:'smooth',block:'start'});
 });
