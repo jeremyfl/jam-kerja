@@ -587,6 +587,8 @@ const short=k=>{const d=fromKey(k);return`${DS[wdOf(k)]} ${d.getDate()} ${MS[d.g
 const wkLabel=m=>{const a=fromKey(m),b=fromKey(addD(m,6));return`${a.getDate()} ${MS[a.getMonth()]}${a.getFullYear()!==b.getFullYear()?' '+a.getFullYear():''} – ${b.getDate()} ${MS[b.getMonth()]} ${b.getFullYear()}`};
 const mLabel=k=>{const d=fromKey(k);return`${MN[d.getMonth()]} ${d.getFullYear()}`};
 const bTxt=m=>m>=60?hf.format(m/60)+' jam':m+' menit';
+/* first letter of each word in capitals, the rest as typed: "dave predator" → "Dave Predator" */
+const capName=n=>n.replace(/(^|[\s-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
 const slugOf=n=>n.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
 
 /* ---------- storage ---------- */
@@ -646,7 +648,7 @@ $('#gseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
 $('#pwt').onclick=()=>{const s=$('#pw').type==='password';$('#pw').type=$('#pw2').type=s?'text':'password';$('#pwt').textContent=s?'Sembunyikan':'Lihat';$('#pwt').setAttribute('aria-pressed',String(s))};
 const gErr=t=>{$('#gerr').textContent=t;$('#gerr').hidden=false};
 $('#gf').addEventListener('submit',async e=>{e.preventDefault();
-  const n=$('#nm').value.trim().replace(/\s+/g,' '),pw=$('#pw').value,up=gMode==='up';
+  const n=capName($('#nm').value.trim().replace(/\s+/g,' ')),pw=$('#pw').value,up=gMode==='up';
   if(n.length<2){gErr(AERR.name_invalid);$('#nm').focus();return}
   if(up&&pw.length<6){gErr(AERR.password_short);$('#pw').focus();return}
   if(!pw){gErr('Isi passwordnya.');$('#pw').focus();return}
@@ -664,7 +666,7 @@ async function logout(){if(busy||tm){clearTimeout(tm);await flush()}const s=SESS
 
 async function enter(){
   const s=SESS.get();if(!s||!s.t||!s.n){showForm();return}
-  TOK=s.t;const name=String(s.n).slice(0,40);pid='u-'+slugOf(name);
+  TOK=s.t;const name=capName(String(s.n).slice(0,40));pid='u-'+slugOf(name);
   let dd=null,off=false;
   try{const r=await API.rpc('jk_get',{p_token:TOK,p_id:'profile'});dd=r&&r.data}
   catch(e){if(e.code==='session'){expired();return}off=true}
@@ -815,8 +817,7 @@ function recap(all,conf,worked){
   let s='';
   for(const x of all){if(x.s!=='ok')continue;const d=fromKey(x.k);
     s+=`${DS[wdOf(x.k)]} ${d.getDate()}/${d.getMonth()+1}: ${fh(x.h)}`+(x.h!==x.d.h?` (${fh(x.d.h)} − istirahat ${bTxt(brkOf(x.d))})`:'')+'\n'}
-  const un=all.filter(x=>x.s==='due');
-  s+=`\nHari kerja: ${worked}`+(un.length?`\nBelum dijawab: ${un.map(x=>short(x.k)).join(', ')}`:'');
+  s+=`\nHari kerja: ${worked}`;
   return s+`\nTotal: ${fh(conf)} × ${rp(P.rate)} = ${rp(conf*P.rate)}`;
 }
 function gcal(){
