@@ -121,6 +121,8 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .wkn{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;text-align:center;background:var(--soft);border-radius:14px;padding:4px}
 .nb{min-height:40px;min-width:40px;width:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
 .nb:hover{color:var(--blue)}
+.nb:disabled{opacity:.35;cursor:default}
+.nb:disabled:hover{color:var(--ink)}
 .days li.now b{color:var(--blue)}
 #jl .plan .n{color:var(--ink)}
 #jl button{grid-template-columns:max-content minmax(0,1fr) auto}
@@ -400,7 +402,8 @@ kerja hari ini?</p>
       </section>
 
       <section class="card">
-        <h2>Kirim rekap</h2>
+        <h2>Kirim rekap bulanan</h2>
+        <div class="wkn"><button class="nb" id="kp" type="button" aria-label="Bulan sebelumnya">‹</button><span id="kml">Bulan ini</span><button class="nb" id="kn" type="button" aria-label="Bulan berikutnya">›</button></div>
         <p class="mute small" id="msgl">Pesan yang akan dikirim:</p>
         <div class="msg" id="msg" tabindex="0" aria-label="Pratinjau pesan"></div>
         <div class="row"><a class="btn pri" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn" id="cp" type="button">Salin pesan</button></div>
@@ -669,7 +672,7 @@ async function enter(){
   P=cP(data,name);P.name=name;
   if(up&&!off)save();else if(dd)LS.set(pid,P);
   rbm=firstOf(todayK());jek=null;$('#jed').hidden=true;
-  const t=todayK();mode='week';view=monOf(t);mview=firstOf(t);sw=monOf(t);jw=monOf(t);jmo=firstOf(t);select(t);
+  const t=todayK();mode='week';view=monOf(t);mview=firstOf(t);sw=monOf(t);jw=monOf(t);jmo=firstOf(t);km=firstOf(t);select(t);
   setSt(off?OFF:ACC);if(off)retryT=setTimeout(flush,15000);
   $('#rate').value=P.rate?nf.format(P.rate):'';$('#rem').value=P.rem;$('#acn').textContent=name;
   undoRb=null;rbReset();
@@ -699,7 +702,7 @@ $('#acp').addEventListener('submit',async e=>{e.preventDefault();const o=$('#opw
   catch(err){if(err.code==='session'){expired();return}er.textContent=aErr(err);er.hidden=false}});
 
 /* ---------- day logic ---------- */
-let edit=false,tab=1,mode='week',view=monOf(todayK()),mview=firstOf(todayK()),sw=monOf(todayK()),sel=todayK(),yesOpen=false,bSel=60,undo=null;
+let edit=false,tab=1,mode='week',view=monOf(todayK()),mview=firstOf(todayK()),sw=monOf(todayK()),sel=todayK(),yesOpen=false,bSel=60,undo=null,km=firstOf(todayK());   /* km: the month the recap message is for */
 const gd=k=>P.days[k]||null;
 const brkOf=d=>d&&d.b!=null?d.b:P.brk;
 const paid=(g,b)=>P.bp?g:Math.max(0,Math.round((g-b/60)*100)/100);
@@ -711,10 +714,8 @@ function state(k){
 function dues(){const t=todayK(),out=[];for(let k=addD(monOf(t),-7);k<t;k=addD(k,1))if(state(k)==='due')out.push(k);return out}
 function lastH(){const ks=Object.keys(P.days).filter(k=>P.days[k].h!=null).sort();return ks.length?P.days[ks[ks.length-1]].h:8+P.brk/60}
 function info(k){const d=gd(k),s=state(k);return{k,d,s,h:s==='ok'?paid(d.h,brkOf(d)):0,p:d&&d.p!=null&&(s==='plan'||s==='due')?paid(d.p,brkOf(d)):0}}
-function periodKeys(){
-  if(mode==='week')return[...Array(7)].map((_,i)=>addD(view,i));
-  const out=[];for(let k=mview;k.slice(0,7)===mview.slice(0,7);k=addD(k,1))out.push(k);return out;
-}
+const monthKeys=m=>{const out=[];for(let k=m;k.slice(0,7)===m.slice(0,7);k=addD(k,1))out.push(k);return out};
+function periodKeys(){return mode==='week'?[...Array(7)].map((_,i)=>addD(view,i)):monthKeys(mview)}
 function select(k){
   sel=k;const d=gd(k);yesOpen=false;edit=false;
   $('#hrs').value=hf.format(d&&d.h!=null?d.h:d&&d.p!=null?d.p:lastH());
@@ -795,16 +796,18 @@ function renderT2(){
     const r=x.s==='ok'&&P.rate?rp(x.h*P.rate):x.s==='off'?'Rp 0':'–';
     return`<li class="${x.s}"><button type="button" data-k="${x.k}"><b>${esc(short(x.k))}</b><span class="s">${esc(s)}</span><span class="n">${esc(h)}</span><span class="n rp">${esc(r)}</span></button></li>`}).join(''):'<li class="empty">Belum ada isian di bulan ini.</li>';
   $('#tj').textContent=fh(conf);$('#tp').textContent=rp(conf*P.rate);
-  const msg=message(all,conf,worked);$('#msg').textContent=msg;$('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);
-  $('#msgl').textContent='Pesan untuk '+(mode==='week'?'minggu ':'bulan ')+perTxt()+':';
+  const msg=kMsg();$('#msg').textContent=msg;$('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('#kml').textContent=(km===firstOf(t)?'Bulan ini · ':'')+mLabel(km);$('#kn').disabled=km>=firstOf(t);
+  $('#msgl').textContent='Pesan untuk bulan '+mLabel(km)+':';
   $('#twarn').hidden=!(P.tpl||'').trim()||/\{\s*rekap\s*\}/i.test(P.tpl);
   $('#gcal').href=gcal();
 }
 const TPL0='Halo,\nBerikut rekap jam kerja saya, {nama}, untuk {periode}:\n\n{rekap}\n\nTerima kasih.';
-const perTxt=()=>mode==='week'?wkLabel(view):mLabel(mview);
-function message(all,conf,worked){
+/* the recap message is always for a whole month */
+function kMsg(){const all=monthKeys(km).map(info);return message(all,all.reduce((a,x)=>a+x.h,0),all.filter(x=>x.s==='ok').length,mLabel(km))}
+function message(all,conf,worked,per){
   const t=(P.tpl||'').trim()?P.tpl:TPL0,body=recap(all,conf,worked),has=/\{\s*rekap\s*\}/i.test(t);
-  const v={rekap:body,nama:P.name,periode:perTxt(),total:rp(conf*P.rate),jam:fh(conf),hari:String(worked)};
+  const v={rekap:body,nama:P.name,periode:per,total:rp(conf*P.rate),jam:fh(conf),hari:String(worked)};
   const out=t.replace(/\{\s*(rekap|nama|periode|total|jam|hari)\s*\}/gi,(m,k)=>v[k.toLowerCase()]);
   return has?out:out.replace(/\s+$/,'')+'\n\n'+body;
 }
@@ -814,7 +817,7 @@ function recap(all,conf,worked){
     s+=`${DS[wdOf(x.k)]} ${d.getDate()}/${d.getMonth()+1}: ${fh(x.h)}`+(x.h!==x.d.h?` (${fh(x.d.h)} − istirahat ${bTxt(brkOf(x.d))})`:'')+'\n'}
   const off=all.filter(x=>x.s==='off').length,un=all.filter(x=>x.s==='due');
   s+=`\nHari kerja: ${worked}`+(off?` · Tidak kerja: ${off}`:'')+(un.length?`\nBelum dijawab: ${un.map(x=>short(x.k)).join(', ')}`:'');
-  return s+`\nIstirahat: ${P.bp?'dihitung (dibayar)':'tidak dihitung'}\nTotal: ${fh(conf)} × ${rp(P.rate)} = ${rp(conf*P.rate)}`;
+  return s+`\nTotal: ${fh(conf)} × ${rp(P.rate)} = ${rp(conf*P.rate)}`;
 }
 function gcal(){
   const[h,m]=P.rem.split(':').map(Number),a=new Date();a.setHours(h,m,0,0);const b=new Date(a.getTime()+600000);
@@ -942,8 +945,10 @@ $('#tch').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!
 $('#treset').onclick=()=>{P.tpl='';$('#tpl').value=TPL0;save();renderT2();toast('Template awal dipakai lagi')};
 $('#mr').onclick=()=>{if(!P.rate){showTab(5);$('#rate').focus();return}if(mode!=='month'){mode='month';mview=firstOf(todayK())}showTab(2)};
 $('#per').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;const t=todayK();view=monOf(t);mview=firstOf(t);render()});
-$('#wp').onclick=()=>{if(mode==='week')view=addD(view,-7);else mview=addM(mview,-1);render()};
-$('#wn').onclick=()=>{if(mode==='week')view=addD(view,7);else mview=addM(mview,1);render()};
+$('#wp').onclick=()=>{if(mode==='week')view=addD(view,-7);else km=mview=addM(mview,-1);render()};
+$('#wn').onclick=()=>{if(mode==='week')view=addD(view,7);else{mview=addM(mview,1);if(mview<=firstOf(todayK()))km=mview}render()};
+$('#kp').onclick=()=>{km=addM(km,-1);render()};
+$('#kn').onclick=()=>{if(km<firstOf(todayK()))km=addM(km,1);render()};
 $('#sp').onclick=()=>{sw=addD(sw,-7);render()};
 $('#sn').onclick=()=>{sw=addD(sw,7);render()};
 for(const id of['#strip','#cal','#days'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)answerDay(b.dataset.k)});
@@ -951,7 +956,7 @@ $('#rate').addEventListener('input',e=>{if(!P)return;P.rate=+e.target.value.repl
 $('#rate').addEventListener('blur',()=>{if(!P)return;$('#rate').value=P.rate?nf.format(P.rate):''});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;P.bp=b.dataset.bp==='1';save();render();toast(P.bp?'Istirahat dihitung (dibayar)':'Istirahat tidak dihitung')});
 $('#rem').onchange=e=>{if(okT(e.target.value)){P.rem=e.target.value;save();render()}};
-$('#cp').onclick=async()=>{const all=periodKeys().map(info),conf=all.reduce((a,x)=>a+x.h,0);try{await navigator.clipboard.writeText(message(all,conf,all.filter(x=>x.s==='ok').length));toast('Pesan disalin')}catch(e){toast('Tidak bisa menyalin di sini; pakai tombol WhatsApp')}};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(kMsg());toast('Pesan disalin')}catch(e){toast('Tidak bisa menyalin di sini; pakai tombol WhatsApp')}};
 $('#ics').onclick=()=>{try{const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='pengingat-jam-kerja.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Buka file itu untuk menambah pengingat ke kalender')}catch(e){toast('File tidak bisa diunduh di sini')}};
 
 /* ---------- weekly schedule form: each day Kerja or Libur, from – to, and its hours ---------- */
