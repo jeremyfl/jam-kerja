@@ -1,4 +1,4 @@
-# Jam Kerja & Gaji
+# Gaji dihitungin jeff
 
 Aplikasi web untuk mencatat jam kerja, gaji, jadwal, dan reimburse.
 Setiap orang membuat akun sendiri (nama + password). Masuk dengan nama dan password yang sama di HP dan komputer, datanya sama.
