@@ -45,7 +45,7 @@ Lalu beri tahu orangnya password baru itu, dan minta dia menggantinya di tab **A
 
 ## Catatan
 - Project Supabase gratis akan **dijeda kalau tidak dipakai 7 hari**. Kalau aplikasi tidak bisa masuk, buka dashboard Supabase dan tekan **Restore**. Datanya tidak hilang.
-- Jadwal diisi per hari di tab **Jadwal**: pilih Kerja atau Libur, isi jam mulai dan selesai, dan jam kerjanya dihitung otomatis (bisa diubah). Tombol **Salin jadwal minggu lalu** mengisi seminggu sekaligus. Setelah disimpan, isiannya disembunyikan dan diganti ringkasan; tekan **Ubah jadwal** untuk membukanya lagi.
+- Jadwal diisi per hari di tab **Jadwal**: pilih Kerja atau Libur, isi jam mulai dan selesai, dan jam kerjanya dihitung otomatis (bisa diubah). Tombol **Salin jadwal minggu lalu** mengisi seminggu sekaligus. Isian ini hanya untuk minggu yang masih kosong. Setelah disimpan, isiannya tertutup dan jadwal diubah lewat **Jadwal kerjamu** (ketuk harinya).
 - Aplikasi tidak memakai foto. Reimburse diisi manual.
 - Foto struk dari versi lama masih tersimpan di Supabase, tapi tidak dipakai lagi. Kalau mau menghapusnya, jalankan di SQL Editor: `delete from jk.photos;`
 - Password disimpan sebagai hash bcrypt. Setelah 8 kali salah password, akun dikunci 10 menit.

@@ -449,7 +449,7 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
       <section class="card">
         <h2>Isi jadwal mingguan</h2>
         <div class="wkn"><button class="nb" id="sp" type="button" aria-label="Minggu sebelumnya">‹</button><span id="swl">Minggu ini</span><button class="nb" id="sn" type="button" aria-label="Minggu berikutnya">›</button></div>
-        <div class="wfd" id="wfd" hidden><p id="wfds"></p><div class="row"><button class="btn" id="gedit" type="button">Ubah jadwal</button></div></div>
+        <div class="wfd" id="wfd" hidden><p id="wfds"></p><div class="row"><button class="btn" id="gedit" type="button">Ubah di Jadwal kerjamu</button></div></div>
         <div class="wfb" id="wfb">
         <p class="mute small">Pilih Kerja atau Libur di tiap hari, lalu isi jam mulai dan selesai. Jam kerjanya dihitung otomatis dan bisa kamu ubah. Saat memilih Kerja, jamnya ikut hari sebelumnya.</p>
         <button class="lk sm" id="gcopy" type="button" hidden style="justify-self:start">Salin jadwal minggu lalu</button>
@@ -954,7 +954,7 @@ $('#cp').onclick=async()=>{const all=periodKeys().map(info),conf=all.reduce((a,x
 $('#ics').onclick=()=>{try{const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='pengingat-jam-kerja.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Buka file itu untuk menambah pengingat ke kalender')}catch(e){toast('File tidak bisa diunduh di sini')}};
 
 /* ---------- weekly schedule form: each day Kerja or Libur, from – to, and its hours ---------- */
-let wfw=null,wfRows=null,wfBase=null,wfOpen=true;   /* a saved week shows a short summary; the form opens to edit it */const wfDrafts=new Map();
+let wfw=null,wfRows=null,wfBase=null;   /* the form only fills an empty week; a saved week shows a summary and is changed in Jadwal kerjamu */const wfDrafts=new Map();
 const okSE=(s,e)=>okT(s)&&okT(e)&&s!==e;
 function wfFrom(k){const d=gd(k),b=d&&d.b!=null?d.b:P.brk;
   if(!d||!d.pt)return{st:'',s:'',e:'',b,h:null};
@@ -970,8 +970,8 @@ const wfCopy=a=>a.map(r=>({...r}));
 function renderWeekForm(){
   const w=sw,fresh=wfWeek(w);
   if(wfw!==w){if(wfw&&wfDirty())wfDrafts.set(wfw,{rows:wfRows,base:wfBase});const dr=wfDrafts.get(w);wfDrafts.delete(w);wfw=w;
-    if(dr){wfRows=dr.rows;wfBase=dr.base;wfOpen=true}else{wfRows=wfCopy(fresh);wfBase=fresh;wfOpen=!fresh.some(r=>r.st)}wfDraw();return}
-  if(!wfDirty()&&fresh.map(wfSig).join()!==wfBase.map(wfSig).join()){wfRows=wfCopy(fresh);wfBase=fresh;if(!fresh.some(r=>r.st))wfOpen=true;wfDraw()}else wfFoot()}
+    if(dr){wfRows=dr.rows;wfBase=dr.base}else{wfRows=wfCopy(fresh);wfBase=fresh}wfDraw();return}
+  if(!wfDirty()&&fresh.map(wfSig).join()!==wfBase.map(wfSig).join()){wfRows=wfCopy(fresh);wfBase=fresh;wfDraw()}else wfFoot()}
 function wfRow(r,i){const lb=esc(short(addD(wfw,i))),h=wfH(r);
   return`<div class="gh"><b>${lb}</b><div class="seg" role="radiogroup" aria-label="${lb}"><button type="button" role="radio" data-gs="work" aria-checked="${r.st==='work'}">Kerja</button><button type="button" role="radio" data-gs="off" aria-checked="${r.st==='off'}">Libur</button></div></div>`+
     (r.st==='work'?`<div class="gt"><input type="time" data-gf="s" value="${esc(r.s)}" aria-label="Mulai ${lb}"><span aria-hidden="true">–</span><input type="time" data-gf="e" value="${esc(r.e)}" aria-label="Selesai ${lb}"><span class="ig gj"><input data-gf="h" inputmode="decimal" maxlength="5" value="${h!=null?esc(hf.format(h)):''}" aria-label="Jam kerja ${lb}"><small>jam</small></span></div>`:'')}
@@ -981,9 +981,9 @@ function wfFoot(){const{h,n,off}=wfTot(wfRows);
   $('#gsum').innerHTML=n||off?`Total <b>${esc(fh(h))}</b> kerja dalam ${n} hari${off?` · ${off} hari libur`:''}${n&&!P.bp?'<br><span class="mute small">sudah dipotong istirahat</span>':''}`:'<span class="mute">Belum ada hari yang diisi.</span>';
   const bs=[...new Set(wfRows.filter(r=>r.st==='work').map(r=>r.b))],cb=bs.length===1?bs[0]:bs.length?null:wfRows[0].b;
   for(const b of document.querySelectorAll('#gb [data-b]'))b.setAttribute('aria-checked',String(+b.dataset.b===cb));
-  const dirty=wfDirty(),saved=wfBase.some(r=>r.st);$('#gx').hidden=!dirty&&!saved;$('#gx').textContent=dirty?'Batal':'Tutup';$('#gcopy').hidden=!wfWeek(addD(wfw,-7)).some(r=>r.st);
-  $('#wfb').hidden=!wfOpen;$('#wfd').hidden=wfOpen;
-  if(!wfOpen){const t=wfTot(wfBase);$('#wfds').innerHTML=`<span class="ok">✓ Jadwal sudah tersimpan</span><br>${t.n?`<b>${esc(fh(t.h))}</b> kerja dalam ${t.n} hari`:'Tidak ada hari kerja'}${t.off?` · ${t.off} hari libur`:''}`}}
+  const open=!wfBase.some(r=>r.st);$('#gx').hidden=!wfDirty();$('#gcopy').hidden=!wfWeek(addD(wfw,-7)).some(r=>r.st);
+  $('#wfb').hidden=!open;$('#wfd').hidden=open;
+  if(!open){const t=wfTot(wfBase);$('#wfds').innerHTML=`<span class="ok">✓ Jadwal sudah tersimpan</span><br>${t.n?`<b>${esc(fh(t.h))}</b> kerja dalam ${t.n} hari`:'Tidak ada hari kerja'}${t.off?` · ${t.off} hari libur`:''}<br><span class="mute small">Untuk mengubah, ketuk harinya di Jadwal kerjamu.</span>`}}
 function wfHv(li,r){const x=li.querySelector('[data-gf="h"]');if(x&&document.activeElement!==x){const h=wfH(r);x.value=h!=null?hf.format(h):''}}
 $('#gl').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;const li=b.closest('li'),i=+li.dataset.i,r=wfRows[i],v=b.dataset.gs;
   if(r.st===v)r.st='';   /* tap the chosen one again to empty the day */
@@ -998,18 +998,17 @@ $('#gl').addEventListener('focusout',e=>{if(e.target.dataset.gf!=='h')return;con
 $('#gb').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const v=+b.dataset.b;for(const r of wfRows)r.b=v;
   for(const li of document.querySelectorAll('#gl li'))wfHv(li,wfRows[+li.dataset.i]);wfFoot()});
 $('#gcopy').onclick=()=>{wfRows=wfWeek(addD(wfw,-7));wfDraw();toast('Jadwal minggu lalu disalin. Cek, lalu simpan.')};
-$('#gx').onclick=()=>{wfRows=wfCopy(wfBase);if(wfBase.some(r=>r.st))wfOpen=false;wfDraw()};
-$('#gedit').onclick=()=>{wfOpen=true;wfFoot();const f=$('#gl [data-gs]');if(f)f.focus({preventScroll:true});$('#wfb').scrollIntoView({behavior:'smooth',block:'nearest'})};
-$('#gsave').onclick=()=>{const w=wfw,ch=wfRows.map((r,i)=>wfSig(r)!==wfSig(wfBase[i]));
+$('#gx').onclick=()=>{wfRows=wfCopy(wfBase);wfDraw()};
+$('#gedit').onclick=()=>{jw=wfw;jmo=firstOf(addD(wfw,3));closeJed();$('#myj').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#gsave').onclick=()=>{const w=wfw,ch=wfRows.map((r,i)=>wfSig(r)!==wfSig(wfBase[i])&&!!r.st&&!(gd(addD(w,i))||{}).pt);   /* only empty days are filled here */
   if(!ch.some(Boolean)){toast(wfRows.some(r=>r.st)?'Jadwal minggu ini sudah tersimpan':'Pilih Kerja atau Libur dulu');return}
   const bad=wfRows.findIndex((r,i)=>ch[i]&&r.st==='work'&&!okSE(r.s,r.e));
   if(bad>=0){toast(`Isi jam mulai dan selesai untuk ${short(addD(w,bad))}`);const x=$(`#gl li[data-i="${bad}"] [data-gf="${okT(wfRows[bad].s)?'e':'s'}"]`);if(x)x.focus();return}
   const rows=wfRows;
   change(()=>{rows.forEach((r,i)=>{if(!ch[i])return;const k=addD(w,i),d={...(gd(k)||{})};delete d.why;delete d.was;
     if(r.st==='off'){delete d.p;d.pt='Libur';if(d.h==null)d.off=true}
-    else if(r.st==='work'){const g=r.h!=null?(P.bp?r.h:r.h+r.b/60):span(r.s,r.e,0);d.p=Math.min(24,Math.round(g*100)/100);d.pt=`${ft(r.s)}–${ft(r.e)}`;if(d.h==null){delete d.off;d.b=r.b}}
-    else{const lib=d.pt==='Libur';delete d.p;delete d.pt;if(lib&&d.h==null)delete d.off;if(d.h==null&&!d.off)delete d.b}
-    if(Object.keys(d).length)P.days[k]=d;else delete P.days[k]})},`Jadwal ${ch.filter(Boolean).length} hari disimpan`);
+    else{const g=r.h!=null?(P.bp?r.h:r.h+r.b/60):span(r.s,r.e,0);d.p=Math.min(24,Math.round(g*100)/100);d.pt=`${ft(r.s)}–${ft(r.e)}`;if(d.h==null){delete d.off;d.b=r.b}}
+    P.days[k]=d})},`Jadwal ${ch.filter(Boolean).length} hari disimpan`);
   wfw=null;wfRows=null;jw=w;jmo=firstOf(addD(w,3));mode='week';view=w;select(sel);render();$('#wfd').scrollIntoView({behavior:'smooth',block:'nearest'})};
 
 /* ---------- reimburse ---------- */
