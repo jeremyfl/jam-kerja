@@ -49,10 +49,7 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .mini i.o{background:var(--or)}
 .mini i.p{background:transparent;border:1.5px dashed var(--line)}
 .gf{display:grid;gap:12px;text-align:left;margin-top:8px}
-.gconf,.gform{display:grid;gap:20px}
-.gconf{gap:14px}
-.gconf h1{margin-bottom:10px;overflow-wrap:anywhere}
-.gconf #cfx{background:var(--card)}
+.gform{display:grid;gap:20px}
 .gform>.mute{font-size:19px;line-height:1.4}
 .gf label{font-size:15px;font-weight:600}
 .gf input{font-size:21px;min-height:56px;text-align:center}
@@ -120,6 +117,7 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 .back{justify-self:center}
 
 /* tab 2 */
+.wkn>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* one line; fitWk() shrinks the font on small phones */
 .wkn{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;text-align:center;background:var(--soft);border-radius:14px;padding:4px}
 .nb{min-height:40px;min-width:40px;width:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
 .nb:hover{color:var(--blue)}
@@ -287,10 +285,12 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:color-mix(in srgb,var(--page) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .tabbar button{min-height:60px;border:0;background:transparent;color:var(--mute);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-selected=true]{color:var(--blue)}
+.tabbar button{white-space:nowrap}
+@media (max-width:370px){.tabbar button{font-size:10.5px}}
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:color-mix(in srgb,var(--ink) 90%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--page);border-radius:980px;padding:6px 8px 6px 20px;display:flex;gap:14px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .toast .lk{color:light-dark(#2997ff,#0066cc);font-size:15px;padding:8px 12px}
 @media(max-width:420px){.days button{grid-template-columns:max-content minmax(0,1fr) auto;font-size:16px}.days .rp{display:none}.tot{grid-template-columns:minmax(0,1fr) auto}.tot span:nth-child(2){display:none}.pvl li{grid-template-columns:5.4em minmax(0,1fr) auto}.step{grid-template-columns:52px minmax(0,1fr) 52px;gap:10px}.step button{height:52px}.hv input{font-size:52px}.d .t{margin:0 20%}.c{height:46px}.c b{font-size:15px}}
@@ -303,12 +303,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
 <section class="gate" id="gate">
   <div class="gcard">
     <div class="mini" aria-hidden="true"><i style="height:70%"></i><i style="height:85%"></i><i style="height:70%"></i><i class="o" style="height:70%"></i><i class="p" style="height:70%"></i><i class="p" style="height:45%"></i><i style="height:4%"></i></div>
-    <div class="gconf" id="gconf" hidden>
-      <p class="mute">Selamat datang kembali</p>
-      <h1>Kamu <span id="cfn"></span>?</h1>
-      <button class="btn pri wide" id="cfy" type="button">Iya, lanjut</button>
-      <button class="btn wide" id="cfx" type="button">Bukan, keluar</button>
-    </div>
     <div class="gform" id="gform" hidden>
     <h1>Jam kerja &amp; gaji</h1>
     <div class="seg" role="radiogroup" aria-label="Masuk atau buat akun" id="gseg"><button type="button" role="radio" data-m="in" aria-checked="true">Masuk</button><button type="button" role="radio" data-m="up" aria-checked="false">Buat akun</button></div>
@@ -341,7 +335,7 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
       <button class="btn pri wide" type="submit">Lanjut</button>
     </form>
     <button class="lk" id="obs" type="button">Nanti saja</button>
-    <p class="st" id="obn">Bisa diubah kapan saja di tab Gaji &amp; rekap.</p>
+    <p class="st" id="obn">Bisa diubah kapan saja di tab Akun.</p>
   </div>
 </section>
 
@@ -393,17 +387,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
     </div>
     <main class="wrap">
       <section class="card">
-        <h2>Gaji per jam</h2>
-        <label class="rate" for="rate"><span class="mute" style="font-weight:400">Berapa upahmu per jam?</span>
-          <span class="ig" id="igr"><small>Rp</small><input id="rate" inputmode="numeric" autocomplete="off" placeholder="25.000"><small>/ jam</small></span>
-        </label>
-        <div class="rate"><span>Jam istirahat</span>
-          <div class="seg" role="radiogroup" aria-label="Jam istirahat" id="seg"><button type="button" role="radio" data-bp="0" aria-checked="true">Tidak dihitung</button><button type="button" role="radio" data-bp="1" aria-checked="false">Dihitung (dibayar)</button></div>
-          <p class="mute small" id="bnote" style="font-weight:400"></p>
-        </div>
-      </section>
-
-      <section class="card">
         <div class="seg" role="radiogroup" aria-label="Periode rekap" id="per"><button type="button" role="radio" data-m="week" aria-checked="true">Minggu ini</button><button type="button" role="radio" data-m="month" aria-checked="false">Bulan ini</button></div>
         <div class="wkn"><button class="nb" id="wp" type="button" aria-label="Sebelumnya">‹</button><span id="wkl">Minggu ini</span><button class="nb" id="wn" type="button" aria-label="Berikutnya">›</button></div>
         <div class="big" id="pay">Rp 0</div>
@@ -432,18 +415,6 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
           <button class="lk" id="treset" type="button" style="justify-self:start;font-size:15px">Kembalikan ke template awal</button>
         </div>
       </section>
-      <section class="card" id="acct">
-        <h2>Akun</h2>
-        <p>Masuk sebagai <b id="acn"></b>. Masuk dengan nama dan password yang sama di HP dan komputer lain untuk melihat data yang sama.</p>
-        <div class="row"><button class="btn" id="acpb" type="button" aria-expanded="false" aria-controls="acp">Ganti password</button><button class="btn" id="aout" type="button">Keluar</button></div>
-        <form class="acp" id="acp" hidden novalidate>
-          <label class="fl" for="opw">Password lama<input id="opw" type="password" autocomplete="current-password" maxlength="200"></label>
-          <label class="fl" for="npw">Password baru (minimal 6 karakter)<input id="npw" type="password" autocomplete="new-password" maxlength="200"></label>
-          <p class="err small" id="acerr" role="alert" hidden></p>
-          <div class="row"><button class="btn pri" type="submit">Simpan password</button></div>
-        </form>
-      </section>
-      <p class="st" id="st"></p>
     </main>
   </div>
 
@@ -534,12 +505,44 @@ textarea{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.45}
     </main>
   </div>
 
+  <!-- TAB 5: account and pay -->
+  <div class="tab" id="t5" hidden>
+    <div class="wrap">
+      <div class="hd"><h1>Akun</h1><button class="lk sw" type="button" data-sw>Keluar</button></div>
+    </div>
+    <main class="wrap">
+      <section class="card" id="acct">
+        <h2>Akunmu</h2>
+        <p>Masuk sebagai <b id="acn"></b>. Masuk dengan nama dan password yang sama di HP dan komputer lain untuk melihat data yang sama.</p>
+        <div class="row"><button class="btn" id="acpb" type="button" aria-expanded="false" aria-controls="acp">Ganti password</button><button class="btn" id="aout" type="button">Keluar</button></div>
+        <form class="acp" id="acp" hidden novalidate>
+          <label class="fl" for="opw">Password lama<input id="opw" type="password" autocomplete="current-password" maxlength="200"></label>
+          <label class="fl" for="npw">Password baru (minimal 6 karakter)<input id="npw" type="password" autocomplete="new-password" maxlength="200"></label>
+          <p class="err small" id="acerr" role="alert" hidden></p>
+          <div class="row"><button class="btn pri" type="submit">Simpan password</button></div>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Gaji per jam</h2>
+        <label class="rate" for="rate"><span class="mute" style="font-weight:400">Berapa upahmu per jam?</span>
+          <span class="ig" id="igr"><small>Rp</small><input id="rate" inputmode="numeric" autocomplete="off" placeholder="25.000"><small>/ jam</small></span>
+        </label>
+        <div class="rate"><span>Jam istirahat</span>
+          <div class="seg" role="radiogroup" aria-label="Jam istirahat" id="seg"><button type="button" role="radio" data-bp="0" aria-checked="true">Tidak dihitung</button><button type="button" role="radio" data-bp="1" aria-checked="false">Dihitung (dibayar)</button></div>
+          <p class="mute small" id="bnote" style="font-weight:400"></p>
+        </div>
+      </section>
+      <p class="st" id="st"></p>
+    </main>
+  </div>
+
   <nav class="tabbar" aria-label="Menu">
     <div class="in" role="tablist">
       <button type="button" role="tab" data-t="1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Hari ini</button>
       <button type="button" role="tab" data-t="2" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V13M10 20V8M15 20v-9M20 20V5"/></svg>Gaji &amp; rekap</button>
       <button type="button" role="tab" data-t="3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>Jadwal</button>
       <button type="button" role="tab" data-t="4" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 20.2 10.8 21l-2.4-1.6L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>Reimburse</button>
+      <button type="button" role="tab" data-t="5" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.4-3.8 4.3-5.8 7.5-5.8s6.1 2 7.5 5.8"/></svg>Akun</button>
     </div>
   </nav>
 </div>
@@ -616,6 +619,8 @@ async function flush(){
   busy=false;if(again){again=false;flush()}
 }
 const setSt=t=>{$('#st').textContent=t};
+/* login is kept only while this browser tab is open (sessionStorage), so opening the app again asks for name and password */
+const SESS={get(){try{return JSON.parse(sessionStorage.getItem('jk2:sess'))}catch(e){return null}},set(v){try{if(v)sessionStorage.setItem('jk2:sess',JSON.stringify(v));else sessionStorage.removeItem('jk2:sess')}catch(e){}}};
 const ACC='✓ Tersimpan di akunmu: sama di HP dan komputer.';
 const OFF='Belum tersimpan ke server (cek internet). Datamu aman di perangkat ini dan dikirim otomatis begitu tersambung.';
 /* newer copy on the server (another device) replaces what is shown */
@@ -643,24 +648,22 @@ $('#gf').addEventListener('submit',async e=>{e.preventDefault();
   if(!pw){gErr('Isi passwordnya.');$('#pw').focus();return}
   if(up&&pw!==$('#pw2').value){gErr('Password dan ulangi password belum sama.');$('#pw2').focus();return}
   $('#go').disabled=true;$('#go').textContent=up?'Membuat akun…':'Masuk…';$('#gerr').hidden=true;
-  try{const r=await API.rpc(up?'jk_signup':'jk_login',{p_name:n,p_password:pw});LS.set('sess',{t:r.token,n:r.name});$('#pw').value=$('#pw2').value='';await enter()}
+  try{const r=await API.rpc(up?'jk_signup':'jk_login',{p_name:n,p_password:pw});SESS.set({t:r.token,n:r.name});$('#pw').value=$('#pw2').value='';await enter()}
   catch(err){gErr(aErr(err))}
   finally{$('#go').disabled=false;$('#go').textContent=gMode==='up'?'Buat akun':'Masuk'}
 });
-function showForm(msg){$('#gconf').hidden=true;$('#gform').hidden=false;gDraw();if(msg)gErr(msg)}
-function showConf(n){$('#cfn').textContent=n;$('#gform').hidden=true;$('#gconf').hidden=false}
+function showForm(msg){$('#gform').hidden=false;gDraw();if(msg)gErr(msg)}
 function toGate(){try{document.activeElement&&document.activeElement.blur()}catch(e){}clearTimeout(tm);clearTimeout(retryT);P=null;TOK=null;wfw=null;wfRows=null;wfDrafts.clear();$('#tbox').hidden=true;$('#tedit').textContent='Ubah template pesan';$('#tedit').setAttribute('aria-expanded','false');$('#acp').hidden=true;
   $('#app').hidden=true;$('#onb').hidden=true;$('#gate').hidden=false;$('#toast').hidden=true;window.scrollTo(0,0)}
-function expired(){const s=LS.get('sess');LS.set('sess',null);toGate();showForm(AERR.session);if(s&&s.n)$('#nm').value=s.n;gMode='in';gDraw();gErr(AERR.session);$('#pw').focus()}
-async function logout(){if(busy||tm){clearTimeout(tm);await flush()}const s=LS.get('sess');if(s&&s.t)API.rpc('jk_logout',{p_token:s.t}).catch(()=>{});LS.set('sess',null);toGate();showForm();$('#nm').value=s&&s.n||'';gMode='in';gDraw();$('#pw').focus()}
+function expired(){const s=SESS.get();SESS.set(null);toGate();showForm(AERR.session);if(s&&s.n)$('#nm').value=s.n;gMode='in';gDraw();gErr(AERR.session);$('#pw').focus()}
+async function logout(){if(busy||tm){clearTimeout(tm);await flush()}const s=SESS.get();if(s&&s.t)API.rpc('jk_logout',{p_token:s.t}).catch(()=>{});SESS.set(null);toGate();showForm();$('#nm').value='';$('#pw').value='';gMode='in';gDraw();$('#nm').focus()}
 
 async function enter(){
-  const s=LS.get('sess');if(!s||!s.t||!s.n){showForm();return}
+  const s=SESS.get();if(!s||!s.t||!s.n){showForm();return}
   TOK=s.t;const name=String(s.n).slice(0,40);pid='u-'+slugOf(name);
-  $('#cfy').disabled=true;$('#cfy').textContent='Membuka…';
   let dd=null,off=false;
   try{const r=await API.rpc('jk_get',{p_token:TOK,p_id:'profile'});dd=r&&r.data}
-  catch(e){if(e.code==='session'){$('#cfy').disabled=false;$('#cfy').textContent='Iya, lanjut';expired();return}off=true}
+  catch(e){if(e.code==='session'){expired();return}off=true}
   const L=LS.get(pid),up=!!(L&&typeof L==='object'&&(!dd||(+L.ts||0)>(+dd.ts||0))),data=up?L:(dd||L);
   P=cP(data,name);P.name=name;
   if(up&&!off)save();else if(dd)LS.set(pid,P);
@@ -669,7 +672,7 @@ async function enter(){
   setSt(off?OFF:ACC);if(off)retryT=setTimeout(flush,15000);
   $('#rate').value=P.rate?nf.format(P.rate):'';$('#rem').value=P.rem;$('#acn').textContent=name;
   undoRb=null;rbReset();
-  $('#gate').hidden=true;$('#cfy').disabled=false;$('#cfy').textContent='Iya, lanjut';
+  $('#gate').hidden=true;
   if(!P.rate&&!P.ob){$('#obh').textContent='Halo, '+P.name;$('#obr').value='';obBp=P.bp;obDraw();$('#onb').hidden=false;window.scrollTo(0,0);$('#obr').focus();return}
   $('#app').hidden=false;showTab(1);
 }
@@ -681,7 +684,7 @@ $('#obr').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'')
 $('#obf').addEventListener('submit',e=>{e.preventDefault();const v=+$('#obr').value.replace(/\D/g,'')||0;if(!v){$('#obr').focus();toast('Isi gaji per jam, atau pilih Nanti saja');return}P.rate=v;P.bp=obBp;finishOb();toast(`Gaji ${rp(v)} / jam, istirahat ${obBp?'dihitung':'tidak dihitung'}`)});
 $('#obs').onclick=()=>finishOb();
 function showTab(n){
-  tab=n;for(const i of[1,2,3,4])$('#t'+i).hidden=n!==i;$('#toast').hidden=true;
+  tab=n;for(const i of[1,2,3,4,5])$('#t'+i).hidden=n!==i;$('#toast').hidden=true;
   for(const b of document.querySelectorAll('.tabbar [data-t]'))b.setAttribute('aria-selected',String(+b.dataset.t===n));
   window.scrollTo(0,0);render();
 }
@@ -717,7 +720,12 @@ function select(k){
   bSel=d&&d.b!=null?d.b:P.brk;
 }
 
-function render(){if(!P)return;$('#hi').textContent='Halo, '+P.name;renderSum();renderAsk();renderT2();renderRb()}
+function render(){if(!P)return;$('#hi').textContent='Halo, '+P.name;renderSum();renderAsk();renderT2();renderRb();fitWk()}
+/* period labels ("Minggu ini · 30 Nov – 6 Des 2026") stay on one line: the font shrinks a little on narrow phones */
+function fitWk(){const y=' '+new Date().getFullYear();for(const el of document.querySelectorAll('.wkn>span')){el.style.fontSize='';if(!el.clientWidth)continue;let f=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth>el.clientWidth&&f>12){f-=.5;el.style.fontSize=f+'px'}
+  if(el.scrollWidth>el.clientWidth&&el.textContent.endsWith(y))el.textContent=el.textContent.slice(0,-y.length)}}   /* still too long on a very small phone: this year's number is left out */
+addEventListener('resize',()=>{if(P)fitWk()});
 function renderSum(){
   const t=todayK(),m=firstOf(t),all=[];for(let k=m;k.slice(0,7)===m.slice(0,7);k=addD(k,1))all.push(info(k));
   const h=all.reduce((a,x)=>a+x.h,0),n=all.filter(x=>x.s==='ok').length,wk=[...Array(7)].map((_,i)=>info(addD(monOf(t),i))).reduce((a,x)=>a+x.h,0);
@@ -750,7 +758,7 @@ function renderAsk(){
 }
 function calc(){const g=numH($('#hrs').value);if(g==null){$('#calc').textContent='Isi angka 0 sampai 24';return}
   const b=bSel,h=paid(g,b);let t=!P.bp&&b>0?`${fh(g)} − istirahat ${bTxt(b)} = ${fh(h)}`:P.bp&&b>0?`${fh(g)}, istirahat ikut dibayar`:fh(g);
-  $('#calc').textContent=P.rate?`${t} × ${rp(P.rate)} = ${rp(h*P.rate)}`:t+' · isi gaji per jam di tab Gaji & rekap'}
+  $('#calc').textContent=P.rate?`${t} × ${rp(P.rate)} = ${rp(h*P.rate)}`:t+' · isi gaji per jam di tab Akun'}
 
 function renderT2(){
   const t=todayK(),keys=periodKeys(),all=keys.map(info);
@@ -765,7 +773,7 @@ function renderT2(){
   $('#wkl').textContent=mode==='week'?(isNow?'Minggu ini · ':'')+wkLabel(view):mLabel(mview);
   $('#pay').textContent=rp(conf*P.rate);
   $('#sub').textContent=`${fh(conf)} · ${worked} hari kerja`;
-  const est=!P.rate?'Isi gaji per jam di atas untuk melihat totalnya.':planLeft?`Perkiraan sampai akhir ${mode==='week'?'minggu':'bulan'}: ${rp((conf+planLeft)*P.rate)} jika sesuai jadwal.`:'';
+  const est=!P.rate?'Isi gaji per jam di tab Akun untuk melihat totalnya.':planLeft?`Perkiraan sampai akhir ${mode==='week'?'minggu':'bulan'}: ${rp((conf+planLeft)*P.rate)} jika sesuai jadwal.`:'';
   $('#est').hidden=!est;$('#est').textContent=est;
   $('#strip').hidden=mode!=='week';$('#cal').hidden=mode!=='month';
   if(mode==='week'){
@@ -931,7 +939,7 @@ $('#tch').addEventListener('pointerdown',e=>{if(e.target.closest('[data-t]'))e.p
 $('#tch').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const a=$('#tpl'),i=a.selectionStart??a.value.length,j=a.selectionEnd??i;
   a.value=a.value.slice(0,i)+b.dataset.t+a.value.slice(j);a.focus();a.selectionStart=a.selectionEnd=i+b.dataset.t.length;a.dispatchEvent(new Event('input'))});
 $('#treset').onclick=()=>{P.tpl='';$('#tpl').value=TPL0;save();renderT2();toast('Template awal dipakai lagi')};
-$('#mr').onclick=()=>{if(mode!=='month'){mode='month';mview=firstOf(todayK())}showTab(2);if(!P.rate)$('#rate').focus()};
+$('#mr').onclick=()=>{if(!P.rate){showTab(5);$('#rate').focus();return}if(mode!=='month'){mode='month';mview=firstOf(todayK())}showTab(2)};
 $('#per').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;const t=todayK();view=monOf(t);mview=firstOf(t);render()});
 $('#wp').onclick=()=>{if(mode==='week')view=addD(view,-7);else mview=addM(mview,-1);render()};
 $('#wn').onclick=()=>{if(mode==='week')view=addD(view,7);else mview=addM(mview,1);render()};
@@ -1055,10 +1063,10 @@ $('#rbl').addEventListener('click',e=>{
 $('#rbcp').onclick=async()=>{try{await navigator.clipboard.writeText(rbMsg(rbMonth()));toast('Rincian disalin')}catch(e){toast('Tidak bisa menyalin di sini; pakai tombol WhatsApp')}};
 
 /* ---------- boot ---------- */
-$('#cfy').onclick=()=>enter();
-$('#cfx').onclick=()=>logout();
-if(!API.ok()){$('#gconf').hidden=true;$('#gform').hidden=false;gDraw();$('#go').disabled=true;$('#gst').textContent='Aplikasi belum disambungkan ke database: isi config.js dengan URL dan kunci Supabase (lihat README).'}
-else{const s=LS.get('sess');if(s&&s.t&&s.n)showConf(String(s.n).slice(0,40));else showForm()}
+if(!API.ok()){$('#gform').hidden=false;gDraw();$('#go').disabled=true;$('#gst').textContent='Aplikasi belum disambungkan ke database: isi config.js dengan URL dan kunci Supabase (lihat README).'}
+else{/* a login saved by older versions on this device is ended, not reused */
+  const old=LS.get('sess');if(old&&old.t)API.rpc('jk_logout',{p_token:old.t}).catch(()=>{});try{localStorage.removeItem('jk2:sess')}catch(e){}
+  const s=SESS.get();if(s&&s.t&&s.n){$('#gst').textContent='Membuka…';enter().finally(()=>{$('#gst').textContent=''})}else showForm()}
 try{for(const k of Object.keys(localStorage))if(k.startsWith('jk2:ai:'))localStorage.removeItem(k)}catch(e){}
 $('#ics').hidden=false;
 setInterval(()=>{if(P)render()},60000);

@@ -28,7 +28,8 @@ Setelah 1–2 menit, aplikasinya bisa dibuka di `https://<username>.github.io/ja
 ## Cara pakai
 - Pertama kali: pilih **Buat akun**, isi nama dan password.
 - Di perangkat lain: pilih **Masuk** dengan nama dan password yang sama.
-- Ganti password atau keluar: tab **Gaji & rekap**, bagian **Akun**.
+- Gaji per jam, ganti password, dan keluar: tab **Akun**.
+- Setiap kali aplikasi dibuka di tab browser baru, harus masuk lagi dengan nama dan password. Selama tab itu masih terbuka (termasuk dimuat ulang), tetap masuk.
 - Kalau internet putus, isian tetap tersimpan di perangkat dan dikirim otomatis begitu tersambung lagi.
 
 ## Lupa password
@@ -40,7 +41,7 @@ set pw = extensions.crypt('passwordbaru', extensions.gen_salt('bf', 10)), fails 
 where uname = lower('Nama Orangnya');
 ```
 
-Lalu beri tahu orangnya password baru itu, dan minta dia menggantinya di bagian **Akun**.
+Lalu beri tahu orangnya password baru itu, dan minta dia menggantinya di tab **Akun**.
 
 ## Catatan
 - Project Supabase gratis akan **dijeda kalau tidak dipakai 7 hari**. Kalau aplikasi tidak bisa masuk, buka dashboard Supabase dan tekan **Restore**. Datanya tidak hilang.
