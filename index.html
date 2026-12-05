@@ -815,8 +815,8 @@ function recap(all,conf,worked){
   let s='';
   for(const x of all){if(x.s!=='ok')continue;const d=fromKey(x.k);
     s+=`${DS[wdOf(x.k)]} ${d.getDate()}/${d.getMonth()+1}: ${fh(x.h)}`+(x.h!==x.d.h?` (${fh(x.d.h)} − istirahat ${bTxt(brkOf(x.d))})`:'')+'\n'}
-  const off=all.filter(x=>x.s==='off').length,un=all.filter(x=>x.s==='due');
-  s+=`\nHari kerja: ${worked}`+(off?` · Tidak kerja: ${off}`:'')+(un.length?`\nBelum dijawab: ${un.map(x=>short(x.k)).join(', ')}`:'');
+  const un=all.filter(x=>x.s==='due');
+  s+=`\nHari kerja: ${worked}`+(un.length?`\nBelum dijawab: ${un.map(x=>short(x.k)).join(', ')}`:'');
   return s+`\nTotal: ${fh(conf)} × ${rp(P.rate)} = ${rp(conf*P.rate)}`;
 }
 function gcal(){
