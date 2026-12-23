@@ -44,7 +44,7 @@ where uname = lower('Nama Orangnya');
 Lalu beri tahu orangnya password baru itu, dan minta dia menggantinya di tab **Akun**.
 
 ## Catatan
-- Project Supabase gratis akan **dijeda kalau tidak dipakai 7 hari**. Kalau aplikasi tidak bisa masuk, buka dashboard Supabase dan tekan **Restore**. Datanya tidak hilang.
+- Project Supabase gratis akan **dijeda kalau tidak dipakai 7 hari**. Supaya tidak terjadi, GitHub Actions ([`.github/workflows/keepalive.yml`](.github/workflows/keepalive.yml)) "menyapa" database setiap 2 hari dengan pertanyaan kecil yang tidak mengubah data apa pun. Kalau sapaan itu gagal, GitHub mengirim email ke pemilik repo. Kalau aplikasi tetap tidak bisa masuk ("Tidak ada koneksi internet" padahal internet lancar), buka dashboard Supabase dan tekan **Restore project**. Datanya tidak hilang. Sapaan bisa dijalankan manual di tab **Actions** > **Supabase keepalive** > **Run workflow**.
 - Jadwal diisi per hari di tab **Jadwal**: pilih Kerja atau Libur, isi jam mulai dan selesai, dan jam kerjanya dihitung otomatis (bisa diubah). Tombol **Salin jadwal minggu lalu** mengisi seminggu sekaligus. Isian ini hanya untuk minggu yang masih kosong. Setelah disimpan, isiannya tertutup dan jadwal diubah lewat **Jadwal kerjamu** (ketuk harinya).
 - Aplikasi tidak memakai foto. Reimburse diisi manual.
 - Foto struk dari versi lama masih tersimpan di Supabase, tapi tidak dipakai lagi. Kalau mau menghapusnya, jalankan di SQL Editor: `delete from jk.photos;`

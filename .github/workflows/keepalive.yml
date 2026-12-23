@@ -1,0 +1,58 @@
+# Keeps the free Supabase database awake.
+# Supabase pauses a free project after about 7 days with little activity, and the
+# app then shows "Tidak ada koneksi internet". Every 2 days this job asks the
+# database a harmless read-only question (jk_get with a made-up token: it only
+# looks the token up and answers "session"; nothing is written, nobody is locked out).
+# If the database does not answer (for example it was paused anyway), the run
+# fails and GitHub emails the repo owner: then open supabase.com and click Restore.
+name: Supabase keepalive
+
+on:
+  schedule:
+    - cron: '17 1 */2 * *'   # every 2 days at 01:17 UTC (08:17 WIB)
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+  actions: write   # only to switch this schedule back on (see the last step)
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: config.js
+          sparse-checkout-cone-mode: false
+
+      - name: Ping the database
+        run: |
+          # same project URL and publishable key as the app (both are public by design)
+          URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' config.js | head -1)
+          KEY=$(grep -o 'sb_publishable_[A-Za-z0-9_-]*\|eyJ[A-Za-z0-9._-]*' config.js | head -1)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "::error::No Supabase URL or key found in config.js"; exit 1; fi
+          AUTH=(); case "$KEY" in eyJ*) AUTH=(-H "Authorization: Bearer $KEY");; esac
+          for i in 1 2 3; do
+            body=$(curl -sS --max-time 30 -X POST "$URL/rest/v1/rpc/jk_get" \
+              -H "apikey: $KEY" "${AUTH[@]}" -H "Content-Type: application/json" \
+              -d '{"p_token":"keepalive-ping","p_id":"profile"}' 2>&1) || true
+            if printf '%s' "$body" | grep -q '"session"'; then echo "Database is awake: $body"; exit 0; fi
+            echo "Attempt $i: no good answer: ${body:-(empty)}"
+            [ "$i" -lt 3 ] && sleep 20
+          done
+          echo "::error::Supabase did not answer. The project is probably paused: open supabase.com, choose the project and click Restore project."
+          exit 1
+
+      # GitHub switches scheduled jobs off after 60 days without commits in a public
+      # repo. Switching this one on again through the API resets that count, so the
+      # ping keeps running even when the app itself is not changed for months.
+      - name: Keep this schedule switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"
