@@ -817,21 +817,22 @@ function renderT2(){
   $('#twarn').hidden=!(P.tpl||'').trim()||/\{\s*rekap\s*\}/i.test(P.tpl);
   $('#gcal').href=gcal();
 }
-const TPL0='Halo,\nBerikut rekap jam kerja saya, {nama}, untuk {periode}:\n\n{rekap}\n\nTerima kasih.';
+const TPL0='Halo, ini rekap hari kerja aku untuk {periode}:\n\n{rekap}';
 /* the recap message is always for a whole month */
 function kMsg(){const all=monthKeys(km).map(info);return message(all,all.reduce((a,x)=>a+x.h,0),all.filter(x=>x.s==='ok').length,mLabel(km))}
 function message(all,conf,worked,per){
-  const t=(P.tpl||'').trim()?P.tpl:TPL0,body=recap(all,conf,worked),has=/\{\s*rekap\s*\}/i.test(t);
-  const v={rekap:body,nama:P.name,periode:per,total:rp(conf*P.rate),jam:fh(conf),hari:String(worked)};
+  const t=(P.tpl||'').trim()?P.tpl:TPL0,{text:body,sum}=recap(all),has=/\{\s*rekap\s*\}/i.test(t);
+  const v={rekap:body,nama:P.name,periode:per,total:rp(sum),jam:fh(conf),hari:String(worked)};
   const out=t.replace(/\{\s*(rekap|nama|periode|total|jam|hari)\s*\}/gi,(m,k)=>v[k.toLowerCase()]);
   return has?out:out.replace(/\s+$/,'')+'\n\n'+body;
 }
-function recap(all,conf,worked){
-  let s='';
-  for(const x of all){if(x.s!=='ok')continue;const d=fromKey(x.k);
-    s+=`${DS[wdOf(x.k)]} ${d.getDate()}/${d.getMonth()+1}: ${fh(x.h)}`+(x.h!==x.d.h?` (${fh(x.d.h)} − istirahat ${bTxt(brkOf(x.d))})`:'')+'\n'}
-  s+=`\nHari kerja: ${worked}`;
-  return s+`\nTotal: ${fh(conf)} × ${rp(P.rate)} = ${rp(conf*P.rate)}`;
+/* one line per worked day: "4/11 12.500 x 9 = 112.500", then "Total : 1.550.000".
+   The total is the sum of the line amounts, so the lines always add up to it. */
+function recap(all){
+  const lines=[];let sum=0;
+  for(const x of all){if(x.s!=='ok')continue;const d=fromKey(x.k),a=Math.round(x.h*P.rate);sum+=a;
+    lines.push(`${d.getDate()}/${d.getMonth()+1} ${nf.format(P.rate)} x ${hf.format(x.h)} = ${nf.format(a)}`)}
+  return {sum,text:(lines.length?lines.join('\n'):'Belum ada hari kerja.')+`\n\nTotal : ${nf.format(sum)}`};
 }
 function gcal(){
   const[h,m]=P.rem.split(':').map(Number),a=new Date();a.setHours(h,m,0,0);const b=new Date(a.getTime()+600000);
