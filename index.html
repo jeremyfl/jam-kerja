@@ -814,14 +814,17 @@ function renderT2(){
   const msg=kMsg();$('#msg').textContent=msg;$('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);
   $('#kml').textContent=(km===firstOf(t)?'Bulan ini · ':'')+mLabel(km);$('#kn').disabled=km>=firstOf(t);
   $('#msgl').textContent='Pesan untuk bulan '+mLabel(km)+':';
-  $('#twarn').hidden=!(P.tpl||'').trim()||/\{\s*rekap\s*\}/i.test(P.tpl);
+  $('#twarn').hidden=/\{\s*rekap\s*\}/i.test(tplOf());
   $('#gcal').href=gcal();
 }
-const TPL0='Halo, ini rekap hari kerja aku untuk {periode}:\n\n{rekap}';
+const TPL0='Halo, berikut rekap hari kerja saya bulan {periode}:\n\n{rekap}\n\nTerima kasih.';
+/* earlier default texts: a saved template that is still one of these counts as "not changed", so the current default is used */
+const TPL_OLD=['Halo,\nBerikut rekap jam kerja saya, {nama}, untuk {periode}:\n\n{rekap}\n\nTerima kasih.','Halo, ini rekap hari kerja aku untuk {periode}:\n\n{rekap}'];
+const tplOf=()=>{const t=(P.tpl||'').trim();return t&&!TPL_OLD.includes(t)?P.tpl:TPL0};
 /* the recap message is always for a whole month */
 function kMsg(){const all=monthKeys(km).map(info);return message(all,all.reduce((a,x)=>a+x.h,0),all.filter(x=>x.s==='ok').length,mLabel(km))}
 function message(all,conf,worked,per){
-  const t=(P.tpl||'').trim()?P.tpl:TPL0,{text:body,sum}=recap(all),has=/\{\s*rekap\s*\}/i.test(t);
+  const t=tplOf(),{text:body,sum}=recap(all),has=/\{\s*rekap\s*\}/i.test(t);
   const v={rekap:body,nama:P.name,periode:per,total:rp(sum),jam:fh(conf),hari:String(worked)};
   const out=t.replace(/\{\s*(rekap|nama|periode|total|jam|hari)\s*\}/gi,(m,k)=>v[k.toLowerCase()]);
   return has?out:out.replace(/\s+$/,'')+'\n\n'+body;
@@ -952,7 +955,7 @@ $('#hrs').addEventListener('input',calc);
 $('#hrs').addEventListener('keydown',e=>{if(e.key==='Enter')$('#save').click()});
 $('#missc').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)answerDay(b.dataset.k)});
 $('#back').onclick=()=>answerDay(todayK());
-$('#tedit').onclick=()=>{const o=$('#tbox').hidden;$('#tbox').hidden=!o;$('#tedit').setAttribute('aria-expanded',String(o));$('#tedit').textContent=o?'Tutup template':'Ubah template pesan';if(o){$('#tpl').value=(P.tpl||'').trim()?P.tpl:TPL0;$('#tpl').focus()}};
+$('#tedit').onclick=()=>{const o=$('#tbox').hidden;$('#tbox').hidden=!o;$('#tedit').setAttribute('aria-expanded',String(o));$('#tedit').textContent=o?'Tutup template':'Ubah template pesan';if(o){$('#tpl').value=tplOf();$('#tpl').focus()}};
 $('#tpl').addEventListener('input',e=>{P.tpl=e.target.value.slice(0,3000);save();renderT2()});
 $('#tch').addEventListener('pointerdown',e=>{if(e.target.closest('[data-t]'))e.preventDefault()});
 $('#tch').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const a=$('#tpl'),i=a.selectionStart??a.value.length,j=a.selectionEnd??i;
